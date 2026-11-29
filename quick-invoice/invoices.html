@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoices · Quick Invoice</title>
+  <meta name="description" content="Quick Invoice — simple invoicing for your products, clients and company.">
+  <meta name="viewport" content="width=device-width, maximum-scale=5, initial-scale=1">
+
+  <link rel="stylesheet" href="assets/css/core.min.css">
+  <link rel="shortcut icon" href="favicon.ico">
+</head>
+
+<body class="layout-admin aside-sticky header-sticky">
+
+  <div id="wrapper" class="d-flex align-items-stretch flex-column">
+
+    <!-- header -->
+    <header id="header" class="d-flex align-items-center shadow-xs">
+      <div class="container-fluid position-relative">
+        <nav class="navbar navbar-expand-lg navbar-light justify-content-between">
+
+          <div class="d-flex align-items-center">
+
+            <!-- sidebar toggler (mobile) -->
+            <a href="#aside-main" class="btn-sidebar-toggle h-100 d-inline-block d-lg-none justify-content-center align-items-center p-2">
+              <span>
+                <svg width="25" height="25" viewBox="0 0 20 20">
+                  <path d="M 19.9876 1.998 L -0.0108 1.998 L -0.0108 -0.0019 L 19.9876 -0.0019 L 19.9876 1.998 Z"></path>
+                  <path d="M 19.9876 7.9979 L -0.0108 7.9979 L -0.0108 5.9979 L 19.9876 5.9979 L 19.9876 7.9979 Z"></path>
+                  <path d="M 19.9876 13.9977 L -0.0108 13.9977 L -0.0108 11.9978 L 19.9876 11.9978 L 19.9876 13.9977 Z"></path>
+                  <path d="M 19.9876 19.9976 L -0.0108 19.9976 L -0.0108 17.9976 L 19.9876 17.9976 L 19.9876 19.9976 Z"></path>
+                </svg>
+              </span>
+            </a>
+
+            <!-- logo (mobile) -->
+            <a class="navbar-brand d-inline-block d-lg-none mx-2 text-decoration-none" href="index.html">
+              <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:38px;height:38px">QI</span>
+            </a>
+
+          </div>
+
+          <span class="fw-medium text-muted small d-none d-lg-inline">Quick Invoice</span>
+
+        </nav>
+      </div>
+    </header>
+    <!-- /header -->
+
+
+    <!-- content -->
+    <div id="wrapper_content" class="d-flex flex-fill">
+
+
+      <!-- sidebar -->
+      <aside id="aside-main" class="aside-start aside-hide-xs bg-white shadow-sm d-flex flex-column px-2 h-auto">
+
+        <div class="py-2 px-3 mb-3 mt-1">
+          <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+            <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:36px;height:36px">QI</span>
+            <span class="fw-bold fs-5 text-dark">Quick Invoice</span>
+          </a>
+        </div>
+
+        <div class="aside-wrapper scrollable-vertical scrollable-styled-light align-self-baseline h-100 w-100">
+          <nav class="nav-deep nav-deep-sm nav-deep-light">
+            <ul class="nav flex-column">
+
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6zm5-.793V6l-2-2V2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5z"></path>
+                    <path fill-rule="evenodd" d="M7.293 1.5a1 1 0 0 1 1.414 0l6.647 6.646a.5.5 0 0 1-.708.708L8 2.207 1.354 8.854a.5.5 0 1 1-.708-.708L7.293 1.5z"></path>
+                  </svg>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+
+              <li class="nav-item active">
+                <a class="nav-link" href="invoices.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                  <span>Invoices</span>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="products.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                  <span>Products</span>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="clients.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Clients</span>
+                </a>
+              </li>
+
+              <li class="nav-title mt-5">
+                <h6 class="mb-0 smaller text-muted text-uppercase">Settings</h6>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="company.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span>Company</span>
+                </a>
+              </li>
+
+            </ul>
+          </nav>
+        </div>
+
+      </aside>
+      <!-- /sidebar -->
+
+
+      <!-- main -->
+      <main id="middle" class="flex-fill mx-auto">
+
+        <!-- PAGE TITLE -->
+        <header>
+          <h1 class="h4">Invoices</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small">
+              <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+              <li class="breadcrumb-item text-muted active" aria-current="page">Invoices</li>
+            </ol>
+          </nav>
+        </header>
+
+
+        <!-- invoice list -->
+        <div class="section p-0">
+
+          <div class="card-header p-4">
+            <div class="row g-3 align-items-center">
+
+              <div class="col">
+                <div class="position-relative">
+                  <svg class="position-absolute start-0 top-50 translate-middle-y ms-3 text-primary" width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" class="form-control form-control-sm border-0 shadow-none ps-5 bg-gray-100" placeholder="Search invoices">
+                </div>
+              </div>
+
+              <div class="col-auto">
+                <select id="statusFilter" class="form-select form-select-sm w-auto" aria-label="Filter by status">
+                  <option value="all" selected>All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="paid">Paid</option>
+                  <option value="overdue">Overdue</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="col-auto">
+                <a href="invoice-add.html" class="btn btn-sm btn-primary">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>New invoice</span>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="card-body pt-1">
+            <div class="table-responsive-md">
+
+              <table class="table table-align-middle">
+                <thead>
+                  <tr>
+                    <th class="small text-muted">INVOICE</th>
+                    <th class="small text-muted">CLIENT</th>
+                    <th class="small text-muted" style="width:120px">ISSUED</th>
+                    <th class="small text-muted" style="width:120px">DUE</th>
+                    <th class="small text-muted text-end" style="width:120px">TOTAL</th>
+                    <th class="small text-muted" style="width:110px">STATUS</th>
+                    <th class="small text-muted text-end" style="width:64px"></th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTableBody">
+
+                  <!-- sample row -->
+                  <tr data-status="paid">
+                    <td><a href="invoice-add.html?id=5" class="link-normal fw-medium">INV-0005</a></td>
+                    <td>Peter Cole</td>
+                    <td class="text-muted">2025-09-10</td>
+                    <td class="text-muted">2025-09-24</td>
+                    <td class="text-end fw-medium">$357.00</td>
+                    <td><span class="badge bg-success-soft">Paid</span></td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="invoice-add.html?id=5" class="dropdown-item">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            View
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- sample row -->
+                  <tr data-status="paid">
+                    <td><a href="invoice-add.html?id=4" class="link-normal fw-medium">INV-0004</a></td>
+                    <td>Acme Corp</td>
+                    <td class="text-muted">2026-06-15</td>
+                    <td class="text-muted">2026-06-29</td>
+                    <td class="text-end fw-medium">$107.10</td>
+                    <td><span class="badge bg-success-soft">Paid</span></td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="invoice-add.html?id=4" class="dropdown-item">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            View
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- sample row -->
+                  <tr data-status="pending">
+                    <td><a href="invoice-add.html?id=3" class="link-normal fw-medium">INV-0003</a></td>
+                    <td>Acme Corp</td>
+                    <td class="text-muted">2026-11-20</td>
+                    <td class="text-muted">2026-12-04</td>
+                    <td class="text-end fw-medium">$1,011.50</td>
+                    <td><span class="badge bg-warning-soft">Pending</span></td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="#" class="dropdown-item js-invoice-mark-paid">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Mark as paid
+                          </a>
+                          <a href="#" class="dropdown-item js-invoice-cancel">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                            Cancel invoice
+                          </a>
+                          <a href="invoice-add.html?id=3" class="dropdown-item js-invoice-edit">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                            Edit
+                          </a>
+                          <a href="#" class="dropdown-item text-danger js-invoice-delete">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            Delete
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- sample row -->
+                  <tr data-status="paid">
+                    <td><a href="invoice-add.html?id=2" class="link-normal fw-medium">INV-0002</a></td>
+                    <td>Blue Harbor Ltd</td>
+                    <td class="text-muted">2026-11-05</td>
+                    <td class="text-muted">2026-11-19</td>
+                    <td class="text-end fw-medium">$178.50</td>
+                    <td><span class="badge bg-success-soft">Paid</span></td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="invoice-add.html?id=2" class="dropdown-item">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            View
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- sample row -->
+                  <tr data-status="overdue">
+                    <td><a href="invoice-add.html?id=1" class="link-normal fw-medium">INV-0001</a></td>
+                    <td>Peter Cole</td>
+                    <td class="text-muted">2026-10-12</td>
+                    <td class="text-muted">2026-10-26</td>
+                    <td class="text-end fw-medium">$71.40</td>
+                    <td><span class="badge bg-danger-soft">Overdue</span></td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="#" class="dropdown-item js-invoice-mark-paid">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Mark as paid
+                          </a>
+                          <a href="#" class="dropdown-item js-invoice-cancel">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                            Cancel invoice
+                          </a>
+                          <a href="invoice-add.html?id=1" class="dropdown-item js-invoice-edit">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                            Edit
+                          </a>
+                          <a href="#" class="dropdown-item text-danger js-invoice-delete">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            Delete
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+
+            </div>
+          </div>
+
+        </div>
+        <!-- /invoice list -->
+
+      </main>
+      <!-- /main -->
+
+    </div>
+    <!-- /content -->
+
+
+    <!-- footer -->
+    <footer id="footer" class="bg-white shadow">
+      <div class="p-3">
+        <span class="small fw-medium text-muted">&copy; Quick Invoice</span>
+      </div>
+    </footer>
+    <!-- /footer -->
+
+
+  </div>
+  <!-- /#wrapper -->
+
+  <script src="assets/js/core.min.js"></script>
+  <script src="assets/js/vendor_bundle.min.js"></script>
+
+  <!-- filter by status, mark as paid, cancel, edit, delete — static prototype, view-only -->
+  <script>
+    (function () {
+
+      var tbody = document.getElementById('invoiceTableBody');
+      var statusFilter = document.getElementById('statusFilter');
+
+      var BADGES = {
+        pending:   { className: 'badge bg-warning-soft',   label: 'Pending' },
+        paid:      { className: 'badge bg-success-soft',   label: 'Paid' },
+        overdue:   { className: 'badge bg-danger-soft',    label: 'Overdue' },
+        cancelled: { className: 'badge bg-secondary-soft',  label: 'Cancelled' }
+      };
+
+      function setStatus(row, status) {
+        row.dataset.status = status;
+        var badge = BADGES[status];
+        var el = row.querySelector('td .badge');
+        el.className = badge.className;
+        el.textContent = badge.label;
+        refreshRowActions(row);
+      }
+
+      var EDIT_ICON = '<svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>Edit';
+      var VIEW_ICON = '<svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>View';
+
+      // "mark as paid" and "cancel invoice" only make sense while an invoice is
+      // still pending or overdue; a paid invoice can only be viewed, never
+      // edited or deleted
+      function refreshRowActions(row) {
+        var status = row.dataset.status;
+        var openToAction = (status === 'pending' || status === 'overdue');
+
+        var markPaid = row.querySelector('.js-invoice-mark-paid');
+        var cancelItem = row.querySelector('.js-invoice-cancel');
+        var editItem = row.querySelector('.js-invoice-edit');
+        var deleteItem = row.querySelector('.js-invoice-delete');
+
+        if (markPaid) markPaid.hidden = !openToAction;
+        if (cancelItem) cancelItem.hidden = !openToAction;
+        if (deleteItem) deleteItem.hidden = (status === 'paid');
+        if (editItem) editItem.innerHTML = (status === 'paid') ? VIEW_ICON : EDIT_ICON;
+      }
+
+      function applyFilter() {
+        var status = statusFilter.value;
+        tbody.querySelectorAll('tr').forEach(function (row) {
+          row.hidden = (status !== 'all' && row.dataset.status !== status);
+        });
+      }
+
+      // honor ?status=pending / ?status=overdue links from the dashboard
+      var urlStatus = new URLSearchParams(location.search).get('status');
+      if (urlStatus && statusFilter.querySelector('option[value="' + urlStatus + '"]')) {
+        statusFilter.value = urlStatus;
+      }
+
+      tbody.querySelectorAll('tr').forEach(refreshRowActions);
+      statusFilter.addEventListener('change', applyFilter);
+      applyFilter();
+
+      tbody.addEventListener('click', function (e) {
+
+        var editLink = e.target.closest('.js-invoice-edit');
+        if (editLink) {
+          var editRow = editLink.closest('tr');
+          // editing a cancelled invoice reopens it as pending
+          if (editRow.dataset.status === 'cancelled') {
+            setStatus(editRow, 'pending');
+          }
+          return; // let the link navigate to invoice-add.html as normal
+        }
+
+        var markPaidBtn = e.target.closest('.js-invoice-mark-paid');
+        if (markPaidBtn) {
+          e.preventDefault();
+          var payRow = markPaidBtn.closest('tr');
+          var payNumber = payRow.querySelector('td a').textContent;
+
+          if (confirm('Mark ' + payNumber + ' as paid?')) {
+            setStatus(payRow, 'paid');
+            applyFilter();
+          }
+          return;
+        }
+
+        var cancelBtn = e.target.closest('.js-invoice-cancel');
+        if (cancelBtn) {
+          e.preventDefault();
+          var cancelRow = cancelBtn.closest('tr');
+          var cancelNumber = cancelRow.querySelector('td a').textContent;
+
+          if (confirm('Cancel ' + cancelNumber + '? You can edit it later to reopen it as pending.')) {
+            setStatus(cancelRow, 'cancelled');
+            applyFilter();
+          }
+          return;
+        }
+
+        var deleteBtn = e.target.closest('.js-invoice-delete');
+        if (deleteBtn) {
+          e.preventDefault();
+          var delRow = deleteBtn.closest('tr');
+          var delNumber = delRow.querySelector('td a').textContent;
+
+          if (confirm('Delete ' + delNumber + '? This cannot be undone.')) {
+            delRow.remove();
+          }
+        }
+
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

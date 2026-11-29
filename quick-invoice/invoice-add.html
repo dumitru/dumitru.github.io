@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New invoice · Quick Invoice</title>
+  <meta name="description" content="Quick Invoice — simple invoicing for your products, clients and company.">
+  <meta name="viewport" content="width=device-width, maximum-scale=5, initial-scale=1">
+
+  <link rel="stylesheet" href="assets/css/core.min.css">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <style>
+    /* printable invoice : hidden on screen, shown only for PDF / print export */
+    #invoicePrintArea { display: none; }
+
+    @media print {
+      @page { margin: 12mm; }
+
+      /* .layout-admin sets min-height:100vh on html/body for the on-screen
+         sticky layout — left alone, print allocates that full viewport
+         height regardless of content and adds a trailing blank page */
+      html, body { min-height: 0 !important; height: auto !important; }
+
+      /* hide the app chrome entirely (not just visually) so it takes no
+         height — leaving it only visibility:hidden keeps its full layout
+         height and prints a trailing blank page */
+      #wrapper { display: none !important; }
+
+      #invoicePrintArea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="layout-admin aside-sticky header-sticky">
+
+  <div id="wrapper" class="d-flex align-items-stretch flex-column">
+
+    <!-- header -->
+    <header id="header" class="d-flex align-items-center shadow-xs">
+      <div class="container-fluid position-relative">
+        <nav class="navbar navbar-expand-lg navbar-light justify-content-between">
+
+          <div class="d-flex align-items-center">
+
+            <!-- sidebar toggler (mobile) -->
+            <a href="#aside-main" class="btn-sidebar-toggle h-100 d-inline-block d-lg-none justify-content-center align-items-center p-2">
+              <span>
+                <svg width="25" height="25" viewBox="0 0 20 20">
+                  <path d="M 19.9876 1.998 L -0.0108 1.998 L -0.0108 -0.0019 L 19.9876 -0.0019 L 19.9876 1.998 Z"></path>
+                  <path d="M 19.9876 7.9979 L -0.0108 7.9979 L -0.0108 5.9979 L 19.9876 5.9979 L 19.9876 7.9979 Z"></path>
+                  <path d="M 19.9876 13.9977 L -0.0108 13.9977 L -0.0108 11.9978 L 19.9876 11.9978 L 19.9876 13.9977 Z"></path>
+                  <path d="M 19.9876 19.9976 L -0.0108 19.9976 L -0.0108 17.9976 L 19.9876 17.9976 L 19.9876 19.9976 Z"></path>
+                </svg>
+              </span>
+            </a>
+
+            <!-- logo (mobile) -->
+            <a class="navbar-brand d-inline-block d-lg-none mx-2 text-decoration-none" href="index.html">
+              <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:38px;height:38px">QI</span>
+            </a>
+
+          </div>
+
+          <span class="fw-medium text-muted small d-none d-lg-inline">Quick Invoice</span>
+
+        </nav>
+      </div>
+    </header>
+    <!-- /header -->
+
+
+    <!-- content -->
+    <div id="wrapper_content" class="d-flex flex-fill">
+
+
+      <!-- sidebar -->
+      <aside id="aside-main" class="aside-start aside-hide-xs bg-white shadow-sm d-flex flex-column px-2 h-auto">
+
+        <div class="py-2 px-3 mb-3 mt-1">
+          <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+            <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:36px;height:36px">QI</span>
+            <span class="fw-bold fs-5 text-dark">Quick Invoice</span>
+          </a>
+        </div>
+
+        <div class="aside-wrapper scrollable-vertical scrollable-styled-light align-self-baseline h-100 w-100">
+          <nav class="nav-deep nav-deep-sm nav-deep-light">
+            <ul class="nav flex-column">
+
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6zm5-.793V6l-2-2V2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5z"></path>
+                    <path fill-rule="evenodd" d="M7.293 1.5a1 1 0 0 1 1.414 0l6.647 6.646a.5.5 0 0 1-.708.708L8 2.207 1.354 8.854a.5.5 0 1 1-.708-.708L7.293 1.5z"></path>
+                  </svg>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+
+              <li class="nav-item active">
+                <a class="nav-link" href="invoices.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                  <span>Invoices</span>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="products.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                  <span>Products</span>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="clients.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Clients</span>
+                </a>
+              </li>
+
+              <li class="nav-title mt-5">
+                <h6 class="mb-0 smaller text-muted text-uppercase">Settings</h6>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="company.html">
+                  <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span>Company</span>
+                </a>
+              </li>
+
+            </ul>
+          </nav>
+        </div>
+
+      </aside>
+      <!-- /sidebar -->
+
+
+      <!-- main -->
+      <main id="middle" class="flex-fill mx-auto">
+
+        <!-- PAGE TITLE -->
+        <header>
+          <h1 class="h4" id="pageTitle">New invoice</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small">
+              <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="invoices.html">Invoices</a></li>
+              <li class="breadcrumb-item text-muted active" id="breadcrumbCurrent" aria-current="page">New invoice</li>
+            </ol>
+          </nav>
+        </header>
+
+
+        <form id="invoiceForm">
+          <div class="row g-4">
+
+            <div class="col-xl-8">
+
+              <!-- invoice details -->
+              <div class="section mb-4">
+                <div class="h5 card-header border-bottom-0 fw-bold">Invoice details</div>
+                <div class="card-body">
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                      <div class="form-floating">
+                        <select required class="form-select" id="invoice-client">
+                          <option value="" disabled selected>Choose a client</option>
+                          <option value="1" data-location="New York, US">Acme Corp</option>
+                          <option value="2" data-location="London, UK">Blue Harbor Ltd</option>
+                          <option value="3" data-location="Berlin, DE">Peter Cole</option>
+                        </select>
+                        <label for="invoice-client">Client</label>
+                      </div>
+                      <small class="d-block text-muted mt-1">
+                        From <a href="clients.html" class="link-normal">your client list</a>
+                      </small>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-floating">
+                        <input type="text" class="form-control" id="invoice-number" value="INV-0006">
+                        <label for="invoice-number">Invoice number</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <div class="form-floating">
+                        <input type="date" class="form-control" id="invoice-date-issue">
+                        <label for="invoice-date-issue">Issue date</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-floating">
+                        <input type="date" class="form-control" id="invoice-date-due">
+                        <label for="invoice-date-due">Due date</label>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <!-- /invoice details -->
+
+              <!-- line items -->
+              <div class="section mb-4">
+                <div class="h5 card-header border-bottom-0 fw-bold d-flex align-items-center justify-content-between">
+                  <span>Items</span>
+                  <button type="button" id="btnAddLine" class="btn btn-sm btn-light">
+                    <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Add line</span>
+                  </button>
+                </div>
+                <div class="card-body pt-2">
+                  <div class="table-responsive">
+                    <table class="table table-align-middle mb-0">
+                      <thead>
+                        <tr>
+                          <th class="small text-muted">PRODUCT / DESCRIPTION</th>
+                          <th class="small text-muted text-end" style="width:90px">QTY</th>
+                          <th class="small text-muted text-end" style="width:130px">PRICE</th>
+                          <th class="small text-muted text-end" style="width:90px">TAX %</th>
+                          <th class="small text-muted text-end" style="width:130px">LINE TOTAL</th>
+                          <th style="width:40px"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="invoiceLines">
+                        <!-- rows added by JS from the product list -->
+                      </tbody>
+                    </table>
+                  </div>
+                  <small class="d-block text-muted mt-2">
+                    Pick a product from <a href="products.html" class="link-normal">your product list</a> to fill in the price and tax automatically, or leave it as a custom line.
+                  </small>
+                </div>
+              </div>
+              <!-- /line items -->
+
+              <!-- notes -->
+              <div class="section">
+                <div class="h5 card-header border-bottom-0 fw-bold">Notes</div>
+                <div class="card-body">
+                  <div class="form-floating">
+                    <textarea class="form-control" id="invoice-notes" placeholder="Notes" style="height:90px">Thank you for your business.</textarea>
+                    <label for="invoice-notes">Notes <small class="text-info">(shown on the invoice)</small></label>
+                  </div>
+                </div>
+              </div>
+              <!-- /notes -->
+
+            </div>
+
+            <!-- side : summary -->
+            <div class="col-xl-4">
+              <div class="section">
+                <div class="h5 card-header border-bottom-0 fw-bold">Summary</div>
+                <div class="card-body">
+
+                  <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span id="sumSubtotal" class="fw-medium">$0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-muted">Tax</span>
+                    <span id="sumTax" class="fw-medium">$0.00</span>
+                  </div>
+
+                  <hr>
+
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Total</span>
+                    <span id="sumTotal" class="fw-bold fs-5 text-primary">$0.00</span>
+                  </div>
+
+                </div>
+                <div class="card-footer border-light d-grid gap-2">
+                  <button type="submit" class="btn btn-primary">
+                    <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="btnSaveLabel">Save invoice</span>
+                  </button>
+                  <button type="button" id="btnExportPdf" class="btn btn-light">
+                    <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Export PDF</span>
+                  </button>
+                  <a href="invoices.html" class="btn btn-light">Cancel</a>
+                </div>
+              </div>
+            </div>
+            <!-- /side : summary -->
+
+          </div>
+        </form>
+
+      </main>
+      <!-- /main -->
+
+    </div>
+    <!-- /content -->
+
+
+    <!-- footer -->
+    <footer id="footer" class="bg-white shadow">
+      <div class="p-3">
+        <span class="small fw-medium text-muted">&copy; Quick Invoice</span>
+      </div>
+    </footer>
+    <!-- /footer -->
+
+
+  </div>
+  <!-- /#wrapper -->
+
+
+  <!-- printable invoice, built from the form just before exporting / printing -->
+  <div id="invoicePrintArea" class="p-5">
+
+    <div class="d-flex justify-content-between align-items-start mb-5">
+      <div>
+        <div class="fs-4 fw-bold">Your Company</div>
+        <div class="text-muted small">From <a href="company.html">Company</a> settings</div>
+      </div>
+      <div class="text-end">
+        <div class="fs-3 fw-bold">INVOICE</div>
+        <div id="printInvoiceNumber" class="text-muted"></div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+      <div>
+        <div class="text-muted small text-uppercase mb-1">Bill to</div>
+        <div id="printClientName" class="fw-bold"></div>
+        <div id="printClientLocation" class="text-muted"></div>
+      </div>
+      <div class="text-end">
+        <div><span class="text-muted">Issue date:</span> <span id="printDateIssue" class="fw-medium"></span></div>
+        <div><span class="text-muted">Due date:</span> <span id="printDateDue" class="fw-medium"></span></div>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="text-end">Qty</th>
+          <th class="text-end">Price</th>
+          <th class="text-end">Tax</th>
+          <th class="text-end">Total</th>
+        </tr>
+      </thead>
+      <tbody id="printLines"></tbody>
+    </table>
+
+    <div class="d-flex justify-content-end mt-4">
+      <div style="width:280px">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Subtotal</span>
+          <span id="printSubtotal" class="fw-medium"></span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="text-muted">Tax</span>
+          <span id="printTax" class="fw-medium"></span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between">
+          <span class="fw-bold">Total</span>
+          <span id="printTotal" class="fw-bold fs-5"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <div class="text-muted small text-uppercase mb-1">Notes</div>
+      <div id="printNotes"></div>
+    </div>
+
+  </div>
+  <!-- /printable invoice -->
+
+
+  <!-- line item row template, cloned by JS for each invoice line -->
+  <template id="lineRowTemplate">
+    <tr class="js-invoice-line">
+      <td style="min-width:220px">
+        <select class="form-select form-select-sm js-line-product" aria-label="Product"></select>
+        <input type="text" class="form-control form-control-sm mt-1 js-line-desc" placeholder="Description">
+      </td>
+      <td style="width:90px">
+        <input type="number" min="0" step="1" value="1" class="form-control form-control-sm text-end js-line-qty" aria-label="Quantity">
+      </td>
+      <td style="width:130px">
+        <input type="number" min="0" step="0.01" value="0.00" class="form-control form-control-sm text-end js-line-price" aria-label="Unit price">
+      </td>
+      <td style="width:90px">
+        <input type="number" min="0" step="0.01" value="0" class="form-control form-control-sm text-end js-line-tax" aria-label="Tax percent">
+      </td>
+      <td style="width:130px" class="text-end fw-medium js-line-total">$0.00</td>
+      <td style="width:40px" class="text-end">
+        <button type="button" class="btn btn-sm btn-icon btn-light rounded-circle js-line-remove" aria-label="Remove line">
+          <svg width="14px" height="14px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+
+  <script src="assets/js/core.min.js"></script>
+  <script src="assets/js/vendor_bundle.min.js"></script>
+
+  <!-- invoice builder : uses the same products / clients sample data as products.html / clients.html -->
+  <script>
+    (function () {
+
+      // placeholder data — matches the sample rows in products.html;
+      // once there is a backend this will come from the product list instead
+      var PRODUCTS = [
+        { id: '1', name: 'Website Design',    price: 850.00, tax: 0,  unit: 'project' },
+        { id: '2', name: 'Consulting',        price: 60.00,  tax: 19, unit: 'hour' },
+        { id: '3', name: 'Hosting — Monthly', price: 15.00,  tax: 19, unit: 'month' }
+      ];
+
+      // placeholder data — matches the sample rows in invoices.html;
+      // once there is a backend this will be loaded by invoice id instead
+      var SAMPLE_INVOICES = {
+        '1': {
+          number: 'INV-0001', clientId: '3', status: 'overdue',
+          issueDate: '2026-10-12', dueDate: '2026-10-26',
+          notes: 'Thank you for your business.',
+          lines: [ { productId: '2', qty: 1 } ]
+        },
+        '2': {
+          number: 'INV-0002', clientId: '2', status: 'paid',
+          issueDate: '2026-11-05', dueDate: '2026-11-19',
+          notes: 'Thank you for your business.',
+          lines: [ { productId: '2', qty: 2 }, { productId: '3', qty: 2 } ]
+        },
+        '3': {
+          number: 'INV-0003', clientId: '1', status: 'pending',
+          issueDate: '2026-11-20', dueDate: '2026-12-04',
+          notes: 'Thank you for your business.',
+          lines: [
+            { productId: '1', qty: 1 },
+            { productId: '2', qty: 2 },
+            { desc: 'Rush delivery fee', qty: 1, price: 18.70, tax: 0 }
+          ]
+        },
+        '4': {
+          number: 'INV-0004', clientId: '1', status: 'paid',
+          issueDate: '2026-06-15', dueDate: '2026-06-29',
+          notes: 'Thank you for your business.',
+          lines: [ { productId: '3', qty: 6 } ]
+        },
+        '5': {
+          number: 'INV-0005', clientId: '3', status: 'paid',
+          issueDate: '2025-09-10', dueDate: '2025-09-24',
+          notes: 'Thank you for your business.',
+          lines: [ { productId: '2', qty: 5 } ]
+        }
+      };
+
+      var editId = new URLSearchParams(location.search).get('id');
+      var editingInvoice = editId ? SAMPLE_INVOICES[editId] : null;
+
+      var tbody = document.getElementById('invoiceLines');
+      var template = document.getElementById('lineRowTemplate');
+
+      function currency(n) {
+        n = isFinite(n) ? n : 0;
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function buildProductOptions(select) {
+        var optCustom = document.createElement('option');
+        optCustom.value = '';
+        optCustom.textContent = 'Custom line';
+        select.appendChild(optCustom);
+
+        PRODUCTS.forEach(function (p) {
+          var o = document.createElement('option');
+          o.value = p.id;
+          o.textContent = p.name;
+          o.dataset.price = p.price;
+          o.dataset.tax = p.tax;
+          o.dataset.unit = p.unit;
+          select.appendChild(o);
+        });
+      }
+
+      function addLine() {
+        var tr = template.content.firstElementChild.cloneNode(true);
+        buildProductOptions(tr.querySelector('.js-line-product'));
+        tbody.appendChild(tr);
+        recalcAll();
+      }
+
+      function addLineFromData(data) {
+        addLine();
+        var tr = tbody.lastElementChild;
+        var product = data.productId && PRODUCTS.filter(function (p) { return p.id === data.productId; })[0];
+
+        tr.querySelector('.js-line-product').value = data.productId || '';
+        tr.querySelector('.js-line-qty').value = data.qty || 1;
+
+        if (product) {
+          tr.querySelector('.js-line-desc').value = product.name + (product.unit ? ' (' + product.unit + ')' : '');
+          tr.querySelector('.js-line-price').value = product.price.toFixed(2);
+          tr.querySelector('.js-line-tax').value = product.tax;
+        } else {
+          tr.querySelector('.js-line-desc').value = data.desc || '';
+          tr.querySelector('.js-line-price').value = (data.price || 0).toFixed(2);
+          tr.querySelector('.js-line-tax').value = data.tax || 0;
+        }
+
+        recalcAll();
+      }
+
+      function recalcLine(tr) {
+        var qty = parseFloat(tr.querySelector('.js-line-qty').value) || 0;
+        var price = parseFloat(tr.querySelector('.js-line-price').value) || 0;
+        var taxPct = parseFloat(tr.querySelector('.js-line-tax').value) || 0;
+        var sub = qty * price;
+        var tax = sub * (taxPct / 100);
+        tr.querySelector('.js-line-total').textContent = currency(sub + tax);
+        return { sub: sub, tax: tax };
+      }
+
+      function recalcAll() {
+        var subtotal = 0, taxTotal = 0;
+        tbody.querySelectorAll('tr').forEach(function (tr) {
+          var r = recalcLine(tr);
+          subtotal += r.sub;
+          taxTotal += r.tax;
+        });
+        document.getElementById('sumSubtotal').textContent = currency(subtotal);
+        document.getElementById('sumTax').textContent = currency(taxTotal);
+        document.getElementById('sumTotal').textContent = currency(subtotal + taxTotal);
+        buildPrintable();
+      }
+
+      tbody.addEventListener('input', function (e) {
+        if (e.target.closest('tr')) recalcAll();
+      });
+
+      tbody.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('js-line-product')) return;
+        var tr = e.target.closest('tr');
+        var opt = e.target.selectedOptions[0];
+        if (opt && opt.value) {
+          tr.querySelector('.js-line-price').value = parseFloat(opt.dataset.price).toFixed(2);
+          tr.querySelector('.js-line-tax').value = opt.dataset.tax;
+          tr.querySelector('.js-line-desc').value = opt.textContent + (opt.dataset.unit ? ' (' + opt.dataset.unit + ')' : '');
+        }
+        recalcAll();
+      });
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('.js-line-remove');
+        if (!btn) return;
+        btn.closest('tr').remove();
+        recalcAll();
+      });
+
+      document.getElementById('btnAddLine').addEventListener('click', addLine);
+
+      // a paid invoice can only be viewed — nothing on it is editable anymore
+      function makeReadOnly() {
+        document.title = 'View invoice · Quick Invoice';
+        document.getElementById('pageTitle').textContent = 'View invoice';
+        document.getElementById('breadcrumbCurrent').textContent = 'View invoice';
+
+        ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes'].forEach(function (id) {
+          document.getElementById(id).disabled = true;
+        });
+
+        document.getElementById('btnAddLine').hidden = true;
+
+        tbody.querySelectorAll('tr').forEach(function (tr) {
+          tr.querySelectorAll('select, input, textarea').forEach(function (el) { el.disabled = true; });
+          var removeBtn = tr.querySelector('.js-line-remove');
+          if (removeBtn) removeBtn.hidden = true;
+        });
+
+        var saveBtn = document.getElementById('btnSaveLabel').closest('button');
+        if (saveBtn) saveBtn.hidden = true;
+
+        var notice = document.createElement('div');
+        notice.className = 'alert alert-secondary small mb-4';
+        notice.textContent = 'This invoice is paid, so it is read-only.';
+        document.getElementById('invoiceForm').insertBefore(notice, document.getElementById('invoiceForm').firstChild);
+      }
+
+      if (editingInvoice) {
+
+        // editing a known sample invoice — load its data into the form
+        document.title = 'Edit invoice · Quick Invoice';
+        document.getElementById('pageTitle').textContent = 'Edit invoice';
+        document.getElementById('breadcrumbCurrent').textContent = 'Edit invoice';
+        document.getElementById('btnSaveLabel').textContent = 'Save changes';
+
+        document.getElementById('invoice-number').value = editingInvoice.number;
+        document.getElementById('invoice-client').value = editingInvoice.clientId;
+        document.getElementById('invoice-date-issue').value = editingInvoice.issueDate;
+        document.getElementById('invoice-date-due').value = editingInvoice.dueDate;
+        document.getElementById('invoice-notes').value = editingInvoice.notes;
+
+        editingInvoice.lines.forEach(addLineFromData);
+
+        if (editingInvoice.status === 'paid') {
+          makeReadOnly();
+        }
+
+      } else {
+
+        // default issue / due dates — set before the starter lines so the first
+        // recalc (and the printable view it builds) already has real dates
+        var today = new Date();
+        var due = new Date(today.getTime() + 14 * 24 * 60 * 60 * 1000);
+        document.getElementById('invoice-date-issue').value = today.toISOString().slice(0, 10);
+        document.getElementById('invoice-date-due').value = due.toISOString().slice(0, 10);
+
+        // seed with two blank starter lines
+        addLine();
+        addLine();
+
+      }
+
+      // keep the printable view in sync with every other field too, not just
+      // the line items, so it is always current whether exported via the
+      // button below or printed directly (e.g. Ctrl+P)
+      ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', buildPrintable);
+        document.getElementById(id).addEventListener('change', buildPrintable);
+      });
+
+      document.getElementById('invoiceForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('This is a static prototype — saving invoices will be wired up once there is a backend.');
+      });
+
+      function buildPrintable() {
+        var clientSelect = document.getElementById('invoice-client');
+        var clientOpt = clientSelect.selectedOptions[0];
+
+        document.getElementById('printInvoiceNumber').textContent = document.getElementById('invoice-number').value;
+        document.getElementById('printClientName').textContent = (clientOpt && clientOpt.value) ? clientOpt.textContent : 'No client selected';
+        document.getElementById('printClientLocation').textContent = (clientOpt && clientOpt.dataset.location) ? clientOpt.dataset.location : '';
+        document.getElementById('printDateIssue').textContent = document.getElementById('invoice-date-issue').value;
+        document.getElementById('printDateDue').textContent = document.getElementById('invoice-date-due').value;
+        document.getElementById('printNotes').textContent = document.getElementById('invoice-notes').value;
+
+        var printLines = document.getElementById('printLines');
+        printLines.innerHTML = '';
+
+        tbody.querySelectorAll('tr').forEach(function (tr) {
+          var desc = tr.querySelector('.js-line-desc').value || 'Custom line';
+          var qty = parseFloat(tr.querySelector('.js-line-qty').value) || 0;
+          var price = parseFloat(tr.querySelector('.js-line-price').value) || 0;
+          var taxPct = parseFloat(tr.querySelector('.js-line-tax').value) || 0;
+          var total = qty * price * (1 + taxPct / 100);
+
+          var row = document.createElement('tr');
+          [desc, qty, currency(price), taxPct + '%', currency(total)].forEach(function (value, i) {
+            var cell = document.createElement('td');
+            if (i > 0) cell.className = 'text-end';
+            cell.textContent = value;
+            row.appendChild(cell);
+          });
+          printLines.appendChild(row);
+        });
+
+        document.getElementById('printSubtotal').textContent = document.getElementById('sumSubtotal').textContent;
+        document.getElementById('printTax').textContent = document.getElementById('sumTax').textContent;
+        document.getElementById('printTotal').textContent = document.getElementById('sumTotal').textContent;
+      }
+
+      document.getElementById('btnExportPdf').addEventListener('click', function () {
+        buildPrintable();
+        window.print();
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
