@@ -6,7 +6,10 @@
     <title>Any Radio Moldova</title>
     <meta name="description" content="Listen to live Moldovan radio stations online at anyradio.md or with the Android app: Google Cast, Android Auto, favorites, search, sleep timer, dark theme and 4 languages. iPhone app coming soon.">
     <link rel="icon" href="assets/icon.png" type="image/png">
+    <link rel="stylesheet" href="../stores.css">
     <style>
+        :root { --store-accent: #2ed573; --store-accent-ink: #081640; }
+
         body {
             margin: 0;
             font-family: Segoe UI,Roboto,Arial,sans-serif;
@@ -77,25 +80,6 @@
                 color: white;
                 border: 1px solid rgba(255,255,255,.6);
             }
-
-            .button.disabled {
-                background: rgba(255,255,255,.08);
-                color: rgba(255,255,255,.55);
-                border: 1px solid rgba(255,255,255,.2);
-                cursor: not-allowed;
-            }
-
-                .button.disabled .soon {
-                    display: inline-block;
-                    margin-left: 8px;
-                    padding: 2px 8px;
-                    border-radius: 999px;
-                    background: rgba(46,213,115,.18);
-                    color: #2ed573;
-                    font-size: 12px;
-                    font-weight: 600;
-                    vertical-align: middle;
-                }
 
         .card a {
             color: #0046ae;
@@ -171,15 +155,17 @@
                     Live Moldovan radio stations — in your browser, on your phone, in the car or on your speakers.
                 </p>
                 <div class="buttons">
-                    <a class="button"
-                       href="https://play.google.com/store/apps/details?id=com.dumitrucondrea.stream.anyradio">
-                        Download on Google Play
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.dumitrucondrea.stream.anyradio">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2zm11.1 11.3 2.9 2.9-11.3 6.5c-.4.2-.8.3-1.1.2zm3.9-4.3L21 10.2c.9.5.9 1.2.9 1.8s0 1.3-.9 1.8l-2.4 1.4-3.1-3.2zm-1-.6-3 3L5.3 1.3c.3-.1.7 0 1.1.2z"/></svg>
+                        <span><small>Get it on</small><b>Google Play</b></span>
+                    </a>
+                    <a class="store disabled" aria-disabled="true" role="link" title="Coming soon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2.1-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+                        <span><small>Download on the</small><b>App Store</b></span>
+                        <span class="soon">Coming soon</span>
                     </a>
                     <a class="button outline" href="https://anyradio.md">
                         Listen online at anyradio.md
-                    </a>
-                    <a class="button disabled" aria-disabled="true" role="link" title="Coming soon">
-                        Download on the App Store <span class="soon">Coming soon</span>
                     </a>
                 </div>
             </div>

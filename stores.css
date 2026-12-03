@@ -1,0 +1,47 @@
+/* Store buttons (Google Play / App Store), same look as anyradio.md.
+   Pages can set --store-accent for the "Coming soon" badge colour. */
+.stores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.store {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 172px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 10px;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    transition: border-color .15s, transform .15s;
+}
+
+    .store:hover { border-color: rgba(255, 255, 255, .7); transform: translateY(-1px); }
+    .store svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+    .store small { display: block; font-size: 11px; color: rgba(255, 255, 255, .7); line-height: 1.2; font-weight: 400; }
+    .store b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
+
+    .store.disabled { cursor: not-allowed; opacity: .6; }
+    .store.disabled:hover { border-color: rgba(255, 255, 255, .28); transform: none; }
+
+    .store .soon {
+        position: absolute;
+        top: -9px;
+        right: -8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--store-accent, #2ed573);
+        color: var(--store-accent-ink, #081640);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: .02em;
+        white-space: nowrap;
+    }
