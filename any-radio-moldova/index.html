@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Any Radio Moldova</title>
-    <meta name="description" content="Listen to 82 live Moldovan radio stations. Background playback, Google Cast, Android Auto, favorites, search, sleep timer, dark theme and 4 languages.">
+    <meta name="description" content="Listen to live Moldovan radio stations online at anyradio.md or with the Android app: Google Cast, Android Auto, favorites, search, sleep timer, dark theme and 4 languages. iPhone app coming soon.">
     <link rel="icon" href="assets/icon.png" type="image/png">
     <style>
         body {
@@ -55,15 +55,51 @@
             opacity: .9;
         }
 
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
         .button {
             display: inline-block;
-            margin-top: 30px;
             padding: 16px 32px;
             background: #ffd200;
             color: #081640;
             text-decoration: none;
             border-radius: 12px;
             font-weight: bold;
+        }
+
+            .button.outline {
+                background: transparent;
+                color: white;
+                border: 1px solid rgba(255,255,255,.6);
+            }
+
+            .button.disabled {
+                background: rgba(255,255,255,.08);
+                color: rgba(255,255,255,.55);
+                border: 1px solid rgba(255,255,255,.2);
+                cursor: not-allowed;
+            }
+
+                .button.disabled .soon {
+                    display: inline-block;
+                    margin-left: 8px;
+                    padding: 2px 8px;
+                    border-radius: 999px;
+                    background: rgba(46,213,115,.18);
+                    color: #2ed573;
+                    font-size: 12px;
+                    font-weight: 600;
+                    vertical-align: middle;
+                }
+
+        .card a {
+            color: #0046ae;
+            font-weight: 600;
         }
 
         section {
@@ -132,12 +168,20 @@
             <div>
                 <h1>Any Radio <span>Moldova</span></h1>
                 <p class="subtitle">
-                    82 live Moldovan radio stations — at home, in the car, or on your speakers.
+                    Live Moldovan radio stations — in your browser, on your phone, in the car or on your speakers.
                 </p>
-                <a class="button"
-                   href="https://play.google.com/store/apps/details?id=com.dumitrucondrea.stream.anyradio">
-                    Download on Google Play
-                </a>
+                <div class="buttons">
+                    <a class="button"
+                       href="https://play.google.com/store/apps/details?id=com.dumitrucondrea.stream.anyradio">
+                        Download on Google Play
+                    </a>
+                    <a class="button outline" href="https://anyradio.md">
+                        Listen online at anyradio.md
+                    </a>
+                    <a class="button disabled" aria-disabled="true" role="link" title="Coming soon">
+                        Download on the App Store <span class="soon">Coming soon</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -146,8 +190,16 @@
             <h2>Features</h2>
             <div class="features">
                 <div class="card">
-                    <h3>82 Live Stations</h3>
+                    <h3>Live Moldovan Stations</h3>
                     <p>Music, news and talk radio from Moldova, plus Hit FM, Radio ROKS, Radio Relax and Radio ZUM channels.</p>
+                </div>
+                <div class="card">
+                    <h3>Listen on the Web</h3>
+                    <p>No install needed: open <a href="https://anyradio.md">anyradio.md</a> in any browser, on a computer or phone. Search, categories, favorites, light and dark theme, in Romanian, English and Russian.</p>
+                </div>
+                <div class="card">
+                    <h3>iPhone App Coming Soon</h3>
+                    <p>An iPhone version is on the way. Until then, iPhone users can listen at <a href="https://anyradio.md">anyradio.md</a> in Safari.</p>
                 </div>
                 <div class="card">
                     <h3>Search &amp; Categories</h3>
@@ -205,9 +257,9 @@
     </section>
     <footer>
         <p><strong>Any Radio Moldova</strong></p>
-        <p>Live Moldovan radio streaming for Android.</p>
+        <p>Live Moldovan radio on the web and on Android. iPhone app coming soon.</p>
         <p>
-            <a href="privacy.html">Privacy Policy</a> · <a href="../">More apps</a>
+            <a href="https://anyradio.md">anyradio.md</a> · <a href="privacy.html">Privacy Policy</a> · <a href="../">More apps</a>
         </p>
     </footer>
 </body>
