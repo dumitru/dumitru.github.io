@@ -40,7 +40,21 @@
 
           </div>
 
-          <span class="fw-medium text-muted small d-none d-lg-inline">Quick Invoice</span>
+          <!-- active organization -->
+          <div class="dropdown">
+            <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="activeOrgDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span id="activeOrgLabel">Quick Invoice Ltd</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
+              <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
+              <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+            </div>
+          </div>
+          <!-- /active organization -->
 
         </nav>
       </div>
@@ -294,6 +308,24 @@
 
   <script src="assets/js/core.min.js"></script>
   <script src="assets/js/vendor_bundle.min.js"></script>
+
+  <!-- active organization — persisted in localStorage so the choice carries across pages -->
+  <script>
+    (function () {
+      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      var label = document.getElementById('activeOrgLabel');
+      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+
+      document.querySelectorAll('.js-active-org').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          localStorage.setItem('qi_active_org_id', link.dataset.orgId);
+          location.reload();
+        });
+      });
+    })();
+  </script>
 
   <!-- client details — placeholder data matching clients.html / invoices.html's sample rows;
        once there is a backend this will be loaded by client id instead -->
