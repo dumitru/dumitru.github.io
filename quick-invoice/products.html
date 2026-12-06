@@ -205,10 +205,10 @@
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="productsTableBody">
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="1">
                     <td>
                       <span class="d-block fw-medium">Website Design</span>
                       <small class="d-block text-muted">Custom responsive website design</small>
@@ -238,7 +238,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="1">
                     <td>
                       <span class="d-block fw-medium">Consulting</span>
                       <small class="d-block text-muted">Technical consulting &amp; planning</small>
@@ -268,7 +268,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="1">
                     <td>
                       <span class="d-block fw-medium">Hosting — Monthly</span>
                       <small class="d-block text-muted">Managed web hosting plan</small>
@@ -276,6 +276,36 @@
                     <td>$15.00</td>
                     <td>19%</td>
                     <td class="text-muted">month</td>
+                    <td class="text-end">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
+                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                          </svg>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
+                          <a href="#" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalAddProduct">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                            Edit
+                          </a>
+                          <a href="#" class="dropdown-item text-danger">
+                            <svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            Delete
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- sample row -->
+                  <tr data-org="2">
+                    <td>
+                      <span class="d-block fw-medium">Translation Services</span>
+                      <small class="d-block text-muted">Document translation</small>
+                    </td>
+                    <td>$45.00</td>
+                    <td>19%</td>
+                    <td class="text-muted">hour</td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -400,6 +430,24 @@
           location.reload();
         });
       });
+
+      // products belong to an organization too — only show the active one's
+      var tbody = document.getElementById('productsTableBody');
+      var visibleCount = 0;
+      tbody.querySelectorAll('tr').forEach(function (row) {
+        row.hidden = row.dataset.org !== activeId;
+        if (!row.hidden) visibleCount++;
+      });
+
+      if (visibleCount === 0) {
+        var emptyRow = document.createElement('tr');
+        var emptyCell = document.createElement('td');
+        emptyCell.colSpan = 5;
+        emptyCell.className = 'text-muted text-center py-4';
+        emptyCell.textContent = 'No products for this organization yet.';
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
+      }
     })();
   </script>
 

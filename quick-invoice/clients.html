@@ -205,10 +205,10 @@
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="clientsTableBody">
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="1">
                     <td>
                       <a href="client-view.html?id=1" class="d-block fw-medium link-normal">Acme Corp</a>
                       <small class="d-block text-muted">New York, US</small>
@@ -238,7 +238,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="1">
                     <td>
                       <a href="client-view.html?id=2" class="d-block fw-medium link-normal">Blue Harbor Ltd</a>
                       <small class="d-block text-muted">London, UK</small>
@@ -268,7 +268,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr>
+                  <tr data-org="2">
                     <td>
                       <a href="client-view.html?id=3" class="d-block fw-medium link-normal">Peter Cole</a>
                       <small class="d-block text-muted">Berlin, DE</small>
@@ -431,6 +431,24 @@
           location.reload();
         });
       });
+
+      // clients belong to an organization too — only show the active one's
+      var tbody = document.getElementById('clientsTableBody');
+      var visibleCount = 0;
+      tbody.querySelectorAll('tr').forEach(function (row) {
+        row.hidden = row.dataset.org !== activeId;
+        if (!row.hidden) visibleCount++;
+      });
+
+      if (visibleCount === 0) {
+        var emptyRow = document.createElement('tr');
+        var emptyCell = document.createElement('td');
+        emptyCell.colSpan = 5;
+        emptyCell.className = 'text-muted text-center py-4';
+        emptyCell.textContent = 'No clients for this organization yet.';
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
+      }
     })();
   </script>
 
