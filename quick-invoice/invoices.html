@@ -166,6 +166,14 @@
               </div>
 
               <div class="col-auto">
+                <select id="orgFilter" class="form-select form-select-sm w-auto" aria-label="Filter by organization">
+                  <option value="all" selected>All organizations</option>
+                  <option value="1">Quick Invoice Ltd</option>
+                  <option value="2">Nordview Consulting</option>
+                </select>
+              </div>
+
+              <div class="col-auto">
                 <select id="statusFilter" class="form-select form-select-sm w-auto" aria-label="Filter by status">
                   <option value="all" selected>All statuses</option>
                   <option value="pending">Pending</option>
@@ -196,6 +204,7 @@
                   <tr>
                     <th class="small text-muted">INVOICE</th>
                     <th class="small text-muted">CLIENT</th>
+                    <th class="small text-muted">ORGANIZATION</th>
                     <th class="small text-muted" style="width:120px">ISSUED</th>
                     <th class="small text-muted" style="width:120px">DUE</th>
                     <th class="small text-muted text-end" style="width:120px">TOTAL</th>
@@ -206,9 +215,10 @@
                 <tbody id="invoiceTableBody">
 
                   <!-- sample row -->
-                  <tr data-status="paid">
+                  <tr data-status="paid" data-org="2">
                     <td><a href="invoice-add.html?id=5" class="link-normal fw-medium">INV-0005</a></td>
                     <td>Peter Cole</td>
+                    <td>Nordview Consulting</td>
                     <td class="text-muted">2025-09-10</td>
                     <td class="text-muted">2025-09-24</td>
                     <td class="text-end fw-medium">$357.00</td>
@@ -231,9 +241,10 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-status="paid">
+                  <tr data-status="paid" data-org="1">
                     <td><a href="invoice-add.html?id=4" class="link-normal fw-medium">INV-0004</a></td>
                     <td>Acme Corp</td>
+                    <td>Quick Invoice Ltd</td>
                     <td class="text-muted">2026-06-15</td>
                     <td class="text-muted">2026-06-29</td>
                     <td class="text-end fw-medium">$107.10</td>
@@ -256,9 +267,10 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-status="pending">
+                  <tr data-status="pending" data-org="1">
                     <td><a href="invoice-add.html?id=3" class="link-normal fw-medium">INV-0003</a></td>
                     <td>Acme Corp</td>
+                    <td>Quick Invoice Ltd</td>
                     <td class="text-muted">2026-11-20</td>
                     <td class="text-muted">2026-12-04</td>
                     <td class="text-end fw-medium">$1,011.50</td>
@@ -293,9 +305,10 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-status="paid">
+                  <tr data-status="paid" data-org="1">
                     <td><a href="invoice-add.html?id=2" class="link-normal fw-medium">INV-0002</a></td>
                     <td>Blue Harbor Ltd</td>
+                    <td>Quick Invoice Ltd</td>
                     <td class="text-muted">2026-11-05</td>
                     <td class="text-muted">2026-11-19</td>
                     <td class="text-end fw-medium">$178.50</td>
@@ -318,9 +331,10 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-status="overdue">
+                  <tr data-status="overdue" data-org="2">
                     <td><a href="invoice-add.html?id=1" class="link-normal fw-medium">INV-0001</a></td>
                     <td>Peter Cole</td>
+                    <td>Nordview Consulting</td>
                     <td class="text-muted">2026-10-12</td>
                     <td class="text-muted">2026-10-26</td>
                     <td class="text-end fw-medium">$71.40</td>
@@ -391,6 +405,7 @@
 
       var tbody = document.getElementById('invoiceTableBody');
       var statusFilter = document.getElementById('statusFilter');
+      var orgFilter = document.getElementById('orgFilter');
 
       var BADGES = {
         pending:   { className: 'badge bg-warning-soft',   label: 'Pending' },
@@ -431,19 +446,28 @@
 
       function applyFilter() {
         var status = statusFilter.value;
+        var org = orgFilter.value;
         tbody.querySelectorAll('tr').forEach(function (row) {
-          row.hidden = (status !== 'all' && row.dataset.status !== status);
+          var matchesStatus = status === 'all' || row.dataset.status === status;
+          var matchesOrg = org === 'all' || row.dataset.org === org;
+          row.hidden = !(matchesStatus && matchesOrg);
         });
       }
 
-      // honor ?status=pending / ?status=overdue links from the dashboard
-      var urlStatus = new URLSearchParams(location.search).get('status');
+      // honor ?status=pending / ?org=1 links from elsewhere in the app
+      var urlParams = new URLSearchParams(location.search);
+      var urlStatus = urlParams.get('status');
+      var urlOrg = urlParams.get('org');
       if (urlStatus && statusFilter.querySelector('option[value="' + urlStatus + '"]')) {
         statusFilter.value = urlStatus;
+      }
+      if (urlOrg && orgFilter.querySelector('option[value="' + urlOrg + '"]')) {
+        orgFilter.value = urlOrg;
       }
 
       tbody.querySelectorAll('tr').forEach(refreshRowActions);
       statusFilter.addEventListener('change', applyFilter);
+      orgFilter.addEventListener('change', applyFilter);
       applyFilter();
 
       tbody.addEventListener('click', function (e) {
