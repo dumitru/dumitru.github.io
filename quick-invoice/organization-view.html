@@ -195,6 +195,24 @@
             <a href="organizations.html" class="btn btn-sm btn-light">Back to organizations</a>
           </div>
           <div class="card-body">
+            <div class="d-flex align-items-center gap-4 mb-4 pb-4 border-bottom">
+              <div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:80px;height:80px;overflow:hidden;flex:none">
+                <img id="logoPreview" src="" alt="Organization logo" style="display:none;width:100%;height:100%;object-fit:contain">
+                <svg id="logoPlaceholder" width="32px" height="32px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="fw-medium mb-1">Logo</div>
+                <div class="small text-muted mb-2">Shown on the invoices this organization issues.</div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-light" id="btnChangeLogo">Upload logo</button>
+                  <button type="button" class="btn btn-sm btn-light text-danger" id="btnRemoveLogo" style="display:none">Remove</button>
+                </div>
+                <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="d-none">
+              </div>
+            </div>
             <div class="row g-4">
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Name</div>
@@ -629,6 +647,70 @@
         var row = btn.closest('tr');
         if (confirm('Remove this entry?')) {
           row.remove();
+        }
+      });
+
+      // logo — stored as a data URL in localStorage per organization, since
+      // there is no backend yet; invoice-add.html reads the same key to
+      // print it on the organization's invoices
+      var LOGO_KEY = 'qi_org_logo_' + orgId;
+      var logoPreview = document.getElementById('logoPreview');
+      var logoPlaceholder = document.getElementById('logoPlaceholder');
+      var btnChangeLogo = document.getElementById('btnChangeLogo');
+      var btnRemoveLogo = document.getElementById('btnRemoveLogo');
+      var logoFileInput = document.getElementById('logoFileInput');
+
+      function renderLogo() {
+        var dataUrl = localStorage.getItem(LOGO_KEY);
+        if (dataUrl) {
+          logoPreview.src = dataUrl;
+          logoPreview.style.display = '';
+          logoPlaceholder.style.display = 'none';
+          btnChangeLogo.textContent = 'Change logo';
+          btnRemoveLogo.style.display = '';
+        } else {
+          logoPreview.removeAttribute('src');
+          logoPreview.style.display = 'none';
+          logoPlaceholder.style.display = '';
+          btnChangeLogo.textContent = 'Upload logo';
+          btnRemoveLogo.style.display = 'none';
+        }
+      }
+      renderLogo();
+
+      btnChangeLogo.addEventListener('click', function () {
+        logoFileInput.click();
+      });
+
+      logoFileInput.addEventListener('change', function () {
+        var file = logoFileInput.files[0];
+        logoFileInput.value = '';
+        if (!file) return;
+        if (!file.type.match(/^image\//)) {
+          alert('Please choose an image file.');
+          return;
+        }
+        if (file.size > 1.5 * 1024 * 1024) {
+          alert('Please choose an image smaller than 1.5 MB.');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            localStorage.setItem(LOGO_KEY, reader.result);
+          } catch (err) {
+            alert('Could not save this logo (storage limit reached). Try a smaller image.');
+            return;
+          }
+          renderLogo();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnRemoveLogo.addEventListener('click', function () {
+        if (confirm("Remove this organization's logo?")) {
+          localStorage.removeItem(LOGO_KEY);
+          renderLogo();
         }
       });
 

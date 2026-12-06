@@ -388,9 +388,12 @@
   <div id="invoicePrintArea" class="p-5">
 
     <div class="d-flex justify-content-between align-items-start mb-5">
-      <div>
-        <div class="fs-4 fw-bold">Your Company</div>
-        <div class="text-muted small">From your <a href="organizations.html">organization</a> settings</div>
+      <div class="d-flex align-items-center gap-3">
+        <img id="printOrgLogo" src="" alt="" style="display:none;max-height:56px;max-width:140px;object-fit:contain">
+        <div>
+          <div id="printOrgName" class="fs-4 fw-bold">Your Company</div>
+          <div class="text-muted small">From your <a href="organizations.html">organization</a> settings</div>
+        </div>
       </div>
       <div class="text-end">
         <div class="fs-3 fw-bold">INVOICE</div>
@@ -489,6 +492,18 @@
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
       var label = document.getElementById('activeOrgLabel');
       if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+
+      // printed invoice header: active organization's name and, if uploaded
+      // on its organization page, its logo
+      var printOrgName = document.getElementById('printOrgName');
+      if (printOrgName) printOrgName.textContent = ORGS[activeId] || ORGS['1'];
+
+      var printOrgLogo = document.getElementById('printOrgLogo');
+      var orgLogoDataUrl = localStorage.getItem('qi_org_logo_' + activeId);
+      if (printOrgLogo && orgLogoDataUrl) {
+        printOrgLogo.src = orgLogoDataUrl;
+        printOrgLogo.style.display = '';
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
