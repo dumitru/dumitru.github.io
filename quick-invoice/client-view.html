@@ -40,21 +40,45 @@
 
           </div>
 
-          <!-- active organization -->
-          <div class="dropdown">
-            <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="activeOrgDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-              <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              <span id="activeOrgLabel">Quick Invoice Ltd</span>
-            </button>
-            <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-              <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-              <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+          <!-- header right : active organization + user menu -->
+          <div class="d-flex align-items-center gap-2">
+
+            <!-- active organization -->
+            <div class="dropdown">
+              <button class="btn btn-sm btn-light d-flex align-items-center gap-2" type="button" id="activeOrgDropdown">
+                <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span id="activeOrgLabel">Quick Invoice Ltd</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
+                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
+                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              </div>
             </div>
+            <!-- /active organization -->
+
+            <!-- user menu -->
+            <div class="dropdown">
+              <button class="btn btn-sm btn-icon btn-light dropdown-toggle rounded-circle" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">
+                <span class="small fw-bold">DC</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-invert dropdown-menu-end p-0 mt-2" aria-labelledby="userMenuDropdown" style="width:240px">
+                <div class="dropdown-header bg-primary bg-gradient rounded rounded-bottom-0 text-white small p-3">
+                  <span class="d-block fw-medium text-truncate">Dumitru Condrea</span>
+                  <span class="d-block smaller fw-medium text-truncate">dumitru@quickinvoice.example</span>
+                </div>
+                <div class="dropdown-divider mb-0"></div>
+                <a href="settings.html" class="dropdown-item text-truncate">Settings</a>
+                <div class="dropdown-divider mb-0"></div>
+                <a href="#" class="dropdown-footer fw-medium py-3 px-3">Log out</a>
+              </div>
+            </div>
+            <!-- /user menu -->
+
           </div>
-          <!-- /active organization -->
+          <!-- /header right -->
 
         </nav>
       </div>
@@ -316,6 +340,19 @@
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
       var label = document.getElementById('activeOrgLabel');
       if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+
+      // only act like a dropdown (show the arrow, respond to clicks) when the
+      // user actually has more than one organization to switch between
+      var orgBtn = document.getElementById('activeOrgDropdown');
+      if (orgBtn) {
+        if (Object.keys(ORGS).length > 1) {
+          orgBtn.classList.add('dropdown-toggle');
+          orgBtn.setAttribute('data-bs-toggle', 'dropdown');
+          orgBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          orgBtn.disabled = true;
+        }
+      }
 
       document.querySelectorAll('.js-active-org').forEach(function (link) {
         link.addEventListener('click', function (e) {

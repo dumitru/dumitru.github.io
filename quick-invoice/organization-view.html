@@ -40,21 +40,45 @@
 
           </div>
 
-          <!-- active organization -->
-          <div class="dropdown">
-            <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="activeOrgDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-              <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              <span id="activeOrgLabel">Quick Invoice Ltd</span>
-            </button>
-            <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-              <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-              <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+          <!-- header right : active organization + user menu -->
+          <div class="d-flex align-items-center gap-2">
+
+            <!-- active organization -->
+            <div class="dropdown">
+              <button class="btn btn-sm btn-light d-flex align-items-center gap-2" type="button" id="activeOrgDropdown">
+                <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span id="activeOrgLabel">Quick Invoice Ltd</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
+                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
+                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              </div>
             </div>
+            <!-- /active organization -->
+
+            <!-- user menu -->
+            <div class="dropdown">
+              <button class="btn btn-sm btn-icon btn-light dropdown-toggle rounded-circle" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">
+                <span class="small fw-bold">DC</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-invert dropdown-menu-end p-0 mt-2" aria-labelledby="userMenuDropdown" style="width:240px">
+                <div class="dropdown-header bg-primary bg-gradient rounded rounded-bottom-0 text-white small p-3">
+                  <span class="d-block fw-medium text-truncate">Dumitru Condrea</span>
+                  <span class="d-block smaller fw-medium text-truncate">dumitru@quickinvoice.example</span>
+                </div>
+                <div class="dropdown-divider mb-0"></div>
+                <a href="settings.html" class="dropdown-item text-truncate">Settings</a>
+                <div class="dropdown-divider mb-0"></div>
+                <a href="#" class="dropdown-footer fw-medium py-3 px-3">Log out</a>
+              </div>
+            </div>
+            <!-- /user menu -->
+
           </div>
-          <!-- /active organization -->
+          <!-- /header right -->
 
         </nav>
       </div>
@@ -267,6 +291,7 @@
                   <tr>
                     <th class="small text-muted">NAME</th>
                     <th class="small text-muted">EMAIL</th>
+                    <th class="small text-muted" style="width:110px">ROLE</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
@@ -367,9 +392,17 @@
               <label for="user-name">Full name</label>
             </div>
 
-            <div class="form-floating">
+            <div class="form-floating mb-3">
               <input required type="email" class="form-control" id="user-email" name="user[email]" placeholder="Email address">
               <label for="user-email">Email address</label>
+            </div>
+
+            <div class="form-floating">
+              <select class="form-select" id="user-role" name="user[role]" aria-label="Access level">
+                <option value="write" selected>Write — can create and edit</option>
+                <option value="readonly">Read-only — can only view</option>
+              </select>
+              <label for="user-role">Access level</label>
             </div>
 
             <small class="d-block text-muted mt-3">
@@ -399,6 +432,19 @@
       var label = document.getElementById('activeOrgLabel');
       if (label) label.textContent = ORGS[activeId] || ORGS['1'];
 
+      // only act like a dropdown (show the arrow, respond to clicks) when the
+      // user actually has more than one organization to switch between
+      var orgBtn = document.getElementById('activeOrgDropdown');
+      if (orgBtn) {
+        if (Object.keys(ORGS).length > 1) {
+          orgBtn.classList.add('dropdown-toggle');
+          orgBtn.setAttribute('data-bs-toggle', 'dropdown');
+          orgBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          orgBtn.disabled = true;
+        }
+      }
+
       document.querySelectorAll('.js-active-org').forEach(function (link) {
         link.addEventListener('click', function (e) {
           e.preventDefault();
@@ -424,8 +470,9 @@
             { bankName: 'Revolut Business', iban: 'LT12 3456 7890 1234 5678', swift: 'REVOLT21', currency: 'EUR' }
           ],
           users: [
-            { name: 'Dumitru Condrea', email: 'dumitru@quickinvoice.example' },
-            { name: 'Alex Popescu', email: 'alex@quickinvoice.example' }
+            { name: 'Dumitru Condrea', email: 'dumitru@quickinvoice.example', role: 'owner' },
+            { name: 'Alex Popescu', email: 'alex@quickinvoice.example', role: 'write' },
+            { name: 'Maria Ionescu', email: 'maria@quickinvoice.example', role: 'readonly' }
           ]
         },
         '2': {
@@ -436,7 +483,7 @@
             { bankName: 'Deutsche Bank', iban: 'DE89 3704 0044 0532 0130 00', swift: 'DEUTDEFF', currency: 'EUR' }
           ],
           users: [
-            { name: 'Dumitru Condrea', email: 'dumitru@nordview.example' }
+            { name: 'Dumitru Condrea', email: 'dumitru@nordview.example', role: 'owner' }
           ]
         }
       };
@@ -504,9 +551,15 @@
         });
       }
 
+      var ROLE_BADGES = {
+        owner:    { className: 'badge bg-dark-soft',      label: 'Owner' },
+        write:    { className: 'badge bg-info-soft',      label: 'Write' },
+        readonly: { className: 'badge bg-secondary-soft', label: 'Read-only' }
+      };
+
       var usersTbody = document.getElementById('orgUsers');
       if (org.users.length === 0) {
-        usersTbody.innerHTML = '<tr><td colspan="3" class="text-muted text-center py-4">No users yet.</td></tr>';
+        usersTbody.innerHTML = '<tr><td colspan="4" class="text-muted text-center py-4">No users yet.</td></tr>';
       } else {
         org.users.forEach(function (u) {
           var tr = document.createElement('tr');
@@ -522,17 +575,28 @@
           link.textContent = u.email;
           tdEmail.appendChild(link);
 
+          var tdRole = document.createElement('td');
+          var roleBadge = ROLE_BADGES[u.role] || ROLE_BADGES.readonly;
+          var badgeSpan = document.createElement('span');
+          badgeSpan.className = roleBadge.className;
+          badgeSpan.textContent = roleBadge.label;
+          tdRole.appendChild(badgeSpan);
+
           var tdActions = document.createElement('td');
           tdActions.className = 'text-end';
-          var delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-sm btn-icon btn-light rounded-circle js-remove-row';
-          delBtn.setAttribute('aria-label', 'Remove user');
-          delBtn.innerHTML = '<svg width="14px" height="14px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
-          tdActions.appendChild(delBtn);
+          // the owner created the organization and can't be removed
+          if (u.role !== 'owner') {
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-sm btn-icon btn-light rounded-circle js-remove-row';
+            delBtn.setAttribute('aria-label', 'Remove user');
+            delBtn.innerHTML = '<svg width="14px" height="14px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+            tdActions.appendChild(delBtn);
+          }
 
           tr.appendChild(tdName);
           tr.appendChild(tdEmail);
+          tr.appendChild(tdRole);
           tr.appendChild(tdActions);
           usersTbody.appendChild(tr);
         });
