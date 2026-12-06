@@ -215,6 +215,40 @@
         </div>
         <!-- /invoice stats -->
 
+        <!-- top products -->
+        <div class="row g-4 mb-4">
+
+          <div class="col-md-6">
+            <div class="section p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="text-muted mb-0">Top 5 products by quantity</h6>
+                <select id="topQtyFilter" class="form-select form-select-sm w-auto py-1" aria-label="Filter top products by quantity">
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                  <option value="all">All</option>
+                </select>
+              </div>
+              <ol class="list-unstyled mb-0" id="topProductsByQty"></ol>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="section p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="text-muted mb-0">Top 5 products by sum</h6>
+                <select id="topSumFilter" class="form-select form-select-sm w-auto py-1" aria-label="Filter top products by sum">
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                  <option value="all">All</option>
+                </select>
+              </div>
+              <ol class="list-unstyled mb-0" id="topProductsBySum"></ol>
+            </div>
+          </div>
+
+        </div>
+        <!-- /top products -->
+
         <div class="row g-4">
 
           <div class="col-sm-6 col-md-3">
@@ -335,6 +369,85 @@
 
       document.getElementById('paidFilter').addEventListener('change', renderPaid);
       renderPaid();
+
+      // top products — placeholder data matching products.html and each
+      // invoice's line items in invoice-add.html; cancelled invoices don't
+      // count towards a product's totals, custom (non-catalog) lines aren't
+      // products so they're left out too
+      var PRODUCTS = {
+        '1': 'Website Design',
+        '2': 'Consulting',
+        '3': 'Hosting — Monthly'
+      };
+
+      var INVOICE_LINES = [
+        { invoiceStatus: 'overdue', issueDate: '2026-10-12', productId: '2', qty: 1, price: 60.00 },
+        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '2', qty: 2, price: 60.00 },
+        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '3', qty: 2, price: 15.00 },
+        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '1', qty: 1, price: 850.00 },
+        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '2', qty: 2, price: 60.00 },
+        { invoiceStatus: 'paid',    issueDate: '2026-06-15', productId: '3', qty: 6, price: 15.00 },
+        { invoiceStatus: 'paid',    issueDate: '2025-09-10', productId: '2', qty: 5, price: 60.00 }
+      ];
+
+      function rankProducts(period) {
+        var totals = {};
+
+        INVOICE_LINES.forEach(function (line) {
+          if (line.invoiceStatus === 'cancelled') return;
+
+          var d = new Date(line.issueDate);
+          if (period === 'month' && !(d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth())) return;
+          if (period === 'year' && d.getFullYear() !== today.getFullYear()) return;
+
+          var t = totals[line.productId] || (totals[line.productId] = { qty: 0, sum: 0 });
+          t.qty += line.qty;
+          t.sum += line.qty * line.price;
+        });
+
+        return Object.keys(totals).map(function (id) {
+          return { name: PRODUCTS[id], qty: totals[id].qty, sum: totals[id].sum };
+        });
+      }
+
+      function renderTopProducts(listId, filterId, sortKey, format) {
+        var period = document.getElementById(filterId).value;
+        var ranked = rankProducts(period).sort(function (a, b) { return b[sortKey] - a[sortKey]; }).slice(0, 5);
+        var list = document.getElementById(listId);
+        list.innerHTML = '';
+
+        if (ranked.length === 0) {
+          var empty = document.createElement('li');
+          empty.className = 'text-muted py-2';
+          empty.textContent = 'No data for this period.';
+          list.appendChild(empty);
+          return;
+        }
+
+        ranked.forEach(function (product, i) {
+          var li = document.createElement('li');
+          li.className = 'd-flex justify-content-between align-items-center py-2' + (i < ranked.length - 1 ? ' border-bottom border-light' : '');
+
+          var label = document.createElement('span');
+          label.textContent = (i + 1) + '. ' + product.name;
+
+          var value = document.createElement('span');
+          value.className = 'fw-bold';
+          value.textContent = format(product);
+
+          li.appendChild(label);
+          li.appendChild(value);
+          list.appendChild(li);
+        });
+      }
+
+      function renderTopByQty() { renderTopProducts('topProductsByQty', 'topQtyFilter', 'qty', function (p) { return p.qty + ' unit(s)'; }); }
+      function renderTopBySum() { renderTopProducts('topProductsBySum', 'topSumFilter', 'sum', function (p) { return currency(p.sum); }); }
+
+      document.getElementById('topQtyFilter').addEventListener('change', renderTopByQty);
+      document.getElementById('topSumFilter').addEventListener('change', renderTopBySum);
+      renderTopByQty();
+      renderTopBySum();
 
     })();
   </script>
