@@ -406,15 +406,17 @@
   <script>
     (function () {
 
-      var INVOICES = [
-        { number: 'INV-0005', total: 357.00,  status: 'paid',    issueDate: '2025-09-10' },
-        { number: 'INV-0004', total: 107.10,  status: 'paid',    issueDate: '2026-06-15' },
-        { number: 'INV-0003', total: 1011.50, status: 'pending', issueDate: '2026-11-20' },
-        { number: 'INV-0002', total: 178.50,  status: 'paid',    issueDate: '2026-11-05' },
-        { number: 'INV-0001', total: 71.40,   status: 'overdue', issueDate: '2026-10-12' }
+      var ALL_INVOICES = [
+        { number: 'INV-0005', total: 357.00,  status: 'paid',    issueDate: '2025-09-10', org: '2' },
+        { number: 'INV-0004', total: 107.10,  status: 'paid',    issueDate: '2026-06-15', org: '1' },
+        { number: 'INV-0003', total: 1011.50, status: 'pending', issueDate: '2026-11-20', org: '1' },
+        { number: 'INV-0002', total: 178.50,  status: 'paid',    issueDate: '2026-11-05', org: '1' },
+        { number: 'INV-0001', total: 71.40,   status: 'overdue', issueDate: '2026-10-12', org: '2' }
       ];
 
       var today = new Date();
+      var activeOrgId = localStorage.getItem('qi_active_org_id') || '1';
+      var INVOICES = ALL_INVOICES.filter(function (inv) { return inv.org === activeOrgId; });
 
       function currency(n) {
         n = isFinite(n) ? n : 0;
@@ -456,15 +458,17 @@
         '3': 'Hosting — Monthly'
       };
 
-      var INVOICE_LINES = [
-        { invoiceStatus: 'overdue', issueDate: '2026-10-12', productId: '2', qty: 1, price: 60.00 },
-        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '2', qty: 2, price: 60.00 },
-        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '3', qty: 2, price: 15.00 },
-        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '1', qty: 1, price: 850.00 },
-        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '2', qty: 2, price: 60.00 },
-        { invoiceStatus: 'paid',    issueDate: '2026-06-15', productId: '3', qty: 6, price: 15.00 },
-        { invoiceStatus: 'paid',    issueDate: '2025-09-10', productId: '2', qty: 5, price: 60.00 }
+      var ALL_INVOICE_LINES = [
+        { invoiceStatus: 'overdue', issueDate: '2026-10-12', productId: '2', qty: 1, price: 60.00,  org: '2' },
+        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '2', qty: 2, price: 60.00,  org: '1' },
+        { invoiceStatus: 'paid',    issueDate: '2026-11-05', productId: '3', qty: 2, price: 15.00,  org: '1' },
+        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '1', qty: 1, price: 850.00, org: '1' },
+        { invoiceStatus: 'pending', issueDate: '2026-11-20', productId: '2', qty: 2, price: 60.00,  org: '1' },
+        { invoiceStatus: 'paid',    issueDate: '2026-06-15', productId: '3', qty: 6, price: 15.00,  org: '1' },
+        { invoiceStatus: 'paid',    issueDate: '2025-09-10', productId: '2', qty: 5, price: 60.00,  org: '2' }
       ];
+
+      var INVOICE_LINES = ALL_INVOICE_LINES.filter(function (line) { return line.org === activeOrgId; });
 
       function rankProducts(period) {
         var totals = {};
