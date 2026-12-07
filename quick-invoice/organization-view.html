@@ -51,6 +51,9 @@
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                 </svg>
                 <span id="activeOrgLabel">Quick Invoice Ltd</span>
+                <svg id="activeOrgCaret" class="d-none" width="12px" height="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </button>
               <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
                 <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
@@ -458,6 +461,8 @@
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');
+          var orgCaret = document.getElementById('activeOrgCaret');
+          if (orgCaret) orgCaret.classList.remove('d-none');
         } else {
           orgBtn.disabled = true;
         }
