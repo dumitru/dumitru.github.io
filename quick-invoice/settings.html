@@ -55,9 +55,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -307,16 +306,38 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');

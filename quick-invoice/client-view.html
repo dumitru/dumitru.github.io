@@ -55,9 +55,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -266,7 +265,10 @@
             <div class="row g-4">
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Company</div>
-                <div class="fw-medium" id="fieldName">—</div>
+                <div class="fw-medium d-flex align-items-center gap-2">
+                  <span id="fieldName">—</span>
+                  <span id="fieldActiveBadge" class="badge bg-success-soft">Active</span>
+                </div>
               </div>
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Contact person</div>
@@ -404,16 +406,38 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');
@@ -442,15 +466,19 @@
       var CLIENTS = {
         '1': {
           name: 'Acme Corp', contact: 'John Doe', email: 'john@acme.com', phone: '+1 212 555 0133',
-          address: '350 5th Avenue', city: 'New York', zip: '10118', country: 'United States', taxId: 'US-12-3456789'
+          address: '350 5th Avenue', city: 'New York', zip: '10118', country: 'United States', taxId: 'US-12-3456789', active: true
         },
         '2': {
           name: 'Blue Harbor Ltd', contact: 'Jessica Barden', email: 'jessica@blueharbor.co.uk', phone: '+44 20 7946 0958',
-          address: '22 Harbour Street', city: 'London', zip: 'E1 6AN', country: 'United Kingdom', taxId: 'GB123456789'
+          address: '22 Harbour Street', city: 'London', zip: 'E1 6AN', country: 'United Kingdom', taxId: 'GB123456789', active: true
         },
         '3': {
           name: 'Peter Cole', contact: 'Peter Cole', email: 'peter@example.com', phone: '+49 30 1234 567',
-          address: 'Alexanderplatz 5', city: 'Berlin', zip: '10178', country: 'Germany', taxId: ''
+          address: 'Alexanderplatz 5', city: 'Berlin', zip: '10178', country: 'Germany', taxId: '', active: true
+        },
+        '4': {
+          name: 'Globex Retail', contact: 'Nora Bennett', email: 'nora@globexretail.example', phone: '+1 312 555 0144',
+          address: '400 Michigan Avenue', city: 'Chicago', zip: '60601', country: 'United States', taxId: '', active: false
         }
       };
 
@@ -493,6 +521,9 @@
       document.getElementById('breadcrumbCurrent').textContent = client.name;
 
       document.getElementById('fieldName').textContent = client.name;
+      document.getElementById('fieldActiveBadge').outerHTML = client.active
+        ? '<span class="badge bg-success-soft">Active</span>'
+        : '<span class="badge bg-secondary-soft">Inactive</span>';
       document.getElementById('fieldContact').textContent = client.contact || '—';
       document.getElementById('fieldEmail').textContent = client.email || '—';
       document.getElementById('fieldEmail').href = client.email ? ('mailto:' + client.email) : '#';

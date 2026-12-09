@@ -55,9 +55,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -284,7 +283,10 @@
             <div class="row g-4">
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Name</div>
-                <div class="fw-medium" id="fieldName">—</div>
+                <div class="fw-medium d-flex align-items-center gap-2">
+                  <span id="fieldName">—</span>
+                  <span id="fieldActiveBadge" class="badge bg-success-soft">Active</span>
+                </div>
               </div>
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Email</div>
@@ -300,7 +302,10 @@
               </div>
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Address</div>
-                <div class="fw-medium" id="fieldAddress">—</div>
+                <div class="fw-medium d-flex align-items-center gap-2">
+                  <span id="fieldAddress">—</span>
+                  <span id="fieldAddressActiveBadge" class="badge bg-success-soft">Active</span>
+                </div>
               </div>
               <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">City</div>
@@ -345,6 +350,7 @@
                     <th class="small text-muted">IBAN</th>
                     <th class="small text-muted" style="width:120px">SWIFT / BIC</th>
                     <th class="small text-muted" style="width:90px">CURRENCY</th>
+                    <th class="small text-muted" style="width:100px">STATUS</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
@@ -450,6 +456,11 @@
               </div>
             </div>
 
+            <div class="form-check form-switch mt-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="bank-active" name="bank[active]" checked>
+              <label class="form-check-label" for="bank-active">Bank account is active</label>
+            </div>
+
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
@@ -513,16 +524,38 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');
@@ -552,10 +585,10 @@
         '1': {
           name: 'Quick Invoice Ltd', email: 'hello@quickinvoice.example', phone: '+44 20 7946 1234',
           website: 'quickinvoice.example', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE',
-          country: 'United Kingdom', taxId: 'GB123456789',
+          country: 'United Kingdom', taxId: 'GB123456789', active: true, addressActive: true,
           bankAccounts: [
-            { bankName: 'Lloyds Bank', iban: 'GB29 NWBK 6016 1331 9268 19', swift: 'LOYDGB2L', currency: 'GBP' },
-            { bankName: 'Revolut Business', iban: 'LT12 3456 7890 1234 5678', swift: 'REVOLT21', currency: 'EUR' }
+            { bankName: 'Lloyds Bank', iban: 'GB29 NWBK 6016 1331 9268 19', swift: 'LOYDGB2L', currency: 'GBP', active: true },
+            { bankName: 'Revolut Business', iban: 'LT12 3456 7890 1234 5678', swift: 'REVOLT21', currency: 'EUR', active: false }
           ],
           users: [
             { name: 'Dumitru Condrea', email: 'dumitru@quickinvoice.example', role: 'owner' },
@@ -566,9 +599,9 @@
         '2': {
           name: 'Nordview Consulting', email: 'info@nordview.example', phone: '+49 30 9876 5432',
           website: 'nordview.example', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117',
-          country: 'Germany', taxId: 'DE312456789',
+          country: 'Germany', taxId: 'DE312456789', active: false, addressActive: false,
           bankAccounts: [
-            { bankName: 'Deutsche Bank', iban: 'DE89 3704 0044 0532 0130 00', swift: 'DEUTDEFF', currency: 'EUR' }
+            { bankName: 'Deutsche Bank', iban: 'DE89 3704 0044 0532 0130 00', swift: 'DEUTDEFF', currency: 'EUR', active: true }
           ],
           users: [
             { name: 'Dumitru Condrea', email: 'dumitru@nordview.example', role: 'owner' }
@@ -589,12 +622,20 @@
       document.getElementById('pageTitle').textContent = org.name;
       document.getElementById('breadcrumbCurrent').textContent = org.name;
 
+      function statusBadge(isActive) {
+        return isActive
+          ? '<span class="badge bg-success-soft">Active</span>'
+          : '<span class="badge bg-secondary-soft">Inactive</span>';
+      }
+
       document.getElementById('fieldName').textContent = org.name;
+      document.getElementById('fieldActiveBadge').outerHTML = statusBadge(org.active);
       document.getElementById('fieldEmail').textContent = org.email || '—';
       document.getElementById('fieldEmail').href = org.email ? ('mailto:' + org.email) : '#';
       document.getElementById('fieldPhone').textContent = org.phone || '—';
       document.getElementById('fieldWebsite').textContent = org.website || '—';
       document.getElementById('fieldAddress').textContent = org.address || '—';
+      document.getElementById('fieldAddressActiveBadge').outerHTML = statusBadge(org.addressActive);
       document.getElementById('fieldCity').textContent = org.city || '—';
       document.getElementById('fieldZip').textContent = org.zip || '—';
       document.getElementById('fieldCountry').textContent = org.country || '—';
@@ -602,7 +643,7 @@
 
       var bankTbody = document.getElementById('bankAccounts');
       if (org.bankAccounts.length === 0) {
-        bankTbody.innerHTML = '<tr><td colspan="5" class="text-muted text-center py-4">No bank accounts yet.</td></tr>';
+        bankTbody.innerHTML = '<tr><td colspan="6" class="text-muted text-center py-4">No bank accounts yet.</td></tr>';
       } else {
         org.bankAccounts.forEach(function (acc) {
           var tr = document.createElement('tr');
@@ -620,6 +661,9 @@
 
           var tdCurrency = document.createElement('td');
           tdCurrency.textContent = acc.currency;
+
+          var tdStatus = document.createElement('td');
+          tdStatus.innerHTML = statusBadge(acc.active);
 
           var tdActions = document.createElement('td');
           tdActions.className = 'text-end';
@@ -644,6 +688,7 @@
           tr.appendChild(tdIban);
           tr.appendChild(tdSwift);
           tr.appendChild(tdCurrency);
+          tr.appendChild(tdStatus);
           tr.appendChild(tdActions);
           bankTbody.appendChild(tr);
         });

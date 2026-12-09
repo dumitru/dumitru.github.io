@@ -55,9 +55,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -294,6 +293,7 @@
                     <th class="small text-muted">TAX / VAT NUMBER</th>
                     <th class="small text-muted" style="width:140px">BANK ACCOUNTS</th>
                     <th class="small text-muted" style="width:100px">USERS</th>
+                    <th class="small text-muted" style="width:100px">STATUS</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
@@ -308,6 +308,7 @@
                     <td>GB123456789</td>
                     <td>2</td>
                     <td>3</td>
+                    <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -342,6 +343,7 @@
                     <td>DE312456789</td>
                     <td>1</td>
                     <td>1</td>
+                    <td><span class="badge bg-secondary-soft">Inactive</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -449,7 +451,7 @@
               <label for="org-address">Address</label>
             </div>
 
-            <div class="row g-3">
+            <div class="row g-3 mb-3">
               <div class="col-sm-4">
                 <div class="form-floating">
                   <input type="text" class="form-control" id="org-city" name="org[city]" placeholder="City">
@@ -470,7 +472,18 @@
               </div>
             </div>
 
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="org-address-active" name="org[address_active]" checked>
+              <label class="form-check-label" for="org-address-active">Address is active</label>
+            </div>
+
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="org-active" name="org[active]" checked>
+              <label class="form-check-label" for="org-active">Organization is active</label>
+            </div>
+
             <small class="d-block text-muted mt-3">
+              An inactive organization is kept for your records but no longer appears in the organization switcher.
               Bank accounts and team members are managed from the organization's own page after it's created.
             </small>
 
@@ -493,16 +506,38 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');

@@ -55,9 +55,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -294,13 +293,14 @@
                     <th class="small text-muted" style="width:140px">UNIT PRICE</th>
                     <th class="small text-muted" style="width:100px">TAX</th>
                     <th class="small text-muted" style="width:120px">UNIT</th>
+                    <th class="small text-muted" style="width:100px">STATUS</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
                 </thead>
                 <tbody id="productsTableBody">
 
                   <!-- sample row -->
-                  <tr data-org="1">
+                  <tr data-org="1" data-active="1">
                     <td>
                       <span class="d-block fw-medium">Website Design</span>
                       <small class="d-block text-muted">Custom responsive website design</small>
@@ -308,6 +308,7 @@
                     <td>$850.00</td>
                     <td>0%</td>
                     <td class="text-muted">project</td>
+                    <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -330,7 +331,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-org="1">
+                  <tr data-org="1" data-active="1">
                     <td>
                       <span class="d-block fw-medium">Consulting</span>
                       <small class="d-block text-muted">Technical consulting &amp; planning</small>
@@ -338,6 +339,7 @@
                     <td>$60.00</td>
                     <td>19%</td>
                     <td class="text-muted">hour</td>
+                    <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -360,7 +362,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-org="1">
+                  <tr data-org="1" data-active="1">
                     <td>
                       <span class="d-block fw-medium">Hosting — Monthly</span>
                       <small class="d-block text-muted">Managed web hosting plan</small>
@@ -368,6 +370,7 @@
                     <td>$15.00</td>
                     <td>19%</td>
                     <td class="text-muted">month</td>
+                    <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -390,7 +393,7 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-org="2">
+                  <tr data-org="2" data-active="0">
                     <td>
                       <span class="d-block fw-medium">Translation Services</span>
                       <small class="d-block text-muted">Document translation</small>
@@ -398,6 +401,7 @@
                     <td>$45.00</td>
                     <td>19%</td>
                     <td class="text-muted">hour</td>
+                    <td><span class="badge bg-secondary-soft">Inactive</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
@@ -486,10 +490,16 @@
               </div>
             </div>
 
-            <div class="form-floating mt-3">
+            <div class="form-floating mt-3 mb-3">
               <input type="text" class="form-control" id="product-unit" name="product[unit]" placeholder="pcs, hour, month...">
               <label for="product-unit">Unit <small class="text-info">(optional)</small></label>
             </div>
+
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="product-active" name="product[active]" checked>
+              <label class="form-check-label" for="product-active">Product is active</label>
+            </div>
+            <small class="d-block text-muted mt-1">An inactive product can't be selected on new invoices.</small>
 
           </div>
           <div class="modal-footer">
@@ -510,16 +520,38 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');
@@ -549,7 +581,7 @@
       if (visibleCount === 0) {
         var emptyRow = document.createElement('tr');
         var emptyCell = document.createElement('td');
-        emptyCell.colSpan = 5;
+        emptyCell.colSpan = 6;
         emptyCell.className = 'text-muted text-center py-4';
         emptyCell.textContent = 'No products for this organization yet.';
         emptyRow.appendChild(emptyCell);

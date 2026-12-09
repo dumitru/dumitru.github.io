@@ -81,9 +81,8 @@
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" aria-labelledby="activeOrgDropdown">
-                <a href="#" class="dropdown-item js-active-org" data-org-id="1">Quick Invoice Ltd</a>
-                <a href="#" class="dropdown-item js-active-org" data-org-id="2">Nordview Consulting</a>
+              <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end" id="activeOrgMenu" aria-labelledby="activeOrgDropdown">
+                <!-- items added by JS, skipping inactive organizations -->
               </div>
             </div>
             <!-- /active organization -->
@@ -297,9 +296,7 @@
                       <div class="form-floating">
                         <select required class="form-select" id="invoice-client">
                           <option value="" disabled selected>Choose a client</option>
-                          <option value="1" data-location="New York, US">Acme Corp</option>
-                          <option value="2" data-location="London, UK">Blue Harbor Ltd</option>
-                          <option value="3" data-location="Berlin, DE">Peter Cole</option>
+                          <!-- options added by JS, skipping inactive clients -->
                         </select>
                         <label for="invoice-client">Client</label>
                       </div>
@@ -556,15 +553,37 @@
   <!-- active organization — persisted in localStorage so the choice carries across pages -->
   <script>
     (function () {
-      var ORGS = { '1': 'Quick Invoice Ltd', '2': 'Nordview Consulting' };
+      var ORGS = {
+        '1': { name: 'Quick Invoice Ltd', active: true },
+        '2': { name: 'Nordview Consulting', active: false }
+      };
+      var activeOrgIds = Object.keys(ORGS).filter(function (id) { return ORGS[id].active; });
+
       var activeId = localStorage.getItem('qi_active_org_id') || '1';
+      if (!ORGS[activeId] || !ORGS[activeId].active) {
+        activeId = activeOrgIds[0] || activeId;
+        localStorage.setItem('qi_active_org_id', activeId);
+      }
+
       var label = document.getElementById('activeOrgLabel');
-      if (label) label.textContent = ORGS[activeId] || ORGS['1'];
+      if (label) label.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      var orgMenu = document.getElementById('activeOrgMenu');
+      if (orgMenu) {
+        activeOrgIds.forEach(function (id) {
+          var a = document.createElement('a');
+          a.href = '#';
+          a.className = 'dropdown-item js-active-org';
+          a.dataset.orgId = id;
+          a.textContent = ORGS[id].name;
+          orgMenu.appendChild(a);
+        });
+      }
 
       // printed invoice header: active organization's name and, if uploaded
       // on its organization page, its logo
       var printOrgName = document.getElementById('printOrgName');
-      if (printOrgName) printOrgName.textContent = ORGS[activeId] || ORGS['1'];
+      if (printOrgName) printOrgName.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
 
       var printOrgLogo = document.getElementById('printOrgLogo');
       var orgLogoDataUrl = localStorage.getItem('qi_org_logo_' + activeId);
@@ -577,7 +596,7 @@
       // user actually has more than one organization to switch between
       var orgBtn = document.getElementById('activeOrgDropdown');
       if (orgBtn) {
-        if (Object.keys(ORGS).length > 1) {
+        if (activeOrgIds.length > 1) {
           orgBtn.classList.add('dropdown-toggle');
           orgBtn.setAttribute('data-bs-toggle', 'dropdown');
           orgBtn.setAttribute('aria-expanded', 'false');
@@ -605,10 +624,19 @@
       // placeholder data — matches the sample rows in products.html;
       // once there is a backend this will come from the product list instead
       var PRODUCTS = [
-        { id: '1', name: 'Website Design',       price: 850.00, tax: 0,  unit: 'project' },
-        { id: '2', name: 'Consulting',           price: 60.00,  tax: 19, unit: 'hour' },
-        { id: '3', name: 'Hosting — Monthly',    price: 15.00,  tax: 19, unit: 'month' },
-        { id: '4', name: 'Translation Services', price: 45.00,  tax: 19, unit: 'hour' }
+        { id: '1', name: 'Website Design',       price: 850.00, tax: 0,  unit: 'project', active: true },
+        { id: '2', name: 'Consulting',           price: 60.00,  tax: 19, unit: 'hour',    active: true },
+        { id: '3', name: 'Hosting — Monthly',    price: 15.00,  tax: 19, unit: 'month',   active: true },
+        { id: '4', name: 'Translation Services', price: 45.00,  tax: 19, unit: 'hour',    active: false }
+      ];
+
+      // placeholder data — matches the sample rows in clients.html;
+      // once there is a backend this will come from the client list instead
+      var CLIENTS = [
+        { id: '1', name: 'Acme Corp',       location: 'New York, US', active: true },
+        { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   active: true },
+        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   active: true },
+        { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  active: false }
       ];
 
       // placeholder data — matches the sample rows in invoices.html;
@@ -667,7 +695,8 @@
         optCustom.textContent = 'Custom line';
         select.appendChild(optCustom);
 
-        PRODUCTS.forEach(function (p) {
+        // inactive products can't be picked for a (new) invoice line
+        PRODUCTS.filter(function (p) { return p.active; }).forEach(function (p) {
           var o = document.createElement('option');
           o.value = p.id;
           o.textContent = p.name;
@@ -677,6 +706,19 @@
           select.appendChild(o);
         });
       }
+
+      function buildClientOptions(select) {
+        // inactive clients can't be picked for a (new) invoice
+        CLIENTS.filter(function (c) { return c.active; }).forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c.id;
+          o.textContent = c.name;
+          o.dataset.location = c.location;
+          select.appendChild(o);
+        });
+      }
+
+      buildClientOptions(document.getElementById('invoice-client'));
 
       function addLine() {
         var tr = template.content.firstElementChild.cloneNode(true);
