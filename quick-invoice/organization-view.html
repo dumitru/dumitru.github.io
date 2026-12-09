@@ -167,6 +167,10 @@
               </li>
 
               <li class="nav-item">
+                <hr class="my-2 opacity-25">
+              </li>
+
+              <li class="nav-item">
                 <a class="nav-link" href="landing.html">
                   <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -301,25 +305,6 @@
                 <div class="fw-medium" id="fieldWebsite">—</div>
               </div>
               <div class="col-sm-6 col-lg-3">
-                <div class="text-muted small text-uppercase mb-1">Address</div>
-                <div class="fw-medium d-flex align-items-center gap-2">
-                  <span id="fieldAddress">—</span>
-                  <span id="fieldAddressActiveBadge" class="badge bg-success-soft">Active</span>
-                </div>
-              </div>
-              <div class="col-sm-6 col-lg-3">
-                <div class="text-muted small text-uppercase mb-1">City</div>
-                <div class="fw-medium" id="fieldCity">—</div>
-              </div>
-              <div class="col-sm-6 col-lg-3">
-                <div class="text-muted small text-uppercase mb-1">Zip / Postal code</div>
-                <div class="fw-medium" id="fieldZip">—</div>
-              </div>
-              <div class="col-sm-6 col-lg-3">
-                <div class="text-muted small text-uppercase mb-1">Country</div>
-                <div class="fw-medium" id="fieldCountry">—</div>
-              </div>
-              <div class="col-sm-6 col-lg-3">
                 <div class="text-muted small text-uppercase mb-1">Tax / VAT number</div>
                 <div class="fw-medium" id="fieldTax">—</div>
               </div>
@@ -327,6 +312,42 @@
           </div>
         </div>
         <!-- /organization details -->
+
+
+        <!-- addresses -->
+        <div class="section p-0 mb-4">
+          <div class="card-header p-4 d-flex align-items-center justify-content-between">
+            <span class="h5 mb-0 fw-bold">Addresses</span>
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddAddress">
+              <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Add address</span>
+            </button>
+          </div>
+          <div class="card-body pt-1">
+            <div class="table-responsive-md">
+              <table class="table table-align-middle">
+                <thead>
+                  <tr>
+                    <th class="small text-muted" style="width:110px">TYPE</th>
+                    <th class="small text-muted">ADDRESS</th>
+                    <th class="small text-muted" style="width:130px">CITY</th>
+                    <th class="small text-muted" style="width:110px">ZIP</th>
+                    <th class="small text-muted" style="width:140px">COUNTRY</th>
+                    <th class="small text-muted" style="width:100px">STATUS</th>
+                    <th class="small text-muted text-end" style="width:64px"></th>
+                  </tr>
+                </thead>
+                <tbody id="orgAddresses">
+                  <!-- rows added by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- /addresses -->
 
 
         <!-- bank accounts -->
@@ -416,6 +437,71 @@
   <!-- /#wrapper -->
 
 
+  <!-- modal : add address -->
+  <div class="modal fade" id="modalAddAddress" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add address</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form method="post" action="#">
+          <div class="modal-body">
+
+            <div class="form-floating mb-3">
+              <select class="form-select" id="address-type" name="address[type]" aria-label="Type">
+                <option value="Office" selected>Office</option>
+                <option value="Warehouse">Warehouse</option>
+                <option value="Billing">Billing</option>
+                <option value="Other">Other</option>
+              </select>
+              <label for="address-type">Type</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input required type="text" class="form-control" id="address-address" name="address[address]" placeholder="Address">
+              <label for="address-address">Address</label>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="address-city" name="address[city]" placeholder="City">
+                  <label for="address-city">City</label>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="address-zip" name="address[zip]" placeholder="Zip / Postal code">
+                  <label for="address-zip">Zip / Postal code</label>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="address-country" name="address[country]" placeholder="Country">
+                  <label for="address-country">Country</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check form-switch mt-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="address-active" name="address[active]" checked>
+              <label class="form-check-label" for="address-active">Address is active</label>
+            </div>
+            <small class="d-block text-muted mt-1">Only active addresses are printed on invoices.</small>
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save address</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- /modal : add address -->
+
+
   <!-- modal : add bank account -->
   <div class="modal fade" id="modalAddBankAccount" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -460,6 +546,7 @@
               <input class="form-check-input" type="checkbox" role="switch" id="bank-active" name="bank[active]" checked>
               <label class="form-check-label" for="bank-active">Bank account is active</label>
             </div>
+            <small class="d-block text-muted mt-1">Only active bank accounts are printed on invoices.</small>
 
           </div>
           <div class="modal-footer">
@@ -584,8 +671,12 @@
       var ORGANIZATIONS = {
         '1': {
           name: 'Quick Invoice Ltd', email: 'hello@quickinvoice.example', phone: '+44 20 7946 1234',
-          website: 'quickinvoice.example', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE',
-          country: 'United Kingdom', taxId: 'GB123456789', active: true, addressActive: true,
+          website: 'quickinvoice.example', taxId: 'GB123456789', active: true,
+          addresses: [
+            { type: 'Office', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE', country: 'United Kingdom', active: true },
+            { type: 'Warehouse', address: '25 Dock Road', city: 'Tilbury', zip: 'RM18 7NU', country: 'United Kingdom', active: true },
+            { type: 'Billing', address: '4 City Road', city: 'London', zip: 'EC1Y 2AA', country: 'United Kingdom', active: false }
+          ],
           bankAccounts: [
             { bankName: 'Lloyds Bank', iban: 'GB29 NWBK 6016 1331 9268 19', swift: 'LOYDGB2L', currency: 'GBP', active: true },
             { bankName: 'Revolut Business', iban: 'LT12 3456 7890 1234 5678', swift: 'REVOLT21', currency: 'EUR', active: false }
@@ -598,8 +689,10 @@
         },
         '2': {
           name: 'Nordview Consulting', email: 'info@nordview.example', phone: '+49 30 9876 5432',
-          website: 'nordview.example', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117',
-          country: 'Germany', taxId: 'DE312456789', active: false, addressActive: false,
+          website: 'nordview.example', taxId: 'DE312456789', active: false,
+          addresses: [
+            { type: 'Office', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117', country: 'Germany', active: false }
+          ],
           bankAccounts: [
             { bankName: 'Deutsche Bank', iban: 'DE89 3704 0044 0532 0130 00', swift: 'DEUTDEFF', currency: 'EUR', active: true }
           ],
@@ -634,12 +727,64 @@
       document.getElementById('fieldEmail').href = org.email ? ('mailto:' + org.email) : '#';
       document.getElementById('fieldPhone').textContent = org.phone || '—';
       document.getElementById('fieldWebsite').textContent = org.website || '—';
-      document.getElementById('fieldAddress').textContent = org.address || '—';
-      document.getElementById('fieldAddressActiveBadge').outerHTML = statusBadge(org.addressActive);
-      document.getElementById('fieldCity').textContent = org.city || '—';
-      document.getElementById('fieldZip').textContent = org.zip || '—';
-      document.getElementById('fieldCountry').textContent = org.country || '—';
       document.getElementById('fieldTax').textContent = org.taxId || '—';
+
+      var addressTbody = document.getElementById('orgAddresses');
+      if (org.addresses.length === 0) {
+        addressTbody.innerHTML = '<tr><td colspan="7" class="text-muted text-center py-4">No addresses yet.</td></tr>';
+      } else {
+        org.addresses.forEach(function (addr) {
+          var tr = document.createElement('tr');
+
+          var tdType = document.createElement('td');
+          tdType.className = 'fw-medium';
+          tdType.textContent = addr.type;
+
+          var tdAddress = document.createElement('td');
+          tdAddress.textContent = addr.address;
+
+          var tdCity = document.createElement('td');
+          tdCity.textContent = addr.city || '—';
+
+          var tdZip = document.createElement('td');
+          tdZip.className = 'text-muted';
+          tdZip.textContent = addr.zip || '—';
+
+          var tdCountry = document.createElement('td');
+          tdCountry.textContent = addr.country || '—';
+
+          var tdStatus = document.createElement('td');
+          tdStatus.innerHTML = statusBadge(addr.active);
+
+          var tdActions = document.createElement('td');
+          tdActions.className = 'text-end';
+          tdActions.innerHTML =
+            '<div class="dropdown">' +
+              '<button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">' +
+                '<svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path></svg>' +
+              '</button>' +
+              '<div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">' +
+                '<a href="#" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalAddAddress">' +
+                  '<svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
+                  'Edit' +
+                '</a>' +
+                '<a href="#" class="dropdown-item text-danger js-remove-row">' +
+                  '<svg width="16px" height="16px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+                  'Delete' +
+                '</a>' +
+              '</div>' +
+            '</div>';
+
+          tr.appendChild(tdType);
+          tr.appendChild(tdAddress);
+          tr.appendChild(tdCity);
+          tr.appendChild(tdZip);
+          tr.appendChild(tdCountry);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdActions);
+          addressTbody.appendChild(tr);
+        });
+      }
 
       var bankTbody = document.getElementById('bankAccounts');
       if (org.bankAccounts.length === 0) {

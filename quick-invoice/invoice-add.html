@@ -193,6 +193,10 @@
               </li>
 
               <li class="nav-item">
+                <hr class="my-2 opacity-25">
+              </li>
+
+              <li class="nav-item">
                 <a class="nav-link" href="landing.html">
                   <svg width="18px" height="18px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -457,7 +461,7 @@
         <img id="printOrgLogo" src="" alt="" style="display:none;max-height:56px;max-width:140px;object-fit:contain">
         <div>
           <div id="printOrgName" class="fs-4 fw-bold">Your Company</div>
-          <div class="text-muted small">From your <a href="organizations.html">organization</a> settings</div>
+          <div id="printOrgAddresses" class="text-muted small"></div>
         </div>
       </div>
       <div class="text-end">
@@ -507,6 +511,11 @@
           <span id="printTotal" class="fw-bold fs-5"></span>
         </div>
       </div>
+    </div>
+
+    <div class="mt-5" id="printBankDetailsWrap" style="display:none">
+      <div class="text-muted small text-uppercase mb-1">Payment details</div>
+      <div id="printBankDetails"></div>
     </div>
 
     <div class="mt-5">
@@ -590,6 +599,55 @@
       if (printOrgLogo && orgLogoDataUrl) {
         printOrgLogo.src = orgLogoDataUrl;
         printOrgLogo.style.display = '';
+      }
+
+      // placeholder data — matches the sample rows in organization-view.html;
+      // only active addresses / bank accounts are ever printed on an invoice
+      var ORG_DETAILS = {
+        '1': {
+          addresses: [
+            { type: 'Office', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE', country: 'United Kingdom', active: true },
+            { type: 'Warehouse', address: '25 Dock Road', city: 'Tilbury', zip: 'RM18 7NU', country: 'United Kingdom', active: true },
+            { type: 'Billing', address: '4 City Road', city: 'London', zip: 'EC1Y 2AA', country: 'United Kingdom', active: false }
+          ],
+          bankAccounts: [
+            { bankName: 'Lloyds Bank', iban: 'GB29 NWBK 6016 1331 9268 19', swift: 'LOYDGB2L', currency: 'GBP', active: true },
+            { bankName: 'Revolut Business', iban: 'LT12 3456 7890 1234 5678', swift: 'REVOLT21', currency: 'EUR', active: false }
+          ]
+        },
+        '2': {
+          addresses: [
+            { type: 'Office', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117', country: 'Germany', active: false }
+          ],
+          bankAccounts: [
+            { bankName: 'Deutsche Bank', iban: 'DE89 3704 0044 0532 0130 00', swift: 'DEUTDEFF', currency: 'EUR', active: true }
+          ]
+        }
+      };
+
+      var orgDetails = ORG_DETAILS[activeId] || { addresses: [], bankAccounts: [] };
+
+      var printOrgAddresses = document.getElementById('printOrgAddresses');
+      if (printOrgAddresses) {
+        printOrgAddresses.innerHTML = orgDetails.addresses
+          .filter(function (a) { return a.active; })
+          .map(function (a) {
+            return '<div>' + a.type + ' — ' + [a.address, a.city, a.zip, a.country].filter(Boolean).join(', ') + '</div>';
+          })
+          .join('');
+      }
+
+      var printBankDetailsWrap = document.getElementById('printBankDetailsWrap');
+      var printBankDetails = document.getElementById('printBankDetails');
+      if (printBankDetails) {
+        var activeBankAccounts = orgDetails.bankAccounts.filter(function (b) { return b.active; });
+        printBankDetails.innerHTML = activeBankAccounts
+          .map(function (b) {
+            return '<div class="mb-1">' + b.bankName + ' — IBAN ' + b.iban +
+              (b.swift ? ', SWIFT/BIC ' + b.swift : '') + ' (' + b.currency + ')</div>';
+          })
+          .join('');
+        if (printBankDetailsWrap) printBankDetailsWrap.style.display = activeBankAccounts.length ? '' : 'none';
       }
 
       // only act like a dropdown (show the arrow, respond to clicks) when the
