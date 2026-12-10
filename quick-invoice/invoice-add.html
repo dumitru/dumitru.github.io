@@ -462,6 +462,7 @@
         <div>
           <div id="printOrgName" class="fs-4 fw-bold">Your Company</div>
           <div id="printOrgAddresses" class="text-muted small"></div>
+          <div id="printOrgFiscalCode" class="text-muted small"></div>
         </div>
       </div>
       <div class="text-end">
@@ -475,6 +476,7 @@
         <div class="text-muted small text-uppercase mb-1">Bill to</div>
         <div id="printClientName" class="fw-bold"></div>
         <div id="printClientLocation" class="text-muted"></div>
+        <div id="printClientFiscalCode" class="text-muted"></div>
       </div>
       <div class="text-end">
         <div><span class="text-muted">Issue date:</span> <span id="printDateIssue" class="fw-medium"></span></div>
@@ -605,6 +607,7 @@
       // only active addresses / bank accounts are ever printed on an invoice
       var ORG_DETAILS = {
         '1': {
+          fiscalCode: 'FC-UK-778899',
           addresses: [
             { type: 'Office', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE', country: 'United Kingdom', active: true },
             { type: 'Warehouse', address: '25 Dock Road', city: 'Tilbury', zip: 'RM18 7NU', country: 'United Kingdom', active: true },
@@ -616,6 +619,7 @@
           ]
         },
         '2': {
+          fiscalCode: 'DE-FC-554433',
           addresses: [
             { type: 'Office', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117', country: 'Germany', active: false }
           ],
@@ -625,7 +629,7 @@
         }
       };
 
-      var orgDetails = ORG_DETAILS[activeId] || { addresses: [], bankAccounts: [] };
+      var orgDetails = ORG_DETAILS[activeId] || { fiscalCode: '', addresses: [], bankAccounts: [] };
 
       var printOrgAddresses = document.getElementById('printOrgAddresses');
       if (printOrgAddresses) {
@@ -635,6 +639,11 @@
             return '<div>' + a.type + ' — ' + [a.address, a.city, a.zip, a.country].filter(Boolean).join(', ') + '</div>';
           })
           .join('');
+      }
+
+      var printOrgFiscalCode = document.getElementById('printOrgFiscalCode');
+      if (printOrgFiscalCode) {
+        printOrgFiscalCode.textContent = orgDetails.fiscalCode ? 'Fiscal code: ' + orgDetails.fiscalCode : '';
       }
 
       var printBankDetailsWrap = document.getElementById('printBankDetailsWrap');
@@ -691,10 +700,10 @@
       // placeholder data — matches the sample rows in clients.html;
       // once there is a backend this will come from the client list instead
       var CLIENTS = [
-        { id: '1', name: 'Acme Corp',       location: 'New York, US', active: true },
-        { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   active: true },
-        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   active: true },
-        { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  active: false }
+        { id: '1', name: 'Acme Corp',       location: 'New York, US', fiscalCode: 'FC-US-445566', active: true },
+        { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   fiscalCode: '',              active: true },
+        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   fiscalCode: 'DE-FC-112233',  active: true },
+        { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  fiscalCode: '',              active: false }
       ];
 
       // placeholder data — matches the sample rows in invoices.html;
@@ -772,6 +781,7 @@
           o.value = c.id;
           o.textContent = c.name;
           o.dataset.location = c.location;
+          o.dataset.fiscal = c.fiscalCode || '';
           select.appendChild(o);
         });
       }
@@ -936,6 +946,7 @@
         document.getElementById('printInvoiceNumber').textContent = document.getElementById('invoice-number').value;
         document.getElementById('printClientName').textContent = (clientOpt && clientOpt.value) ? clientOpt.textContent : 'No client selected';
         document.getElementById('printClientLocation').textContent = (clientOpt && clientOpt.dataset.location) ? clientOpt.dataset.location : '';
+        document.getElementById('printClientFiscalCode').textContent = (clientOpt && clientOpt.dataset.fiscal) ? 'Fiscal code: ' + clientOpt.dataset.fiscal : '';
         document.getElementById('printDateIssue').textContent = document.getElementById('invoice-date-issue').value;
         document.getElementById('printDateDue').textContent = document.getElementById('invoice-date-due').value;
         document.getElementById('printNotes').textContent = document.getElementById('invoice-notes').value;

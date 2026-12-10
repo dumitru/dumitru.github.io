@@ -545,10 +545,11 @@
               </div>
             </div>
 
-            <div class="form-check form-switch">
-              <input class="form-check-input" type="checkbox" role="switch" id="client-active" name="client[active]" checked>
-              <label class="form-check-label" for="client-active">Client is active</label>
-            </div>
+            <label class="d-flex align-items-center">
+              <input class="d-none-cloaked" type="checkbox" id="client-active" name="client[active]" checked>
+              <i class="switch-icon switch-icon-primary"></i>
+              <span class="px-3 user-select-none">Client is active</span>
+            </label>
             <small class="d-block text-muted mt-1">An inactive client can't be selected on new invoices.</small>
 
           </div>

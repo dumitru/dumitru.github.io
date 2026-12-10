@@ -499,10 +499,11 @@
               <label for="product-unit">Unit <small class="text-info">(optional)</small></label>
             </div>
 
-            <div class="form-check form-switch">
-              <input class="form-check-input" type="checkbox" role="switch" id="product-active" name="product[active]" checked>
-              <label class="form-check-label" for="product-active">Product is active</label>
-            </div>
+            <label class="d-flex align-items-center">
+              <input class="d-none-cloaked" type="checkbox" id="product-active" name="product[active]" checked>
+              <i class="switch-icon switch-icon-primary"></i>
+              <span class="px-3 user-select-none">Product is active</span>
+            </label>
             <small class="d-block text-muted mt-1">An inactive product can't be selected on new invoices.</small>
 
           </div>
