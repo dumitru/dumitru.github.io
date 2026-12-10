@@ -264,7 +264,10 @@
 
         <!-- organization details -->
         <div class="section mb-4">
-          <div class="h5 card-header border-bottom-0 fw-bold p-4">Organization details</div>
+          <div class="h5 card-header border-bottom-0 fw-bold d-flex align-items-center justify-content-between p-4">
+            <span>Organization details</span>
+            <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#modalEditOrganization">Edit</button>
+          </div>
           <div class="card-body">
             <div class="d-flex align-items-center gap-4 mb-4 pb-4 border-bottom">
               <div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:80px;height:80px;overflow:hidden;flex:none">
@@ -441,6 +444,82 @@
 
   </div>
   <!-- /#wrapper -->
+
+
+  <!-- modal : edit organization -->
+  <div class="modal fade" id="modalEditOrganization" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Edit organization</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form method="post" action="#">
+          <div class="modal-body">
+
+            <div class="form-floating mb-3">
+              <input required type="text" class="form-control" id="org-name" name="org[name]" placeholder="Organization name">
+              <label for="org-name">Organization name</label>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="org-fiscal" name="org[fiscal_code]" placeholder="Fiscal code">
+                  <label for="org-fiscal">Fiscal code <small class="text-info">(optional)</small></label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="org-tax" name="org[tax_id]" placeholder="Tax / VAT number">
+                  <label for="org-tax">Tax / VAT number <small class="text-info">(optional)</small></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="org-email" name="org[email]" placeholder="Email address">
+                  <label for="org-email">Email address</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="org-phone" name="org[phone]" placeholder="Phone number">
+                  <label for="org-phone">Phone number <small class="text-info">(optional)</small></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="org-website" name="org[website]" placeholder="Website">
+              <label for="org-website">Website <small class="text-info">(optional)</small></label>
+            </div>
+
+            <label class="d-flex align-items-center">
+              <input class="d-none-cloaked" type="checkbox" id="org-active" name="org[active]" checked>
+              <i class="switch-icon switch-icon-primary"></i>
+              <span class="px-3 user-select-none">Organization is active</span>
+            </label>
+
+            <small class="d-block text-muted mt-3">
+              An inactive organization is kept for your records but no longer appears in the organization switcher.
+            </small>
+
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save organization</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+  <!-- /modal : edit organization -->
 
 
   <!-- modal : add address -->
