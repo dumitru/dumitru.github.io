@@ -294,10 +294,10 @@
                 <thead>
                   <tr>
                     <th class="small text-muted">CLIENT</th>
-                    <th class="small text-muted">CONTACT</th>
+                    <th class="small text-muted">FISCAL CODE</th>
+                    <th class="small text-muted">VAT NUMBER</th>
                     <th class="small text-muted">EMAIL</th>
                     <th class="small text-muted" style="width:140px">PHONE</th>
-                    <th class="small text-muted" style="width:140px">TAX / VAT NUMBER</th>
                     <th class="small text-muted" style="width:100px">STATUS</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
@@ -308,12 +308,11 @@
                   <tr data-org="1" data-active="1">
                     <td>
                       <a href="client-view.html?id=1" class="d-block fw-medium link-normal">Acme Corp</a>
-                      <small class="d-block text-muted">New York, US</small>
                     </td>
-                    <td>John Doe</td>
+                    <td>FC-US-445566</td>
+                    <td>US-12-3456789</td>
                     <td><a href="mailto:john@acme.com" class="link-normal">john@acme.com</a></td>
                     <td>+1 212 555 0133</td>
-                    <td>US-12-3456789</td>
                     <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
@@ -342,12 +341,11 @@
                   <tr data-org="1" data-active="1">
                     <td>
                       <a href="client-view.html?id=2" class="d-block fw-medium link-normal">Blue Harbor Ltd</a>
-                      <small class="d-block text-muted">London, UK</small>
                     </td>
-                    <td>Jessica Barden</td>
+                    <td class="text-muted">—</td>
+                    <td>GB123456789</td>
                     <td><a href="mailto:jessica@blueharbor.co.uk" class="link-normal">jessica@blueharbor.co.uk</a></td>
                     <td>+44 20 7946 0958</td>
-                    <td>GB123456789</td>
                     <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
@@ -376,12 +374,11 @@
                   <tr data-org="2" data-active="1">
                     <td>
                       <a href="client-view.html?id=3" class="d-block fw-medium link-normal">Peter Cole</a>
-                      <small class="d-block text-muted">Berlin, DE</small>
                     </td>
-                    <td>Peter Cole</td>
+                    <td>DE-FC-112233</td>
+                    <td class="text-muted">—</td>
                     <td><a href="mailto:peter@example.com" class="link-normal">peter@example.com</a></td>
                     <td>+49 30 1234 567</td>
-                    <td class="text-muted">—</td>
                     <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
@@ -410,12 +407,11 @@
                   <tr data-org="1" data-active="0">
                     <td>
                       <a href="client-view.html?id=4" class="d-block fw-medium link-normal">Globex Retail</a>
-                      <small class="d-block text-muted">Chicago, US</small>
                     </td>
-                    <td>Nora Bennett</td>
+                    <td class="text-muted">—</td>
+                    <td>US-98-7654321</td>
                     <td><a href="mailto:nora@globexretail.example" class="link-normal">nora@globexretail.example</a></td>
                     <td>+1 312 555 0144</td>
-                    <td>US-98-7654321</td>
                     <td><span class="badge bg-secondary-soft">Inactive</span></td>
                     <td class="text-end">
                       <div class="dropdown">
@@ -482,17 +478,22 @@
         <form method="post" action="#">
           <div class="modal-body">
 
+            <div class="form-floating mb-3">
+              <input required type="text" class="form-control" id="client-name" name="client[name]" placeholder="Client / company name">
+              <label for="client-name">Client / company name</label>
+            </div>
+
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <div class="form-floating">
-                  <input required type="text" class="form-control" id="client-name" name="client[name]" placeholder="Client / company name">
-                  <label for="client-name">Client / company name</label>
+                  <input type="text" class="form-control" id="client-fiscal" name="client[fiscal_code]" placeholder="Fiscal code">
+                  <label for="client-fiscal">Fiscal code <small class="text-info">(optional)</small></label>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="form-floating">
-                  <input type="text" class="form-control" id="client-contact" name="client[contact]" placeholder="Contact person">
-                  <label for="client-contact">Contact person <small class="text-info">(optional)</small></label>
+                  <input type="text" class="form-control" id="client-tax" name="client[tax_id]" placeholder="Tax / VAT number">
+                  <label for="client-tax">Tax / VAT number <small class="text-info">(optional)</small></label>
                 </div>
               </div>
             </div>
@@ -510,6 +511,11 @@
                   <label for="client-phone">Phone number <small class="text-info">(optional)</small></label>
                 </div>
               </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="client-contact" name="client[contact]" placeholder="Contact person">
+              <label for="client-contact">Contact person <small class="text-info">(optional)</small></label>
             </div>
 
             <div class="form-floating mb-3">
@@ -534,21 +540,6 @@
                 <div class="form-floating">
                   <input type="text" class="form-control" id="client-country" name="client[country]" placeholder="Country">
                   <label for="client-country">Country</label>
-                </div>
-              </div>
-            </div>
-
-            <div class="row g-3 mb-3">
-              <div class="col-sm-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="client-tax" name="client[tax_id]" placeholder="Tax / VAT number">
-                  <label for="client-tax">Tax / VAT number <small class="text-info">(optional)</small></label>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="client-fiscal" name="client[fiscal_code]" placeholder="Fiscal code">
-                  <label for="client-fiscal">Fiscal code <small class="text-info">(optional)</small></label>
                 </div>
               </div>
             </div>
