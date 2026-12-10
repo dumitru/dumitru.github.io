@@ -294,9 +294,8 @@
                 <thead>
                   <tr>
                     <th class="small text-muted">ORGANIZATION</th>
-                    <th class="small text-muted">TAX / VAT NUMBER</th>
-                    <th class="small text-muted" style="width:140px">BANK ACCOUNTS</th>
-                    <th class="small text-muted" style="width:100px">USERS</th>
+                    <th class="small text-muted">FISCAL CODE</th>
+                    <th class="small text-muted">VAT NUMBER</th>
                     <th class="small text-muted" style="width:100px">STATUS</th>
                     <th class="small text-muted text-end" style="width:64px"></th>
                   </tr>
@@ -307,18 +306,18 @@
                   <tr>
                     <td>
                       <a href="organization-view.html?id=1" class="d-block fw-medium link-normal">Quick Invoice Ltd</a>
-                      <small class="d-block text-muted">London, United Kingdom</small>
                     </td>
+                    <td>FC-UK-778899</td>
                     <td>GB123456789</td>
-                    <td>2</td>
-                    <td>3</td>
                     <td><span class="badge bg-success-soft">Active</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
-                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
-                          </svg>
+                          <span>
+                            <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                              <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                            </svg>
+                          </span>
                         </button>
                         <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
                           <a href="organization-view.html?id=1" class="dropdown-item">
@@ -342,18 +341,18 @@
                   <tr>
                     <td>
                       <a href="organization-view.html?id=2" class="d-block fw-medium link-normal">Nordview Consulting</a>
-                      <small class="d-block text-muted">Berlin, Germany</small>
                     </td>
+                    <td>DE-FC-554433</td>
                     <td>DE312456789</td>
-                    <td>1</td>
-                    <td>1</td>
                     <td><span class="badge bg-secondary-soft">Inactive</span></td>
                     <td class="text-end">
                       <div class="dropdown">
                         <button class="btn btn-sm btn-icon btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Row options">
-                          <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
-                          </svg>
+                          <span>
+                            <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                              <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path>
+                            </svg>
+                          </span>
                         </button>
                         <div class="dropdown-menu dropdown-menu-clean dropdown-menu-end">
                           <a href="organization-view.html?id=2" class="dropdown-item">
@@ -423,6 +422,21 @@
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <div class="form-floating">
+                  <input type="text" class="form-control" id="org-fiscal" name="org[fiscal_code]" placeholder="Fiscal code">
+                  <label for="org-fiscal">Fiscal code <small class="text-info">(optional)</small></label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="org-tax" name="org[tax_id]" placeholder="Tax / VAT number">
+                  <label for="org-tax">Tax / VAT number <small class="text-info">(optional)</small></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
                   <input type="email" class="form-control" id="org-email" name="org[email]" placeholder="Email address">
                   <label for="org-email">Email address</label>
                 </div>
@@ -435,24 +449,9 @@
               </div>
             </div>
 
-            <div class="row g-3 mb-3">
-              <div class="col-sm-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="org-website" name="org[website]" placeholder="Website">
-                  <label for="org-website">Website <small class="text-info">(optional)</small></label>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="org-tax" name="org[tax_id]" placeholder="Tax / VAT number">
-                  <label for="org-tax">Tax / VAT number</label>
-                </div>
-              </div>
-            </div>
-
             <div class="form-floating mb-3">
-              <input type="text" class="form-control" id="org-fiscal" name="org[fiscal_code]" placeholder="Fiscal code">
-              <label for="org-fiscal">Fiscal code <small class="text-info">(optional)</small></label>
+              <input type="text" class="form-control" id="org-website" name="org[website]" placeholder="Website">
+              <label for="org-website">Website <small class="text-info">(optional)</small></label>
             </div>
 
             <label class="d-flex align-items-center">
