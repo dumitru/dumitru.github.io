@@ -247,26 +247,26 @@
       <main id="middle" class="flex-fill mx-auto">
 
         <!-- PAGE TITLE -->
-        <header>
-          <h1 class="h4" id="pageTitle">Client</h1>
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb small">
-              <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
-              <li class="breadcrumb-item"><a href="clients.html">Clients</a></li>
-              <li class="breadcrumb-item text-muted active" id="breadcrumbCurrent" aria-current="page">Client</li>
-            </ol>
-          </nav>
+        <header class="d-flex align-items-center justify-content-between">
+          <div>
+            <h1 class="h4" id="pageTitle">Client</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="clients.html">Clients</a></li>
+                <li class="breadcrumb-item text-muted active" id="breadcrumbCurrent" aria-current="page">Client</li>
+              </ol>
+            </nav>
+          </div>
+          <a href="clients.html" class="btn btn-sm btn-light">Back to clients</a>
         </header>
 
 
         <!-- client details -->
         <div class="section mb-4">
-          <div class="h5 card-header border-bottom-0 fw-bold d-flex align-items-center justify-content-between">
-            <span>Client details</span>
-            <a href="clients.html" class="btn btn-sm btn-light">Back to clients</a>
-          </div>
+          <div class="h5 card-header border-bottom-0 fw-bold p-4">Client details</div>
           <div class="card-body">
-            <div class="row g-4 mb-1">
+            <div class="row g-4 mb-4">
               <div class="col-sm-6 col-lg-4">
                 <div class="text-muted small text-uppercase mb-1">Company</div>
                 <div class="fw-medium d-flex align-items-center gap-2">
@@ -283,7 +283,7 @@
                 <div class="fw-medium" id="fieldTax">—</div>
               </div>
             </div>
-            <div class="row g-4 mb-1">
+            <div class="row g-4 mb-4">
               <div class="col-sm-6 col-lg-4">
                 <div class="text-muted small text-uppercase mb-1">Contact person</div>
                 <div class="fw-medium" id="fieldContact">—</div>

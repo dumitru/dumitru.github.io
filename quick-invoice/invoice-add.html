@@ -14,7 +14,10 @@
     #invoicePrintArea { display: none; }
 
     @media print {
-      @page { margin: 12mm; }
+      /* margin set on the content box below, not @page, since some
+         browsers' print dialogs ignore @page margins when the user
+         picks "None" — this keeps the margin regardless */
+      @page { margin: 0; }
 
       /* .layout-admin sets min-height:100vh on html/body for the on-screen
          sticky layout — left alone, print allocates that full viewport
@@ -30,7 +33,7 @@
         display: block;
         width: 100%;
         box-sizing: border-box;
-        padding: 0 !important;
+        padding: 12mm !important;
       }
     }
   </style>

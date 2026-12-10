@@ -247,24 +247,24 @@
       <main id="middle" class="flex-fill mx-auto">
 
         <!-- PAGE TITLE -->
-        <header>
-          <h1 class="h4" id="pageTitle">Organization</h1>
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb small">
-              <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
-              <li class="breadcrumb-item"><a href="organizations.html">Organizations</a></li>
-              <li class="breadcrumb-item text-muted active" id="breadcrumbCurrent" aria-current="page">Organization</li>
-            </ol>
-          </nav>
+        <header class="d-flex align-items-center justify-content-between">
+          <div>
+            <h1 class="h4" id="pageTitle">Organization</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="organizations.html">Organizations</a></li>
+                <li class="breadcrumb-item text-muted active" id="breadcrumbCurrent" aria-current="page">Organization</li>
+              </ol>
+            </nav>
+          </div>
+          <a href="organizations.html" class="btn btn-sm btn-light">Back to organizations</a>
         </header>
 
 
         <!-- organization details -->
         <div class="section mb-4">
-          <div class="h5 card-header border-bottom-0 fw-bold d-flex align-items-center justify-content-between">
-            <span>Organization details</span>
-            <a href="organizations.html" class="btn btn-sm btn-light">Back to organizations</a>
-          </div>
+          <div class="h5 card-header border-bottom-0 fw-bold p-4">Organization details</div>
           <div class="card-body">
             <div class="d-flex align-items-center gap-4 mb-4 pb-4 border-bottom">
               <div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:80px;height:80px;overflow:hidden;flex:none">
@@ -284,7 +284,7 @@
                 <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="d-none">
               </div>
             </div>
-            <div class="row g-4 mb-1">
+            <div class="row g-4 mb-4">
               <div class="col-sm-6 col-lg-4">
                 <div class="text-muted small text-uppercase mb-1">Name</div>
                 <div class="fw-medium d-flex align-items-center gap-2">
