@@ -306,6 +306,10 @@
                 <div class="text-muted small text-uppercase mb-1">Tax / VAT number</div>
                 <div class="fw-medium" id="fieldTax">—</div>
               </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="text-muted small text-uppercase mb-1">Fiscal code</div>
+                <div class="fw-medium" id="fieldFiscalCode">—</div>
+              </div>
             </div>
           </div>
         </div>
@@ -470,19 +474,19 @@
       var CLIENTS = {
         '1': {
           name: 'Acme Corp', contact: 'John Doe', email: 'john@acme.com', phone: '+1 212 555 0133',
-          address: '350 5th Avenue', city: 'New York', zip: '10118', country: 'United States', taxId: 'US-12-3456789', active: true
+          address: '350 5th Avenue', city: 'New York', zip: '10118', country: 'United States', taxId: 'US-12-3456789', fiscalCode: 'FC-US-445566', active: true
         },
         '2': {
           name: 'Blue Harbor Ltd', contact: 'Jessica Barden', email: 'jessica@blueharbor.co.uk', phone: '+44 20 7946 0958',
-          address: '22 Harbour Street', city: 'London', zip: 'E1 6AN', country: 'United Kingdom', taxId: 'GB123456789', active: true
+          address: '22 Harbour Street', city: 'London', zip: 'E1 6AN', country: 'United Kingdom', taxId: 'GB123456789', fiscalCode: '', active: true
         },
         '3': {
           name: 'Peter Cole', contact: 'Peter Cole', email: 'peter@example.com', phone: '+49 30 1234 567',
-          address: 'Alexanderplatz 5', city: 'Berlin', zip: '10178', country: 'Germany', taxId: '', active: true
+          address: 'Alexanderplatz 5', city: 'Berlin', zip: '10178', country: 'Germany', taxId: '', fiscalCode: 'DE-FC-112233', active: true
         },
         '4': {
           name: 'Globex Retail', contact: 'Nora Bennett', email: 'nora@globexretail.example', phone: '+1 312 555 0144',
-          address: '400 Michigan Avenue', city: 'Chicago', zip: '60601', country: 'United States', taxId: '', active: false
+          address: '400 Michigan Avenue', city: 'Chicago', zip: '60601', country: 'United States', taxId: 'US-98-7654321', fiscalCode: '', active: false
         }
       };
 
@@ -537,6 +541,7 @@
       document.getElementById('fieldZip').textContent = client.zip || '—';
       document.getElementById('fieldCountry').textContent = client.country || '—';
       document.getElementById('fieldTax').textContent = client.taxId || '—';
+      document.getElementById('fieldFiscalCode').textContent = client.fiscalCode || '—';
 
       var clientInvoices = INVOICES.filter(function (inv) { return inv.clientId === clientId; });
 

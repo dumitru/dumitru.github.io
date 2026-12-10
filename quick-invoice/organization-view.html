@@ -308,6 +308,10 @@
                 <div class="text-muted small text-uppercase mb-1">Tax / VAT number</div>
                 <div class="fw-medium" id="fieldTax">—</div>
               </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="text-muted small text-uppercase mb-1">Fiscal code</div>
+                <div class="fw-medium" id="fieldFiscalCode">—</div>
+              </div>
             </div>
           </div>
         </div>
@@ -671,7 +675,7 @@
       var ORGANIZATIONS = {
         '1': {
           name: 'Quick Invoice Ltd', email: 'hello@quickinvoice.example', phone: '+44 20 7946 1234',
-          website: 'quickinvoice.example', taxId: 'GB123456789', active: true,
+          website: 'quickinvoice.example', taxId: 'GB123456789', fiscalCode: 'FC-UK-778899', active: true,
           addresses: [
             { type: 'Office', address: '10 Fenchurch Street', city: 'London', zip: 'EC3M 3BE', country: 'United Kingdom', active: true },
             { type: 'Warehouse', address: '25 Dock Road', city: 'Tilbury', zip: 'RM18 7NU', country: 'United Kingdom', active: true },
@@ -689,7 +693,7 @@
         },
         '2': {
           name: 'Nordview Consulting', email: 'info@nordview.example', phone: '+49 30 9876 5432',
-          website: 'nordview.example', taxId: 'DE312456789', active: false,
+          website: 'nordview.example', taxId: 'DE312456789', fiscalCode: 'DE-FC-554433', active: false,
           addresses: [
             { type: 'Office', address: 'Unter den Linden 21', city: 'Berlin', zip: '10117', country: 'Germany', active: false }
           ],
@@ -728,6 +732,7 @@
       document.getElementById('fieldPhone').textContent = org.phone || '—';
       document.getElementById('fieldWebsite').textContent = org.website || '—';
       document.getElementById('fieldTax').textContent = org.taxId || '—';
+      document.getElementById('fieldFiscalCode').textContent = org.fiscalCode || '—';
 
       var addressTbody = document.getElementById('orgAddresses');
       if (org.addresses.length === 0) {
