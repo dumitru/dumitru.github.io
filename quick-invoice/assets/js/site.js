@@ -123,6 +123,29 @@
       'privacy.pageTitle': 'Politica de confidențialitate · Factura Mea',
       'cookies.pageTitle': 'Politica cookies · Factura Mea',
       'terms.pageTitle': 'Termeni și condiții · Factura Mea',
+      "login.pageTitle": "Autentificare · Factura Mea",
+      "login.title": "Bine ați revenit",
+      "login.lead": "Intrați în contul Factura Mea",
+      "login.noAccount": "Nu aveți cont?",
+      "register.pageTitle": "Înregistrare · Factura Mea",
+      "register.title": "Creați-vă contul",
+      "register.lead": "Începeți să facturați în mai puțin de un minut",
+      "register.haveAccount": "Aveți deja cont?",
+      "auth.email": "Email",
+      "auth.password": "Parolă",
+      "auth.forgot": "AȚI UITAT?",
+      "auth.or": "SAU",
+      "auth.google": "Continuați cu Google",
+      "meta.landing": "Factura Mea: facturi și conturi de plată online pentru afaceri mici și freelanceri din Moldova. PDF, email, clienți, produse. Plan gratuit, prețuri în euro cu TVA.",
+      "meta.about": "Despre Factura Mea, un instrument simplu de facturare pentru freelanceri și echipe mici.",
+      "meta.plans": "Prețurile Factura Mea: plan gratuit și planuri plătite în euro, cu TVA inclus, plată prin transfer bancar pentru 1, 6 sau 12 luni.",
+      "meta.contact": "Contactați echipa Factura Mea pentru întrebări despre cont, plăți sau facturare.",
+      "meta.faq": "Întrebări frecvente despre Factura Mea: facturi fiscale, PDF, email, planuri, plată și date.",
+      "meta.privacy": "Cum prelucrează Factura Mea datele cu caracter personal.",
+      "meta.cookies": "Ce cookie-uri și stocare locală folosește Factura Mea.",
+      "meta.terms": "Termenii și condițiile de utilizare a Factura Mea.",
+      "meta.login": "Intrați în contul Factura Mea.",
+      "meta.register": "Creați gratuit un cont Factura Mea.",
 
       "faq.pageTitle": "Întrebări frecvente · Factura Mea",
       "faq.title": "Întrebări frecvente",
@@ -260,6 +283,29 @@
       'privacy.pageTitle': 'Политика конфиденциальности · Factura Mea',
       'cookies.pageTitle': 'Политика cookies · Factura Mea',
       'terms.pageTitle': 'Условия использования · Factura Mea',
+      "login.pageTitle": "Вход · Factura Mea",
+      "login.title": "С возвращением",
+      "login.lead": "Войдите в аккаунт Factura Mea",
+      "login.noAccount": "Нет аккаунта?",
+      "register.pageTitle": "Регистрация · Factura Mea",
+      "register.title": "Создайте аккаунт",
+      "register.lead": "Начните выставлять счета меньше чем за минуту",
+      "register.haveAccount": "Уже есть аккаунт?",
+      "auth.email": "Email",
+      "auth.password": "Пароль",
+      "auth.forgot": "ЗАБЫЛИ?",
+      "auth.or": "ИЛИ",
+      "auth.google": "Продолжить с Google",
+      "meta.landing": "Factura Mea: счета на оплату онлайн для малого бизнеса и фрилансеров в Молдове. PDF, email, клиенты, товары. Бесплатный тариф, цены в евро с НДС.",
+      "meta.about": "О Factura Mea, простом инструменте для выставления счетов для фрилансеров и небольших команд.",
+      "meta.plans": "Цены Factura Mea: бесплатный и платные тарифы в евро с НДС, оплата банковским переводом за 1, 6 или 12 месяцев.",
+      "meta.contact": "Свяжитесь с командой Factura Mea по вопросам аккаунта, оплаты или счетов.",
+      "meta.faq": "Частые вопросы о Factura Mea: налоговые накладные, PDF, email, тарифы, оплата и данные.",
+      "meta.privacy": "Как Factura Mea обрабатывает персональные данные.",
+      "meta.cookies": "Какие cookies и локальное хранилище использует Factura Mea.",
+      "meta.terms": "Условия использования Factura Mea.",
+      "meta.login": "Вход в аккаунт Factura Mea.",
+      "meta.register": "Создайте бесплатный аккаунт Factura Mea.",
 
       "faq.pageTitle": "Частые вопросы · Factura Mea",
       "faq.title": "Частые вопросы",
@@ -397,6 +443,29 @@
       'privacy.pageTitle': 'Privacy policy · Factura Mea',
       'cookies.pageTitle': 'Cookie policy · Factura Mea',
       'terms.pageTitle': 'Terms and conditions · Factura Mea',
+      "login.pageTitle": "Log in · Factura Mea",
+      "login.title": "Welcome back",
+      "login.lead": "Log in to your Factura Mea account",
+      "login.noAccount": "Don't have an account?",
+      "register.pageTitle": "Sign up · Factura Mea",
+      "register.title": "Create your account",
+      "register.lead": "Start invoicing in less than a minute",
+      "register.haveAccount": "Already have an account?",
+      "auth.email": "Email",
+      "auth.password": "Password",
+      "auth.forgot": "FORGOT?",
+      "auth.or": "OR",
+      "auth.google": "Continue with Google",
+      "meta.landing": "Factura Mea: online invoices and payment requests for small businesses and freelancers in Moldova. PDF, email, clients, products. Free plan, prices in euros incl. VAT.",
+      "meta.about": "About Factura Mea, a simple invoicing tool for freelancers and small teams.",
+      "meta.plans": "Factura Mea pricing: a free plan and paid plans in euros with VAT included, paid by bank transfer for 1, 6 or 12 months.",
+      "meta.contact": "Contact the Factura Mea team about your account, billing or invoicing.",
+      "meta.faq": "Factura Mea FAQ: fiscal invoices, PDF, email, plans, payment and data.",
+      "meta.privacy": "How Factura Mea processes personal data.",
+      "meta.cookies": "Which cookies and local storage Factura Mea uses.",
+      "meta.terms": "Factura Mea terms and conditions.",
+      "meta.login": "Log in to your Factura Mea account.",
+      "meta.register": "Create a free Factura Mea account.",
 
       "faq.pageTitle": "FAQ · Factura Mea",
       "faq.title": "Frequently asked questions",
@@ -439,7 +508,18 @@
     }
   };
 
+  // Pages built by tools/build-i18n.js carry data-site-lang: their language is
+  // fixed by the URL (root = ro, ru/ and en/ folders), not by the preference.
+  function isBaked() { return document.documentElement.hasAttribute('data-site-lang'); }
+
+  // href of this page in another language, from the <link rel="alternate"> tags.
+  function altHref(lang) {
+    var l = document.querySelector('link[rel="alternate"][data-rel-href][hreflang="' + lang + '"]');
+    return l ? l.getAttribute('data-rel-href') : null;
+  }
+
   function getLang() {
+    if (isBaked()) return document.documentElement.lang;
     var saved = localStorage.getItem(STORAGE_KEY);
     if (LANGS.indexOf(saved) !== -1) return saved;
     var nav = (navigator.language || '').toLowerCase();
@@ -493,13 +573,16 @@
     host.setAttribute('role', 'group');
     host.setAttribute('aria-label', 'Language');
     host.innerHTML = LANGS.map(function (l) {
-      return '<button type="button" class="btn btn-light" data-set-lang="' + l + '">' + l.toUpperCase() + '</button>';
+      var href = isBaked() && altHref(l);
+      return href
+        ? '<a class="btn btn-light" hreflang="' + l + '" lang="' + l + '" href="' + href + '" data-set-lang="' + l + '">' + l.toUpperCase() + '</a>'
+        : '<button type="button" class="btn btn-light" data-set-lang="' + l + '">' + l.toUpperCase() + '</button>';
     }).join('');
     host.addEventListener('click', function (e) {
       var b = e.target.closest('[data-set-lang]');
       if (!b) return;
       localStorage.setItem(STORAGE_KEY, b.getAttribute('data-set-lang'));
-      apply(b.getAttribute('data-set-lang'));
+      if (b.tagName !== 'A') apply(b.getAttribute('data-set-lang'));
     });
   }
 
@@ -567,6 +650,16 @@
     });
     apply(getLang());
   }
+
+  // On a Romanian (root) page, send people who chose RU or EN before to their version.
+  if (document.documentElement.hasAttribute && isBaked() && document.documentElement.lang === 'ro') {
+    var pref = localStorage.getItem(STORAGE_KEY);
+    var target = (pref === 'ru' || pref === 'en') && altHref(pref);
+    if (target) location.replace(target + location.hash);
+  }
+
+  // For tools/build-i18n.js (runs this file in Node to read the strings).
+  if (typeof window !== 'undefined') window.QI_SITE = { DICT: DICT, CONTACT: CONTACT, LANGS: LANGS };
 
   document.addEventListener('DOMContentLoaded', function () {
     renderSwitch();
