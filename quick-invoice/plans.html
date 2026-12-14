@@ -10,7 +10,7 @@
   <link rel="shortcut icon" href="favicon.ico">
 </head>
 
-<body>
+<body data-title="plans.pageTitle">
 
   <!-- header -->
   <header id="header" class="d-flex align-items-center shadow-xs">
@@ -20,12 +20,13 @@
           <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:38px;height:38px">QI</span>
           <span class="fw-bold fs-5 text-dark">Quick Invoice</span>
         </a>
-        <div class="d-flex align-items-center gap-1">
-          <a href="about.html" class="btn btn-sm btn-light">About</a>
-          <a href="plans.html" class="btn btn-sm btn-light">Plans</a>
-          <a href="contacts.html" class="btn btn-sm btn-light">Contact</a>
-          <a href="login.html" class="btn btn-sm btn-light">Log in</a>
-          <a href="register.html" class="btn btn-sm btn-primary">Sign up</a>
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-1">
+          <a href="about.html" class="btn btn-sm btn-light" data-i18n="nav.about">About</a>
+          <a href="plans.html" class="btn btn-sm btn-light" data-i18n="nav.plans">Plans</a>
+          <a href="contacts.html" class="btn btn-sm btn-light" data-i18n="nav.contact">Contact</a>
+          <a href="login.html" class="btn btn-sm btn-light" data-i18n="nav.login">Log in</a>
+          <a href="register.html" class="btn btn-sm btn-primary" data-i18n="nav.signup">Sign up</a>
+          <div id="langSwitch"></div>
         </div>
       </nav>
     </div>
@@ -36,101 +37,100 @@
   <main>
     <div class="section py-5">
       <div class="container">
-
         <div class="text-center mb-5">
-          <h1 class="fw-bold">Plans that grow with you</h1>
-          <p class="lead text-muted m-0">Start free. Upgrade whenever you need more.</p>
+          <h1 class="fw-bold" data-i18n="plans.title">Plans that grow with you</h1>
+          <p class="lead text-muted m-0" data-i18n="plans.lead">Start free. Upgrade whenever you need more.</p>
         </div>
 
+        <!-- TODO(owner): prices below are placeholders in EUR, VAT included; confirm before going live. -->
         <div class="row g-4">
 
           <!-- Free -->
           <div class="col-md-6 col-lg-3">
             <div class="bg-white rounded-xl p-4 shadow h-100 d-flex flex-column">
-              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start">Free</p>
+              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start" data-i18n="plans.free">Free</p>
               <h3 class="h4 mb-3">
-                <span class="fs-4 fw-normal">$</span>0<span class="fs-6 fw-normal text-muted">/mo</span>
+                <span class="fs-4 fw-normal">€</span>0<span class="fs-6 fw-normal text-muted" data-i18n="plans.mo">/mo</span>
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
-                <li class="py-1">1 organization</li>
-                <li class="py-1">Up to 5 invoices/mo</li>
-                <li class="py-1">Up to 10 clients</li>
-                <li class="py-1">Email support</li>
+                <li class="py-1" data-i18n="plans.f.org1">1 organization</li>
+                <li class="py-1" data-i18n="plans.f.inv5">Up to 5 invoices/mo</li>
+                <li class="py-1" data-i18n="plans.f.cli10">Up to 10 clients</li>
+                <li class="py-1" data-i18n="plans.f.support">Email support</li>
               </ul>
-              <a href="register.html" class="btn w-100 btn-pill btn-outline-secondary">Get started</a>
+              <a href="register.html" class="btn w-100 btn-pill btn-outline-secondary" data-i18n="plans.start">Get started</a>
             </div>
           </div>
 
           <!-- Basic -->
           <div class="col-md-6 col-lg-3">
             <div class="bg-white rounded-xl p-4 shadow h-100 d-flex flex-column">
-              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start">Basic</p>
+              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start" data-i18n="plans.basic">Basic</p>
               <h3 class="h4 mb-3">
-                <span class="fs-4 fw-normal">$</span>9<span class="fs-6 fw-normal text-muted">/mo</span>
+                <span class="fs-4 fw-normal">€</span>5<span class="fs-6 fw-normal text-muted" data-i18n="plans.mo">/mo</span>
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
-                <li class="py-1">1 organization</li>
-                <li class="py-1">Unlimited invoices</li>
-                <li class="py-1">Unlimited clients</li>
-                <li class="py-1">Organization logo on invoices</li>
-                <li class="py-1">Email support</li>
+                <li class="py-1" data-i18n="plans.f.org1">1 organization</li>
+                <li class="py-1" data-i18n="plans.f.invU">Unlimited invoices</li>
+                <li class="py-1" data-i18n="plans.f.cliU">Unlimited clients</li>
+                <li class="py-1" data-i18n="plans.f.logo">Organization logo on invoices</li>
+                <li class="py-1" data-i18n="plans.f.support">Email support</li>
               </ul>
-              <a href="register.html" class="btn w-100 btn-pill btn-outline-secondary">Get started</a>
+              <a href="register.html" class="btn w-100 btn-pill btn-outline-secondary" data-i18n="plans.start">Get started</a>
             </div>
           </div>
 
           <!-- Advanced -->
           <div class="col-md-6 col-lg-3">
             <div class="bg-white rounded-xl p-4 shadow h-100 d-flex flex-column border border-primary border-2">
-              <p class="badge bg-primary-soft text-primary rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start">Advanced</p>
+              <p class="badge bg-primary-soft text-primary rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start" data-i18n="plans.advanced">Advanced</p>
               <h3 class="h4 mb-3">
-                <span class="fs-4 fw-normal">$</span>29<span class="fs-6 fw-normal text-muted">/mo</span>
+                <span class="fs-4 fw-normal">€</span>12<span class="fs-6 fw-normal text-muted" data-i18n="plans.mo">/mo</span>
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
-                <li class="py-1">Up to 5 organizations</li>
-                <li class="py-1">Unlimited invoices</li>
-                <li class="py-1">Unlimited clients</li>
-                <li class="py-1">Team members &amp; roles</li>
-                <li class="py-1">Priority support</li>
+                <li class="py-1" data-i18n="plans.f.org5">Up to 5 organizations</li>
+                <li class="py-1" data-i18n="plans.f.invU">Unlimited invoices</li>
+                <li class="py-1" data-i18n="plans.f.cliU">Unlimited clients</li>
+                <li class="py-1" data-i18n="plans.f.team">Team members &amp; roles</li>
+                <li class="py-1" data-i18n="plans.f.priority">Priority support</li>
               </ul>
-              <a href="register.html" class="btn w-100 btn-pill btn-primary">Get started</a>
+              <a href="register.html" class="btn w-100 btn-pill btn-primary" data-i18n="plans.start">Get started</a>
             </div>
           </div>
 
           <!-- Enterprise -->
           <div class="col-md-6 col-lg-3">
             <div class="bg-white rounded-xl p-4 shadow h-100 d-flex flex-column">
-              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start">Enterprise</p>
-              <h3 class="h4 mb-3">
-                Custom
-              </h3>
+              <p class="badge bg-light text-dark rounded-pill fs-6 fw-bold px-3 py-2 mb-3 align-self-start" data-i18n="plans.enterprise">Enterprise</p>
+              <h3 class="h4 mb-3" data-i18n="plans.custom">Custom</h3>
               <ul class="list-unstyled mb-4 flex-fill">
-                <li class="py-1">Unlimited organizations</li>
-                <li class="py-1">Unlimited team members</li>
-                <li class="py-1">Dedicated account manager</li>
-                <li class="py-1">Custom contract &amp; invoicing</li>
+                <li class="py-1" data-i18n="plans.f.orgU">Unlimited organizations</li>
+                <li class="py-1" data-i18n="plans.f.teamU">Unlimited team members</li>
+                <li class="py-1" data-i18n="plans.f.manager">Dedicated account manager</li>
+                <li class="py-1" data-i18n="plans.f.contract">Custom contract &amp; invoicing</li>
               </ul>
-              <a href="contacts.html" class="btn w-100 btn-pill btn-outline-secondary">Contact sales</a>
+              <a href="contacts.html" class="btn w-100 btn-pill btn-outline-secondary" data-i18n="plans.sales">Contact sales</a>
             </div>
           </div>
 
         </div>
 
+        <div class="text-center text-muted small mt-4">
+          <p class="mb-1 fw-medium" data-i18n="plans.note.vat">Prices are in euros and include VAT.</p>
+          <p class="mb-0" data-i18n="plans.note.pay">Pay by bank transfer against the invoice we send you, for 1, 6 or 12 months. No bank card needed.</p>
+        </div>
       </div>
     </div>
   </main>
   <!-- /main -->
 
   <!-- footer -->
-  <footer id="footer" class="bg-white shadow">
-    <div class="p-3 text-center">
-      <span class="small fw-medium text-muted">&copy; Quick Invoice</span>
-    </div>
-  </footer>
+  <footer id="footer" class="bg-white shadow"></footer>
   <!-- /footer -->
 
   <script src="assets/js/core.min.js"></script>
   <script src="assets/js/vendor_bundle.min.js"></script>
+  <script src="assets/js/site.js"></script>
 
 </body>
 </html>
