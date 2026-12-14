@@ -28,6 +28,15 @@
 
   var DICT = {
     ro: {
+      "aud.title": "Pentru cine este Factura Mea",
+      "aud.free.t": "Freelanceri și liber-profesioniști",
+      "aud.free.d": "Facturați clienții din Moldova și din străinătate și vedeți cine a plătit și cine întârzie.",
+      "aud.small.t": "Afaceri mici",
+      "aud.small.d": "ÎI, SRL și alte firme mici care vor facturi corecte fără un program complet de contabilitate.",
+      "aud.multi.t": "Antreprenori cu mai multe firme",
+      "aud.multi.d": "Fiecare firmă cu datele, conturile și clienții ei, totul dintr-un singur cont.",
+      "aud.team.t": "Contabili și echipe administrative",
+      "aud.team.d": "Lucrați împreună în aceeași organizație, cu drepturi de acces potrivite fiecăruia.",
       "how.title": "Cum funcționează",
       "how.lead": "De la cont nou la prima factură trimisă în câteva minute.",
       "how.1.t": "Creați un cont gratuit",
@@ -199,6 +208,15 @@
     },
 
     ru: {
+      "aud.title": "Для кого Factura Mea",
+      "aud.free.t": "Фрилансеры и самозанятые специалисты",
+      "aud.free.d": "Выставляйте счета клиентам в Молдове и за рубежом и видьте, кто оплатил, а кто задерживает.",
+      "aud.small.t": "Малый бизнес",
+      "aud.small.d": "ИП, ООО и другие небольшие фирмы, которым нужны аккуратные счета без полной бухгалтерской программы.",
+      "aud.multi.t": "Предприниматели с несколькими фирмами",
+      "aud.multi.d": "У каждой фирмы свои данные, счета и клиенты, и всё в одном аккаунте.",
+      "aud.team.t": "Бухгалтеры и административные команды",
+      "aud.team.d": "Работайте вместе в одной организации, с нужными правами доступа для каждого.",
       "how.title": "Как это работает",
       "how.lead": "От нового аккаунта до первого отправленного счёта за несколько минут.",
       "how.1.t": "Создайте бесплатный аккаунт",
@@ -370,6 +388,15 @@
     },
 
     en: {
+      "aud.title": "Who Factura Mea is for",
+      "aud.free.t": "Freelancers and independent professionals",
+      "aud.free.d": "Invoice clients in Moldova and abroad, and see who has paid and who is late.",
+      "aud.small.t": "Small businesses",
+      "aud.small.d": "Sole traders, LLCs and other small firms that want tidy invoices without a full accounting suite.",
+      "aud.multi.t": "Owners of several companies",
+      "aud.multi.d": "Each company keeps its own details, accounts and clients, all under one login.",
+      "aud.team.t": "Accountants and admin teams",
+      "aud.team.d": "Work together in the same organization, with the right access for each person.",
       "how.title": "How it works",
       "how.lead": "From a new account to your first invoice sent, in a few minutes.",
       "how.1.t": "Create a free account",
