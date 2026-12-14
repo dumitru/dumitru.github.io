@@ -533,6 +533,19 @@
       </div>
     </div>
 
+    <!-- signature and stamp, only when the organization uploaded them -->
+    <div class="mt-5" id="printSignWrap" hidden>
+      <div class="d-flex justify-content-end">
+        <div class="text-center" style="width:280px">
+          <div style="position:relative;height:120px">
+            <img id="printStamp" src="" alt="" hidden style="position:absolute;left:0;top:0;height:120px;width:120px;object-fit:contain;opacity:.9">
+            <img id="printSignature" src="" alt="" hidden style="position:absolute;right:0;bottom:4px;max-height:64px;max-width:170px;object-fit:contain">
+          </div>
+          <div class="border-top pt-1 small text-muted" data-pl="signature">Signature and stamp</div>
+        </div>
+      </div>
+    </div>
+
     <div class="mt-5" id="printBankDetailsWrap" style="display:none">
       <div class="text-muted small text-uppercase mb-1" data-pl="payment">Payment details</div>
       <div id="printBankDetails"></div>
@@ -615,6 +628,13 @@
       // on its organization page, its logo
       var printOrgName = document.getElementById('printOrgName');
       if (printOrgName) printOrgName.textContent = ORGS[activeId] ? ORGS[activeId].name : '';
+
+      // signature and stamp uploaded on the organization page
+      var stampUrl = localStorage.getItem('qi_org_stamp_' + activeId);
+      var signatureUrl = localStorage.getItem('qi_org_signature_' + activeId);
+      if (stampUrl) { document.getElementById('printStamp').src = stampUrl; document.getElementById('printStamp').hidden = false; }
+      if (signatureUrl) { document.getElementById('printSignature').src = signatureUrl; document.getElementById('printSignature').hidden = false; }
+      document.getElementById('printSignWrap').hidden = !(stampUrl || signatureUrl);
 
       var printOrgLogo = document.getElementById('printOrgLogo');
       var orgLogoDataUrl = localStorage.getItem('qi_org_logo_' + activeId);
@@ -771,13 +791,13 @@
           title: 'INVOICE', billTo: 'Bill to', issueDate: 'Issue date:', dueDate: 'Due date:',
           desc: 'Description', qty: 'Qty', price: 'Price', tax: 'Tax', lineTotal: 'Total',
           subtotal: 'Subtotal', taxTotal: 'Tax', total: 'Total',
-          payment: 'Payment details', notes: 'Notes', fiscalCode: 'Fiscal code', noClient: 'No client selected'
+          payment: 'Payment details', notes: 'Notes', signature: 'Signature and stamp', fiscalCode: 'Fiscal code', noClient: 'No client selected'
         },
         roru: {
           title: 'FACTURĂ / СЧЁТ', billTo: 'Client / Клиент', issueDate: 'Data emiterii / Дата выписки:', dueDate: 'Termen de plată / Срок оплаты:',
           desc: 'Denumire / Наименование', qty: 'Cant. / Кол-во', price: 'Preț / Цена', tax: 'TVA / НДС', lineTotal: 'Suma / Сумма',
           subtotal: 'Fără TVA / Без НДС', taxTotal: 'TVA / НДС', total: 'Total de plată / Итого к оплате',
-          payment: 'Date de plată / Платёжные реквизиты', notes: 'Note / Примечания',
+          payment: 'Date de plată / Платёжные реквизиты', notes: 'Note / Примечания', signature: 'Semnătura și ștampila / Подпись и печать',
           fiscalCode: 'Cod fiscal / Фискальный код', noClient: 'Client neselectat / Клиент не выбран'
         }
       };

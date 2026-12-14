@@ -287,6 +287,38 @@
                 <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="d-none">
               </div>
             </div>
+            <div class="d-flex flex-wrap gap-5 mb-4 pb-4 border-bottom">
+              <div class="d-flex align-items-center gap-4">
+                <div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:80px;height:80px;overflow:hidden;flex:none">
+                  <img id="stampPreview" src="" alt="Stamp" style="display:none;width:100%;height:100%;object-fit:contain">
+                  <svg id="stampPlaceholder" width="32px" height="32px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle></svg>
+                </div>
+                <div>
+                  <div class="fw-medium mb-1">Stamp</div>
+                  <div class="small text-muted mb-2">Printed on every invoice. Use a PNG with a transparent background.</div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-light" id="btnChangeStamp">Upload stamp</button>
+                    <button type="button" class="btn btn-sm btn-light text-danger" id="btnRemoveStamp" style="display:none">Remove</button>
+                  </div>
+                  <input type="file" id="stampFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="d-none">
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:80px;height:80px;overflow:hidden;flex:none">
+                  <img id="signaturePreview" src="" alt="Signature" style="display:none;width:100%;height:100%;object-fit:contain">
+                  <svg id="signaturePlaceholder" width="32px" height="32px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted"><path d="M3 17c3-6 5-9 7-9s0 8 2 8 3-5 5-5 2 3 4 3"></path><line x1="3" y1="21" x2="21" y2="21"></line></svg>
+                </div>
+                <div>
+                  <div class="fw-medium mb-1">Signature</div>
+                  <div class="small text-muted mb-2">Printed above the signature line. Use a transparent PNG.</div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-light" id="btnChangeSignature">Upload signature</button>
+                    <button type="button" class="btn btn-sm btn-light text-danger" id="btnRemoveSignature" style="display:none">Remove</button>
+                  </div>
+                  <input type="file" id="signatureFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="d-none">
+                </div>
+              </div>
+            </div>
             <div class="row g-4 mb-4">
               <div class="col-sm-6 col-lg-4">
                 <div class="text-muted small text-uppercase mb-1">Name</div>
@@ -1060,6 +1092,59 @@
           localStorage.removeItem(LOGO_KEY);
           renderLogo();
         }
+      });
+
+      // stamp and signature — same storage as the logo; invoice-add.html
+      // prints them at the bottom of the invoice when they exist
+      [
+        { kind: 'stamp', noun: 'stamp' },
+        { kind: 'signature', noun: 'signature' }
+      ].forEach(function (cfg) {
+        var key = 'qi_org_' + cfg.kind + '_' + orgId;
+        var Kind = cfg.kind.charAt(0).toUpperCase() + cfg.kind.slice(1);
+        var preview = document.getElementById(cfg.kind + 'Preview');
+        var placeholder = document.getElementById(cfg.kind + 'Placeholder');
+        var btnChange = document.getElementById('btnChange' + Kind);
+        var btnRemove = document.getElementById('btnRemove' + Kind);
+        var input = document.getElementById(cfg.kind + 'FileInput');
+
+        function render() {
+          var dataUrl = localStorage.getItem(key);
+          preview.style.display = dataUrl ? '' : 'none';
+          placeholder.style.display = dataUrl ? 'none' : '';
+          if (dataUrl) preview.src = dataUrl; else preview.removeAttribute('src');
+          btnChange.textContent = (dataUrl ? 'Change ' : 'Upload ') + cfg.noun;
+          btnRemove.style.display = dataUrl ? '' : 'none';
+        }
+        render();
+
+        btnChange.addEventListener('click', function () { input.click(); });
+
+        input.addEventListener('change', function () {
+          var file = input.files[0];
+          input.value = '';
+          if (!file) return;
+          if (!file.type.match(/^image\//)) { alert('Please choose an image file.'); return; }
+          if (file.size > 1.5 * 1024 * 1024) { alert('Please choose an image smaller than 1.5 MB.'); return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              localStorage.setItem(key, reader.result);
+            } catch (err) {
+              alert('Could not save this ' + cfg.noun + ' (storage limit reached). Try a smaller image.');
+              return;
+            }
+            render();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        btnRemove.addEventListener('click', function () {
+          if (confirm("Remove this organization's " + cfg.noun + '?')) {
+            localStorage.removeItem(key);
+            render();
+          }
+        });
       });
 
     })();
