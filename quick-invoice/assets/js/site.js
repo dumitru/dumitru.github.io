@@ -28,6 +28,13 @@
 
   var DICT = {
     ro: {
+      "contact.success": "Am deschis aplicația de email cu mesajul pregătit. Apăsați „Trimite” acolo. Dacă nu s-a deschis, scrieți-ne la support@facturamea.md.",
+      "contact.subject": "Mesaj de pe site de la",
+      "contact.invalid": "Completați numele, un email valid și mesajul.",
+      "contact.tips.title": "Ca să vă răspundem mai repede, includeți:",
+      "contact.tips.1": "emailul cu care intrați în cont",
+      "contact.tips.2": "pagina sau pasul la care erați",
+      "contact.tips.3": "ce ați văzut: textul erorii sau o captură de ecran",
       "nav.freelancers": "Freelanceri",
       "fl.pageTitle": "Facturare pentru freelanceri · Factura Mea",
       "meta.freelancers": "Factura Mea pentru freelanceri din Moldova: facturi PDF, trimitere pe email, evidența plăților și a restanțelor. Plan gratuit, fără card bancar.",
@@ -169,7 +176,6 @@
       'contact.lead': 'Întrebări despre Factura Mea, plăți sau altceva? Scrieți-ne și vă răspundem în curând.',
       'contact.name': 'Nume complet', 'contact.email': 'Adresa de email', 'contact.message': 'Mesaj',
       'contact.send': 'Trimite mesajul',
-      'contact.success': 'Mulțumim! Acesta este un prototip, așa că mesajul nu a fost trimis.',
 
       'legal.updated': 'Ultima actualizare: 14 decembrie 2026',
       'legal.draft': 'Proiect de text. Trebuie verificat de un jurist înainte de publicare.',
@@ -241,6 +247,13 @@
     },
 
     ru: {
+      "contact.success": "Мы открыли почтовое приложение с готовым письмом. Нажмите там «Отправить». Если оно не открылось, напишите нам на support@facturamea.md.",
+      "contact.subject": "Сообщение с сайта от",
+      "contact.invalid": "Заполните имя, корректный email и сообщение.",
+      "contact.tips.title": "Чтобы мы ответили быстрее, укажите:",
+      "contact.tips.1": "email, с которым вы входите в аккаунт",
+      "contact.tips.2": "страницу или шаг, на котором вы были",
+      "contact.tips.3": "что вы увидели: текст ошибки или скриншот",
       "nav.freelancers": "Фрилансерам",
       "fl.pageTitle": "Счета для фрилансеров · Factura Mea",
       "meta.freelancers": "Factura Mea для фрилансеров в Молдове: счета в PDF, отправка по email, учёт оплат и просрочек. Бесплатный тариф без банковской карты.",
@@ -382,7 +395,6 @@
       'contact.lead': 'Вопросы о Factura Mea, оплате или о чём-то ещё? Напишите нам, и мы скоро ответим.',
       'contact.name': 'Полное имя', 'contact.email': 'Email', 'contact.message': 'Сообщение',
       'contact.send': 'Отправить',
-      'contact.success': 'Спасибо! Это прототип, поэтому сообщение не было отправлено.',
 
       'legal.updated': 'Последнее обновление: 14 декабря 2026',
       'legal.draft': 'Черновик текста. Перед публикацией его должен проверить юрист.',
@@ -454,6 +466,13 @@
     },
 
     en: {
+      "contact.success": "We opened your email app with the message ready. Press Send there. If it didn’t open, write to us at support@facturamea.md.",
+      "contact.subject": "Website message from",
+      "contact.invalid": "Please fill in your name, a valid email and your message.",
+      "contact.tips.title": "To help us answer faster, include:",
+      "contact.tips.1": "the email you log in with",
+      "contact.tips.2": "the page or step you were on",
+      "contact.tips.3": "what you saw: the error text or a screenshot",
       "nav.freelancers": "Freelancers",
       "fl.pageTitle": "Invoicing for freelancers · Factura Mea",
       "meta.freelancers": "Factura Mea for freelancers in Moldova: PDF invoices, email sending, tracking of paid and overdue invoices. Free plan, no bank card.",
@@ -595,7 +614,6 @@
       'contact.lead': 'Questions about Factura Mea, billing, or anything else? Send us a message and we’ll get back to you.',
       'contact.name': 'Full name', 'contact.email': 'Email address', 'contact.message': 'Message',
       'contact.send': 'Send message',
-      'contact.success': 'Thanks! This is a prototype, so your message wasn’t actually sent.',
 
       'legal.updated': 'Last updated: 14 December 2026',
       'legal.draft': 'Draft text. Have a lawyer review it before publishing.',

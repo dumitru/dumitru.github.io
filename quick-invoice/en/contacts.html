@@ -87,12 +87,22 @@
                 <span data-contact="address">Chișinău, Republic of Moldova</span>
               </li>
             </ul>
+
+            <div class="section p-3 mt-4 small">
+              <div class="fw-medium mb-2" data-i18n="contact.tips.title">To help us answer faster, include:</div>
+              <ul class="text-muted mb-0 ps-3">
+                <li data-i18n="contact.tips.1">the email you log in with</li>
+                <li data-i18n="contact.tips.2">the page or step you were on</li>
+                <li data-i18n="contact.tips.3">what you saw: the error text or a screenshot</li>
+              </ul>
+            </div>
           </div>
 
           <div class="col-md-7">
             <form id="contactForm" novalidate class="section p-4">
 
-              <div id="contactFormSuccess" class="alert alert-success" style="display:none" data-i18n="contact.success">Thanks! This is a prototype, so your message wasn’t actually sent.</div>
+              <div id="contactFormSuccess" class="alert alert-success" style="display:none" data-i18n="contact.success">We opened your email app with the message ready. Press Send there. If it didn’t open, write to us at support@facturamea.md.</div>
+              <div id="contactFormError" class="alert alert-warning" style="display:none" data-i18n="contact.invalid">Please fill in your name, a valid email and your message.</div>
 
               <div class="form-floating mb-3">
                 <input required placeholder="Full name" data-i18n-ph="contact.name" id="contact_name" name="contact_name" type="text" class="form-control">
@@ -129,15 +139,26 @@
   <script src="../assets/js/vendor_bundle.min.js"></script>
   <script src="../assets/js/site.js"></script>
 
-  <!-- static prototype — view-only, nothing is actually sent -->
+  <!-- no backend: the form below opens a ready-to-send email (mailto:) -->
   <script>
+    // No backend: the form opens the visitor's email app with the message
+    // addressed to support, ready to send.
     (function () {
       var form = document.getElementById('contactForm');
       var success = document.getElementById('contactFormSuccess');
+      var error = document.getElementById('contactFormError');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        success.style.display = 'none';
+        if (!form.checkValidity()) { error.style.display = 'block'; form.classList.add('was-validated'); return; }
+        error.style.display = 'none';
+        var site = window.QI_SITE, lang = document.documentElement.lang;
+        var t = function (k) { return site.DICT[lang][k]; };
+        var name = form.contact_name.value.trim(), email = form.contact_email.value.trim();
+        var subject = 'Factura Mea: ' + t('contact.subject') + ' ' + name;
+        var body = form.contact_message.value.trim() + '\n\n--\n' + name + '\n' + email;
+        location.href = 'mailto:' + site.CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         success.style.display = 'block';
-        form.reset();
       });
     })();
   </script>
