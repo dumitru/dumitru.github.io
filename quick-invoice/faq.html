@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FAQ · Factura Mea</title>
+  <meta name="description" content="Factura Mea — simple invoicing for your products, clients and company.">
+  <meta name="viewport" content="width=device-width, maximum-scale=5, initial-scale=1">
+
+  <link rel="stylesheet" href="assets/css/core.min.css">
+  <link rel="shortcut icon" href="favicon.ico">
+</head>
+
+<body data-title="faq.pageTitle">
+
+  <!-- header -->
+  <header id="header" class="d-flex align-items-center shadow-xs">
+    <div class="container-fluid position-relative">
+      <nav class="navbar navbar-expand-lg navbar-light justify-content-between">
+        <a href="landing.html" class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none">
+          <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-gradient text-white rounded fw-bold" style="width:38px;height:38px">QI</span>
+          <span class="fw-bold fs-5 text-dark">Factura Mea</span>
+        </a>
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-1">
+          <a href="about.html" class="btn btn-sm btn-light" data-i18n="nav.about">About</a>
+          <a href="plans.html" class="btn btn-sm btn-light" data-i18n="nav.plans">Plans</a>
+          <a href="faq.html" class="btn btn-sm btn-light" data-i18n="nav.faq">FAQ</a>
+          <a href="contacts.html" class="btn btn-sm btn-light" data-i18n="nav.contact">Contact</a>
+          <a href="login.html" class="btn btn-sm btn-light" data-i18n="nav.login">Log in</a>
+          <a href="register.html" class="btn btn-sm btn-primary" data-i18n="nav.signup">Sign up</a>
+          <div id="langSwitch"></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- /header -->
+
+  <!-- main -->
+  <main>
+    <div class="section py-5">
+      <div class="container" style="max-width:840px">
+        <h1 class="fw-bold mb-2" data-i18n="faq.title">Frequently asked questions</h1>
+        <p class="lead text-muted" data-i18n-html="faq.lead">Short answers about invoices, plans and your data. Can’t find yours? <a href="contacts.html">Write to us</a>.</p>
+        <h2 class="h5 fw-bold mt-4 mb-3" data-i18n="faq.g.docs">Documents</h2>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.what.q">What is Factura Mea?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.what.a">An online service where you create invoices and payment requests, download them as PDFs and email them to your clients. It also keeps track of your clients, products and payments.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.fiscal.q">Is an invoice from Factura Mea a fiscal invoice?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.fiscal.a">No. It is a commercial document that asks for payment. If you are a VAT payer, the fiscal invoice is issued separately, under State Tax Service (SFS) rules. Factura Mea is not e-Factura and does not send documents to the authorities.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.contains.q">What does an invoice contain?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.contains.a">Your organization’s and your client’s details, fiscal codes included, the number and date, the payment term, products or services with quantity, price and VAT, the total, your bank accounts (IBAN) and your notes.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.logo.q">Can I add my company logo?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.logo.a">Yes. Upload it on your organization’s page and it appears on every invoice PDF. The logo is included from the Basic plan up.</p>
+        </details>
+        <h2 class="h5 fw-bold mt-4 mb-3" data-i18n="faq.g.pdf">PDF and email</h2>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.pdf.q">How do I download an invoice as a PDF?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.pdf.a">Open the invoice and press “Export PDF”. “Print” prints it straight from your browser.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.email.q">Can I email the invoice directly?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.email.a">Yes. “Email to client” sends the invoice with the PDF attached. Both the client and your organization need an email address.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.lang.q">Which languages does it support?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.lang.a">The site is in Romanian, Russian and English. Invoice PDFs are in English for now; a bilingual Romanian/Russian version is coming.</p>
+        </details>
+        <h2 class="h5 fw-bold mt-4 mb-3" data-i18n="faq.g.plans">Account and plans</h2>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.free.q">Is there a free plan?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.free.a">Yes. The Free plan costs €0 and includes 1 organization, up to 5 invoices a month and 10 clients. No bank card needed.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.pay.q">How do I pay for a plan?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.pay.a">Pick the plan and the period (1, 6 or 12 months) and we send you an invoice. Pay it by bank transfer and the plan turns on once the payment arrives. Prices include VAT.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.orgs.q">Can I manage several companies?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.orgs.a">Yes. Each company is a separate organization with its own details, bank accounts, clients and products, and you switch between them in one click. The Advanced plan includes up to 5 organizations.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.team.q">Can my team work with me?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.team.a">Yes, on the Advanced plan. Invite colleagues to your organization and give each one the Owner, Write or Read-only role.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.install.q">Do I need to install anything? Does it work on my phone?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.install.a">Nothing to install. Factura Mea runs in your browser on a computer, phone or tablet, with an internet connection.</p>
+        </details>
+        <h2 class="h5 fw-bold mt-4 mb-3" data-i18n="faq.g.data">Data and security</h2>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.privacy.q">Who can see my data?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.privacy.a">Only you and the team members you add to your organization. We do not sell your data or use it for advertising. See the <a href="privacy.html">privacy policy</a> for details.</p>
+        </details>
+        <details class="bg-white border rounded-3 px-3 py-2 mb-2">
+          <summary class="fw-medium py-1" style="cursor:pointer" data-i18n="faq.export.q">Can I export documents for my accountant or 1C?</summary>
+          <p class="text-muted mt-2 mb-0" data-i18n-html="faq.export.a">You can download any invoice as a PDF for your accountant. There is no automatic 1C export.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <!-- /main -->
+
+  <!-- footer -->
+  <footer id="footer" class="bg-white shadow"></footer>
+  <!-- /footer -->
+
+  <script src="assets/js/core.min.js"></script>
+  <script src="assets/js/vendor_bundle.min.js"></script>
+  <script src="assets/js/site.js"></script>
+
+</body>
+</html>
