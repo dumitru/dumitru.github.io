@@ -28,6 +28,17 @@
 
   var DICT = {
     ro: {
+      "how.title": "Cum funcționează",
+      "how.lead": "De la cont nou la prima factură trimisă în câteva minute.",
+      "how.1.t": "Creați un cont gratuit",
+      "how.1.d": "Doar nume și email. Fără card bancar.",
+      "how.2.t": "Adăugați firma",
+      "how.2.d": "Denumirea, codul fiscal, adresa, contul bancar (IBAN) și, dacă doriți, logoul.",
+      "how.3.t": "Adăugați clienți și produse",
+      "how.3.d": "Le salvați o dată și le folosiți în orice factură.",
+      "how.4.t": "Emiteți și trimiteți",
+      "how.4.d": "Creați factura, descărcați PDF-ul sau trimiteți-o clientului pe email.",
+      "how.cta": "Creați prima factură",
       'nav.about': 'Despre', 'nav.plans': 'Prețuri', 'nav.contact': 'Contacte',
       'nav.login': 'Autentificare', 'nav.signup': 'Înregistrare',
 
@@ -188,6 +199,17 @@
     },
 
     ru: {
+      "how.title": "Как это работает",
+      "how.lead": "От нового аккаунта до первого отправленного счёта за несколько минут.",
+      "how.1.t": "Создайте бесплатный аккаунт",
+      "how.1.d": "Только имя и email. Без банковской карты.",
+      "how.2.t": "Добавьте фирму",
+      "how.2.d": "Название, фискальный код, адрес, банковский счёт (IBAN) и, по желанию, логотип.",
+      "how.3.t": "Добавьте клиентов и товары",
+      "how.3.d": "Сохраните один раз и используйте в любом счёте.",
+      "how.4.t": "Выставьте и отправьте",
+      "how.4.d": "Создайте счёт, скачайте PDF или отправьте его клиенту по email.",
+      "how.cta": "Создать первый счёт",
       'nav.about': 'О нас', 'nav.plans': 'Цены', 'nav.contact': 'Контакты',
       'nav.login': 'Войти', 'nav.signup': 'Регистрация',
 
@@ -348,6 +370,17 @@
     },
 
     en: {
+      "how.title": "How it works",
+      "how.lead": "From a new account to your first invoice sent, in a few minutes.",
+      "how.1.t": "Create a free account",
+      "how.1.d": "Just a name and an email. No bank card.",
+      "how.2.t": "Add your company",
+      "how.2.d": "Name, fiscal code, address, bank account (IBAN) and, if you like, your logo.",
+      "how.3.t": "Add clients and products",
+      "how.3.d": "Save them once and reuse them on any invoice.",
+      "how.4.t": "Issue and send",
+      "how.4.d": "Create the invoice, download the PDF or email it to your client.",
+      "how.cta": "Create your first invoice",
       'nav.about': 'About', 'nav.plans': 'Plans', 'nav.contact': 'Contact',
       'nav.login': 'Log in', 'nav.signup': 'Sign up',
 
