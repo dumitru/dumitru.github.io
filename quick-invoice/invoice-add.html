@@ -334,6 +334,21 @@
                     </div>
                   </div>
 
+                  <div class="row g-3 mt-0">
+                    <div class="col-sm-6">
+                      <div class="form-floating">
+                        <select class="form-select" id="invoice-lang">
+                          <option value="roru">Română / Русский</option>
+                          <option value="en">English</option>
+                        </select>
+                        <label for="invoice-lang">Invoice language</label>
+                      </div>
+                      <small class="d-block text-muted mt-1">
+                        Language of the PDF. Set from the client's default when you pick a client.
+                      </small>
+                    </div>
+                  </div>
+
                 </div>
               </div>
               <!-- /invoice details -->
@@ -469,62 +484,62 @@
         </div>
       </div>
       <div class="text-end">
-        <div class="fs-3 fw-bold">INVOICE</div>
+        <div class="fs-3 fw-bold" data-pl="title">INVOICE</div>
         <div id="printInvoiceNumber" class="text-muted"></div>
       </div>
     </div>
 
     <div class="d-flex justify-content-between mb-5">
       <div>
-        <div class="text-muted small text-uppercase mb-1">Bill to</div>
+        <div class="text-muted small text-uppercase mb-1" data-pl="billTo">Bill to</div>
         <div id="printClientName" class="fw-bold"></div>
         <div id="printClientLocation" class="text-muted"></div>
         <div id="printClientFiscalCode" class="text-muted"></div>
       </div>
       <div class="text-end">
-        <div><span class="text-muted">Issue date:</span> <span id="printDateIssue" class="fw-medium"></span></div>
-        <div><span class="text-muted">Due date:</span> <span id="printDateDue" class="fw-medium"></span></div>
+        <div><span class="text-muted" data-pl="issueDate">Issue date:</span> <span id="printDateIssue" class="fw-medium"></span></div>
+        <div><span class="text-muted" data-pl="dueDate">Due date:</span> <span id="printDateDue" class="fw-medium"></span></div>
       </div>
     </div>
 
     <table class="table">
       <thead>
         <tr>
-          <th>Description</th>
-          <th class="text-end">Qty</th>
-          <th class="text-end">Price</th>
-          <th class="text-end">Tax</th>
-          <th class="text-end">Total</th>
+          <th data-pl="desc">Description</th>
+          <th class="text-end" data-pl="qty">Qty</th>
+          <th class="text-end" data-pl="price">Price</th>
+          <th class="text-end" data-pl="tax">Tax</th>
+          <th class="text-end" data-pl="lineTotal">Total</th>
         </tr>
       </thead>
       <tbody id="printLines"></tbody>
     </table>
 
     <div class="d-flex justify-content-end mt-4">
-      <div style="width:280px">
+      <div style="width:340px">
         <div class="d-flex justify-content-between mb-2">
-          <span class="text-muted">Subtotal</span>
+          <span class="text-muted" data-pl="subtotal">Subtotal</span>
           <span id="printSubtotal" class="fw-medium"></span>
         </div>
         <div class="d-flex justify-content-between">
-          <span class="text-muted">Tax</span>
+          <span class="text-muted" data-pl="taxTotal">Tax</span>
           <span id="printTax" class="fw-medium"></span>
         </div>
         <hr>
         <div class="d-flex justify-content-between">
-          <span class="fw-bold">Total</span>
+          <span class="fw-bold" data-pl="total">Total</span>
           <span id="printTotal" class="fw-bold fs-5"></span>
         </div>
       </div>
     </div>
 
     <div class="mt-5" id="printBankDetailsWrap" style="display:none">
-      <div class="text-muted small text-uppercase mb-1">Payment details</div>
+      <div class="text-muted small text-uppercase mb-1" data-pl="payment">Payment details</div>
       <div id="printBankDetails"></div>
     </div>
 
     <div class="mt-5">
-      <div class="text-muted small text-uppercase mb-1">Notes</div>
+      <div class="text-muted small text-uppercase mb-1" data-pl="notes">Notes</div>
       <div id="printNotes"></div>
     </div>
 
@@ -648,7 +663,7 @@
 
       var printOrgFiscalCode = document.getElementById('printOrgFiscalCode');
       if (printOrgFiscalCode) {
-        printOrgFiscalCode.textContent = orgDetails.fiscalCode ? 'Fiscal code: ' + orgDetails.fiscalCode : '';
+        printOrgFiscalCode.dataset.code = orgDetails.fiscalCode || '';
       }
 
       var printBankDetailsWrap = document.getElementById('printBankDetailsWrap');
@@ -705,10 +720,10 @@
       // placeholder data — matches the sample rows in clients.html;
       // once there is a backend this will come from the client list instead
       var CLIENTS = [
-        { id: '1', name: 'Acme Corp',       location: 'New York, US', fiscalCode: 'FC-US-445566', active: true },
-        { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   fiscalCode: '',              active: true },
-        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   fiscalCode: 'DE-FC-112233',  active: true },
-        { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  fiscalCode: '',              active: false }
+        { id: '1', name: 'Acme Corp',       location: 'New York, US', fiscalCode: 'FC-US-445566', lang: 'en',   active: true },
+        { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   fiscalCode: '',              lang: 'en',   active: true },
+        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   fiscalCode: 'DE-FC-112233',  lang: 'roru', active: true },
+        { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  fiscalCode: '',              lang: 'en',   active: false }
       ];
 
       // placeholder data — matches the sample rows in invoices.html;
@@ -750,6 +765,29 @@
         }
       };
 
+      // printed invoice labels: English, or bilingual Romanian / Russian
+      var PRINT_LABELS = {
+        en: {
+          title: 'INVOICE', billTo: 'Bill to', issueDate: 'Issue date:', dueDate: 'Due date:',
+          desc: 'Description', qty: 'Qty', price: 'Price', tax: 'Tax', lineTotal: 'Total',
+          subtotal: 'Subtotal', taxTotal: 'Tax', total: 'Total',
+          payment: 'Payment details', notes: 'Notes', fiscalCode: 'Fiscal code', noClient: 'No client selected'
+        },
+        roru: {
+          title: 'FACTURĂ / СЧЁТ', billTo: 'Client / Клиент', issueDate: 'Data emiterii / Дата выписки:', dueDate: 'Termen de plată / Срок оплаты:',
+          desc: 'Denumire / Наименование', qty: 'Cant. / Кол-во', price: 'Preț / Цена', tax: 'TVA / НДС', lineTotal: 'Suma / Сумма',
+          subtotal: 'Fără TVA / Без НДС', taxTotal: 'TVA / НДС', total: 'Total de plată / Итого к оплате',
+          payment: 'Date de plată / Платёжные реквизиты', notes: 'Note / Примечания',
+          fiscalCode: 'Cod fiscal / Фискальный код', noClient: 'Client neselectat / Клиент не выбран'
+        }
+      };
+
+      function formatDate(iso, lang) {
+        if (!iso || lang !== 'roru') return iso;
+        var p = iso.split('-');
+        return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
+      }
+
       var editId = new URLSearchParams(location.search).get('id');
       var editingInvoice = editId ? SAMPLE_INVOICES[editId] : null;
 
@@ -787,6 +825,7 @@
           o.textContent = c.name;
           o.dataset.location = c.location;
           o.dataset.fiscal = c.fiscalCode || '';
+          o.dataset.lang = c.lang || 'en';
           select.appendChild(o);
         });
       }
@@ -875,7 +914,7 @@
         document.getElementById('pageTitle').textContent = 'View invoice';
         document.getElementById('breadcrumbCurrent').textContent = 'View invoice';
 
-        ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes'].forEach(function (id) {
+        ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes', 'invoice-lang'].forEach(function (id) {
           document.getElementById(id).disabled = true;
         });
 
@@ -909,6 +948,8 @@
         document.getElementById('invoice-date-issue').value = editingInvoice.issueDate;
         document.getElementById('invoice-date-due').value = editingInvoice.dueDate;
         document.getElementById('invoice-notes').value = editingInvoice.notes;
+        var editClient = CLIENTS.filter(function (c) { return c.id === editingInvoice.clientId; })[0];
+        document.getElementById('invoice-lang').value = editingInvoice.lang || (editClient && editClient.lang) || 'en';
 
         editingInvoice.lines.forEach(addLineFromData);
 
@@ -934,7 +975,13 @@
       // keep the printable view in sync with every other field too, not just
       // the line items, so it is always current whether exported via the
       // button below or printed directly (e.g. Ctrl+P)
-      ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes'].forEach(function (id) {
+      // picking a client switches the invoice language to that client's default
+      document.getElementById('invoice-client').addEventListener('change', function () {
+        var opt = this.selectedOptions[0];
+        if (opt && opt.dataset.lang) document.getElementById('invoice-lang').value = opt.dataset.lang;
+      });
+
+      ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes', 'invoice-lang'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', buildPrintable);
         document.getElementById(id).addEventListener('change', buildPrintable);
       });
@@ -947,13 +994,22 @@
       function buildPrintable() {
         var clientSelect = document.getElementById('invoice-client');
         var clientOpt = clientSelect.selectedOptions[0];
+        var lang = document.getElementById('invoice-lang').value;
+        var L = PRINT_LABELS[lang] || PRINT_LABELS.en;
+
+        document.querySelectorAll('#invoicePrintArea [data-pl]').forEach(function (el) {
+          el.textContent = L[el.getAttribute('data-pl')];
+        });
+        document.documentElement.setAttribute('data-print-lang', lang);
+        var orgFiscal = document.getElementById('printOrgFiscalCode');
+        orgFiscal.textContent = orgFiscal.dataset.code ? L.fiscalCode + ': ' + orgFiscal.dataset.code : '';
 
         document.getElementById('printInvoiceNumber').textContent = document.getElementById('invoice-number').value;
-        document.getElementById('printClientName').textContent = (clientOpt && clientOpt.value) ? clientOpt.textContent : 'No client selected';
+        document.getElementById('printClientName').textContent = (clientOpt && clientOpt.value) ? clientOpt.textContent : L.noClient;
         document.getElementById('printClientLocation').textContent = (clientOpt && clientOpt.dataset.location) ? clientOpt.dataset.location : '';
-        document.getElementById('printClientFiscalCode').textContent = (clientOpt && clientOpt.dataset.fiscal) ? 'Fiscal code: ' + clientOpt.dataset.fiscal : '';
-        document.getElementById('printDateIssue').textContent = document.getElementById('invoice-date-issue').value;
-        document.getElementById('printDateDue').textContent = document.getElementById('invoice-date-due').value;
+        document.getElementById('printClientFiscalCode').textContent = (clientOpt && clientOpt.dataset.fiscal) ? L.fiscalCode + ': ' + clientOpt.dataset.fiscal : '';
+        document.getElementById('printDateIssue').textContent = formatDate(document.getElementById('invoice-date-issue').value, lang);
+        document.getElementById('printDateDue').textContent = formatDate(document.getElementById('invoice-date-due').value, lang);
         document.getElementById('printNotes').textContent = document.getElementById('invoice-notes').value;
 
         var printLines = document.getElementById('printLines');
