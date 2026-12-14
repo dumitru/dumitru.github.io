@@ -402,6 +402,50 @@
               </div>
               <!-- /notes -->
 
+              <!-- recurring -->
+              <div class="section mt-4">
+                <div class="h5 card-header border-bottom-0 fw-bold">Repeat</div>
+                <div class="card-body">
+                  <label class="d-flex align-items-center">
+                    <input class="d-none-cloaked" type="checkbox" id="invoice-recurring">
+                    <i class="switch-icon switch-icon-primary"></i>
+                    <span class="px-3 user-select-none">Repeat this invoice</span>
+                  </label>
+                  <div id="recurringFields" class="mt-3" hidden>
+                    <div class="row g-3">
+                      <div class="col-sm-4">
+                        <div class="form-floating">
+                          <select class="form-select" id="invoice-recurring-freq">
+                            <option value="1">Every month</option>
+                            <option value="3">Every 3 months</option>
+                            <option value="6">Every 6 months</option>
+                            <option value="12">Every year</option>
+                          </select>
+                          <label for="invoice-recurring-freq">Frequency</label>
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="form-floating">
+                          <input type="date" class="form-control" id="invoice-recurring-next">
+                          <label for="invoice-recurring-next">Next draft on</label>
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="form-floating">
+                          <input type="date" class="form-control" id="invoice-recurring-until">
+                          <label for="invoice-recurring-until">Until <small class="text-info">(optional)</small></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <small class="d-block text-muted mt-2">
+                    On each date, a draft copy of this invoice is created with the next number and new dates.
+                    You review it and send it yourself; nothing is sent automatically.
+                  </small>
+                </div>
+              </div>
+              <!-- /recurring -->
+
             </div>
 
             <!-- side : summary -->
@@ -765,6 +809,7 @@
           number: 'INV-0003', clientId: '1', status: 'pending',
           issueDate: '2026-11-20', dueDate: '2026-12-04',
           notes: 'Thank you for your business.',
+          recurring: { months: 1, next: '2026-12-20', until: '' },
           lines: [
             { productId: '1', qty: 1 },
             { productId: '2', qty: 2 },
@@ -807,6 +852,35 @@
         var p = iso.split('-');
         return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
       }
+
+      // recurring: the next draft date follows the issue date and frequency
+      // until the user picks a date by hand
+      function addMonths(iso, months) {
+        if (!iso) return '';
+        var p = iso.split('-').map(Number);
+        var d = new Date(Date.UTC(p[0], p[1] - 1 + months, 1));
+        var lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+        d.setUTCDate(Math.min(p[2], lastDay));
+        return d.toISOString().slice(0, 10);
+      }
+
+      var recurringToggle = document.getElementById('invoice-recurring');
+      var recurringFields = document.getElementById('recurringFields');
+      var recurringFreq = document.getElementById('invoice-recurring-freq');
+      var recurringNext = document.getElementById('invoice-recurring-next');
+      var nextTouched = false;
+
+      function suggestNext() {
+        if (nextTouched) return;
+        recurringNext.value = addMonths(document.getElementById('invoice-date-issue').value, parseInt(recurringFreq.value, 10));
+      }
+      recurringToggle.addEventListener('change', function () {
+        recurringFields.hidden = !recurringToggle.checked;
+        if (recurringToggle.checked) suggestNext();
+      });
+      recurringFreq.addEventListener('change', suggestNext);
+      recurringNext.addEventListener('input', function () { nextTouched = true; });
+      document.getElementById('invoice-date-issue').addEventListener('change', suggestNext);
 
       var editId = new URLSearchParams(location.search).get('id');
       var editingInvoice = editId ? SAMPLE_INVOICES[editId] : null;
@@ -934,7 +1008,7 @@
         document.getElementById('pageTitle').textContent = 'View invoice';
         document.getElementById('breadcrumbCurrent').textContent = 'View invoice';
 
-        ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes', 'invoice-lang'].forEach(function (id) {
+        ['invoice-client', 'invoice-number', 'invoice-date-issue', 'invoice-date-due', 'invoice-notes', 'invoice-lang', 'invoice-recurring', 'invoice-recurring-freq', 'invoice-recurring-next', 'invoice-recurring-until'].forEach(function (id) {
           document.getElementById(id).disabled = true;
         });
 
@@ -970,6 +1044,14 @@
         document.getElementById('invoice-notes').value = editingInvoice.notes;
         var editClient = CLIENTS.filter(function (c) { return c.id === editingInvoice.clientId; })[0];
         document.getElementById('invoice-lang').value = editingInvoice.lang || (editClient && editClient.lang) || 'en';
+        if (editingInvoice.recurring) {
+          recurringToggle.checked = true;
+          recurringFields.hidden = false;
+          recurringFreq.value = String(editingInvoice.recurring.months);
+          recurringNext.value = editingInvoice.recurring.next;
+          document.getElementById('invoice-recurring-until').value = editingInvoice.recurring.until || '';
+          nextTouched = true;
+        }
 
         editingInvoice.lines.forEach(addLineFromData);
 

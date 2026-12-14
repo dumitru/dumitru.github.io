@@ -281,6 +281,7 @@
                   <option value="paid">Paid</option>
                   <option value="overdue">Overdue</option>
                   <option value="cancelled">Cancelled</option>
+                  <option value="recurring">Recurring</option>
                 </select>
               </div>
 
@@ -298,6 +299,11 @@
           </div>
 
           <div class="card-body pt-1">
+            <!-- upcoming recurring drafts (sample data, organization 1) -->
+            <div class="alert alert-info small d-flex align-items-center gap-2 mb-3" id="recurringNotice" data-org="1">
+              <svg width="16px" height="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              <span>Next recurring draft: from <a href="invoice-add.html?id=3" class="link-normal fw-medium">INV-0003</a> (Acme Corp) on 2026-12-20. You'll review it before it's sent.</span>
+            </div>
             <div class="table-responsive-md">
 
               <table class="table table-align-middle">
@@ -369,8 +375,11 @@
                   </tr>
 
                   <!-- sample row -->
-                  <tr data-status="pending" data-org="1">
-                    <td><a href="invoice-add.html?id=3" class="link-normal fw-medium">INV-0003</a></td>
+                  <tr data-status="pending" data-org="1" data-recurring="monthly">
+                    <td>
+                      <a href="invoice-add.html?id=3" class="link-normal fw-medium">INV-0003</a>
+                      <span class="badge bg-info-soft ms-1" title="Repeats every month. Next draft on 2026-12-20."><svg width="12px" height="12px" class="me-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Monthly</span>
+                    </td>
                     <td>Acme Corp</td>
                     <td class="text-muted">2026-11-20</td>
                     <td class="text-muted">2026-12-04</td>
@@ -609,7 +618,8 @@
         var status = statusFilter.value;
         var activeOrgId = localStorage.getItem('qi_active_org_id') || '1';
         tbody.querySelectorAll('tr').forEach(function (row) {
-          var matchesStatus = status === 'all' || row.dataset.status === status;
+          var matchesStatus = status === 'all' || row.dataset.status === status ||
+            (status === 'recurring' && !!row.dataset.recurring);
           var matchesOrg = row.dataset.org === activeOrgId;
           row.hidden = !(matchesStatus && matchesOrg);
         });
@@ -620,6 +630,10 @@
       if (urlStatus && statusFilter.querySelector('option[value="' + urlStatus + '"]')) {
         statusFilter.value = urlStatus;
       }
+
+      // the upcoming-draft notice belongs to one organization, like the rows
+      var recurringNotice = document.getElementById('recurringNotice');
+      if (recurringNotice) recurringNotice.hidden = recurringNotice.dataset.org !== (localStorage.getItem('qi_active_org_id') || '1');
 
       tbody.querySelectorAll('tr').forEach(refreshRowActions);
       statusFilter.addEventListener('change', applyFilter);
