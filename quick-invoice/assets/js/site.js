@@ -17,7 +17,7 @@
   // TODO(owner): replace with the real company details before going live.
   var CONTACT = {
     company: 'Factura Mea',
-    email: 'support@facturamea.example',
+    email: 'support@facturamea.md',
     phone: '+373 XX XXX XXX',
     address: { ro: 'Chișinău, Republica Moldova', ru: 'Кишинёв, Республика Молдова', en: 'Chișinău, Republic of Moldova' }
   };
