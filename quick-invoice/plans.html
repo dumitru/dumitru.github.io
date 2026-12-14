@@ -43,7 +43,7 @@
           <p class="lead text-muted m-0" data-i18n="plans.lead">Start free. Upgrade whenever you need more.</p>
         </div>
 
-        <!-- TODO(owner): prices below are placeholders in EUR, VAT included; confirm before going live. -->
+        <!-- TODO(owner): prices and limits (users, products) below are placeholders; confirm before going live. -->
         <div class="row g-4">
 
           <!-- Free -->
@@ -55,8 +55,10 @@
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
                 <li class="py-1" data-i18n="plans.f.org1">1 organization</li>
+                <li class="py-1" data-i18n="plans.f.user1">1 user</li>
                 <li class="py-1" data-i18n="plans.f.inv5">Up to 5 invoices/mo</li>
                 <li class="py-1" data-i18n="plans.f.cli10">Up to 10 clients</li>
+                <li class="py-1" data-i18n="plans.f.prod20">Up to 20 products</li>
                 <li class="py-1" data-i18n="plans.f.support">Email support</li>
               </ul>
               <a href="register.html" class="btn w-100 btn-pill btn-outline-secondary" data-i18n="plans.start">Get started</a>
@@ -72,8 +74,10 @@
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
                 <li class="py-1" data-i18n="plans.f.org1">1 organization</li>
+                <li class="py-1" data-i18n="plans.f.user1">1 user</li>
                 <li class="py-1" data-i18n="plans.f.invU">Unlimited invoices</li>
                 <li class="py-1" data-i18n="plans.f.cliU">Unlimited clients</li>
+                <li class="py-1" data-i18n="plans.f.prodU">Unlimited products</li>
                 <li class="py-1" data-i18n="plans.f.logo">Organization logo on invoices</li>
                 <li class="py-1" data-i18n="plans.f.support">Email support</li>
               </ul>
@@ -90,8 +94,10 @@
               </h3>
               <ul class="list-unstyled mb-4 flex-fill">
                 <li class="py-1" data-i18n="plans.f.org5">Up to 5 organizations</li>
+                <li class="py-1" data-i18n="plans.f.user5">Up to 5 users</li>
                 <li class="py-1" data-i18n="plans.f.invU">Unlimited invoices</li>
                 <li class="py-1" data-i18n="plans.f.cliU">Unlimited clients</li>
+                <li class="py-1" data-i18n="plans.f.prodU">Unlimited products</li>
                 <li class="py-1" data-i18n="plans.f.team">Team members &amp; roles</li>
                 <li class="py-1" data-i18n="plans.f.priority">Priority support</li>
               </ul>
@@ -119,7 +125,36 @@
         <div class="text-center text-muted small mt-4">
           <p class="mb-1 fw-medium" data-i18n="plans.note.vat">Prices are in euros and include VAT.</p>
           <p class="mb-0" data-i18n="plans.note.pay">Pay by bank transfer against the invoice we send you, for 1, 6 or 12 months. No bank card needed.</p>
+          <p class="mt-1 mb-0" data-i18n="plans.limits"></p>
         </div>
+        <h2 class="h4 fw-bold text-center mt-5 mb-4" data-i18n="plans.how.title">How to activate a paid plan</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="section p-4 h-100">
+              <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold mb-2" style="width:32px;height:32px">1</div>
+              <h5 data-i18n="plans.how.1.t"></h5>
+              <p class="text-muted small mb-0" data-i18n="plans.how.1.d"></p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="section p-4 h-100">
+              <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold mb-2" style="width:32px;height:32px">2</div>
+              <h5 data-i18n="plans.how.2.t"></h5>
+              <p class="text-muted small mb-0" data-i18n="plans.how.2.d"></p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="section p-4 h-100">
+              <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold mb-2" style="width:32px;height:32px">3</div>
+              <h5 data-i18n="plans.how.3.t"></h5>
+              <p class="text-muted small mb-0" data-i18n="plans.how.3.d"></p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="faq.html" class="link-normal fw-medium" data-i18n="plans.faq">More questions about plans →</a>
+        </div>
+
       </div>
     </div>
   </main>
