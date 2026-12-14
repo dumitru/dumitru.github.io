@@ -16,8 +16,8 @@
 
   // TODO(owner): replace with the real company details before going live.
   var CONTACT = {
-    company: 'Quick Invoice',
-    email: 'support@quickinvoice.example',
+    company: 'Factura Mea',
+    email: 'support@facturamea.example',
     phone: '+373 XX XXX XXX',
     address: { ro: 'Chișinău, Republica Moldova', ru: 'Кишинёв, Республика Молдова', en: 'Chișinău, Republic of Moldova' }
   };
@@ -39,7 +39,7 @@
       'cookie.text': 'Folosim doar cookie-uri și stocare locală necesare pentru funcționarea site-ului (de ex. limba aleasă). Nu folosim cookie-uri de marketing.',
       'cookie.more': 'Detalii', 'cookie.accept': 'Accept toate', 'cookie.reject': 'Doar necesare',
 
-      'landing.title': 'Quick Invoice: facturare simplă pentru afaceri mici',
+      'landing.title': 'Factura Mea: facturare simplă pentru afaceri mici',
       'hero.title': 'Facturare simplă pentru afaceri mici',
       'hero.lead': 'Creați facturi profesionale, urmăriți plățile și gestionați clienții și produsele într-un singur loc, fără cunoștințe de contabilitate.',
       'hero.cta': 'Începe gratuit', 'hero.plans': 'Vezi prețurile',
@@ -47,30 +47,30 @@
       'feat.products.t': 'Produse', 'feat.products.d': 'Păstrați un catalog al produselor și serviciilor, gata de adăugat în orice factură.',
       'feat.clients.t': 'Clienți', 'feat.clients.d': 'Țineți evidența persoanelor și companiilor cărora le facturați, cu istoricul complet al datoriilor.',
 
-      'fiscal.title': 'Ce documente emite Quick Invoice?',
+      'fiscal.title': 'Ce documente emite Factura Mea?',
       'fiscal.lead': 'Ca să știți exact ce primiți și ce rămâne de făcut separat.',
       'fiscal.ours.t': 'Factură / cont de plată',
       'fiscal.ours.d': 'Document comercial prin care cereți clientului plata: datele dvs. și ale clientului (inclusiv codul fiscal), număr și dată, produse sau servicii, TVA, total și contul bancar (IBAN). Îl descărcați în PDF și îl trimiteți pe email.',
       'fiscal.tax.t': 'Factura fiscală',
-      'fiscal.tax.d': 'Dacă sunteți plătitor de TVA sau aveți alte obligații fiscale, factura fiscală se emite separat, conform regulilor Serviciului Fiscal de Stat. Quick Invoice nu o înlocuiește.',
+      'fiscal.tax.d': 'Dacă sunteți plătitor de TVA sau aveți alte obligații fiscale, factura fiscală se emite separat, conform regulilor Serviciului Fiscal de Stat. Factura Mea nu o înlocuiește.',
       'fiscal.efactura.t': 'Nu este e-Factura',
-      'fiscal.efactura.d': 'Quick Invoice nu este conectat la sistemele SFS și nu transmite documente autorităților. Verificați-vă obligațiile pe sfs.md.',
+      'fiscal.efactura.d': 'Factura Mea nu este conectat la sistemele SFS și nu transmite documente autorităților. Verificați-vă obligațiile pe sfs.md.',
       'fiscal.link': 'Informații pe sfs.md',
 
       'cta.title': 'Gata să fiți plătit mai repede?',
       'cta.text': 'Gratuit la început. Fără card bancar.',
       'cta.btn': 'Creează cont',
 
-      'about.pageTitle': 'Despre · Quick Invoice',
-      'about.title': 'Despre Quick Invoice',
-      'about.lead': 'Quick Invoice este un instrument simplu de facturare pentru freelanceri și echipe mici care vor să fie plătiți fără bătaia de cap a unui program complet de contabilitate.',
-      'about.p1': 'Am creat Quick Invoice pentru că facturarea nu ar trebui să necesite instruire. Majoritatea afacerilor mici au nevoie doar să-și țină evidența produselor, clienților și a câtorva facturi, nu de un sistem ERP complex. Asta face Quick Invoice și o face bine.',
-      'about.p2': 'Fie că aveți o singură afacere sau mai multe, Quick Invoice vă permite să comutați între organizații dintr-un clic, să păstrați separat conturile bancare, echipa și identitatea fiecăreia și să trimiteți facturi profesionale încă de la prima.',
+      'about.pageTitle': 'Despre · Factura Mea',
+      'about.title': 'Despre Factura Mea',
+      'about.lead': 'Factura Mea este un instrument simplu de facturare pentru freelanceri și echipe mici care vor să fie plătiți fără bătaia de cap a unui program complet de contabilitate.',
+      'about.p1': 'Am creat Factura Mea pentru că facturarea nu ar trebui să necesite instruire. Majoritatea afacerilor mici au nevoie doar să-și țină evidența produselor, clienților și a câtorva facturi, nu de un sistem ERP complex. Asta face Factura Mea și o face bine.',
+      'about.p2': 'Fie că aveți o singură afacere sau mai multe, Factura Mea vă permite să comutați între organizații dintr-un clic, să păstrați separat conturile bancare, echipa și identitatea fiecăreia și să trimiteți facturi profesionale încă de la prima.',
       'about.founded': 'Fondat', 'about.team.v': 'Remote', 'about.team': 'Echipă mică, distribuită',
       'about.fast.v': 'Fără server', 'about.fast': 'rapid, funcționează oriunde',
       'about.contact': 'Scrieți-ne →',
 
-      'plans.pageTitle': 'Prețuri · Quick Invoice',
+      'plans.pageTitle': 'Prețuri · Factura Mea',
       'plans.title': 'Planuri care cresc odată cu dvs.',
       'plans.lead': 'Începeți gratuit. Treceți la un plan superior oricând aveți nevoie de mai mult.',
       'plans.free': 'Gratuit', 'plans.basic': 'Basic', 'plans.advanced': 'Avansat', 'plans.enterprise': 'Enterprise',
@@ -86,18 +86,18 @@
       'plans.note.vat': 'Prețurile sunt în euro și includ TVA.',
       'plans.note.pay': 'Plata se face prin transfer bancar, în baza facturii pe care v-o emitem, pentru 1, 6 sau 12 luni. Nu este nevoie de card bancar.',
 
-      'contact.pageTitle': 'Contacte · Quick Invoice',
+      'contact.pageTitle': 'Contacte · Factura Mea',
       'contact.title': 'Contactați-ne',
-      'contact.lead': 'Întrebări despre Quick Invoice, plăți sau altceva? Scrieți-ne și vă răspundem în curând.',
+      'contact.lead': 'Întrebări despre Factura Mea, plăți sau altceva? Scrieți-ne și vă răspundem în curând.',
       'contact.name': 'Nume complet', 'contact.email': 'Adresa de email', 'contact.message': 'Mesaj',
       'contact.send': 'Trimite mesajul',
       'contact.success': 'Mulțumim! Acesta este un prototip, așa că mesajul nu a fost trimis.',
 
       'legal.updated': 'Ultima actualizare: 14 decembrie 2026',
       'legal.draft': 'Proiect de text. Trebuie verificat de un jurist înainte de publicare.',
-      'privacy.pageTitle': 'Politica de confidențialitate · Quick Invoice',
-      'cookies.pageTitle': 'Politica cookies · Quick Invoice',
-      'terms.pageTitle': 'Termeni și condiții · Quick Invoice'
+      'privacy.pageTitle': 'Politica de confidențialitate · Factura Mea',
+      'cookies.pageTitle': 'Politica cookies · Factura Mea',
+      'terms.pageTitle': 'Termeni și condiții · Factura Mea'
     },
 
     ru: {
@@ -112,7 +112,7 @@
       'cookie.text': 'Мы используем только cookies и локальное хранилище, необходимые для работы сайта (например, выбранный язык). Маркетинговые cookies не используются.',
       'cookie.more': 'Подробнее', 'cookie.accept': 'Принять все', 'cookie.reject': 'Только необходимые',
 
-      'landing.title': 'Quick Invoice: простые счета для малого бизнеса',
+      'landing.title': 'Factura Mea: простые счета для малого бизнеса',
       'hero.title': 'Простые счета для малого бизнеса',
       'hero.lead': 'Создавайте профессиональные счета, отслеживайте оплаты и ведите клиентов и товары в одном месте, без знаний бухгалтерии.',
       'hero.cta': 'Начать бесплатно', 'hero.plans': 'Смотреть цены',
@@ -120,30 +120,30 @@
       'feat.products.t': 'Товары', 'feat.products.d': 'Ведите каталог товаров и услуг, готовых к добавлению в любой счёт.',
       'feat.clients.t': 'Клиенты', 'feat.clients.d': 'Храните данные людей и компаний, которым выставляете счета, с полной историей задолженностей.',
 
-      'fiscal.title': 'Какие документы выдаёт Quick Invoice?',
+      'fiscal.title': 'Какие документы выдаёт Factura Mea?',
       'fiscal.lead': 'Чтобы вы точно знали, что получаете и что нужно оформить отдельно.',
       'fiscal.ours.t': 'Счёт на оплату',
       'fiscal.ours.d': 'Коммерческий документ с просьбой об оплате: ваши данные и данные клиента (включая фискальный код), номер и дата, товары или услуги, НДС, итог и банковский счёт (IBAN). Скачайте его в PDF и отправьте по email.',
       'fiscal.tax.t': 'Налоговая накладная (factura fiscală)',
-      'fiscal.tax.d': 'Если вы плательщик НДС или у вас есть другие налоговые обязательства, налоговая накладная оформляется отдельно, по правилам Государственной налоговой службы. Quick Invoice её не заменяет.',
+      'fiscal.tax.d': 'Если вы плательщик НДС или у вас есть другие налоговые обязательства, налоговая накладная оформляется отдельно, по правилам Государственной налоговой службы. Factura Mea её не заменяет.',
       'fiscal.efactura.t': 'Это не e-Factura',
-      'fiscal.efactura.d': 'Quick Invoice не подключён к системам ГНС и не передаёт документы в органы власти. Уточните свои обязательства на sfs.md.',
+      'fiscal.efactura.d': 'Factura Mea не подключён к системам ГНС и не передаёт документы в органы власти. Уточните свои обязательства на sfs.md.',
       'fiscal.link': 'Информация на sfs.md',
 
       'cta.title': 'Готовы получать оплату быстрее?',
       'cta.text': 'Бесплатный старт. Банковская карта не нужна.',
       'cta.btn': 'Создать аккаунт',
 
-      'about.pageTitle': 'О нас · Quick Invoice',
-      'about.title': 'О Quick Invoice',
-      'about.lead': 'Quick Invoice это простой инструмент для выставления счетов для фрилансеров и небольших команд, которые хотят получать оплату без сложной бухгалтерской программы.',
-      'about.p1': 'Мы создали Quick Invoice, потому что выставление счетов не должно требовать обучения. Большинству малых предприятий нужно лишь вести товары, клиентов и несколько счетов, а не сложную ERP-систему. Именно это и делает Quick Invoice, и делает хорошо.',
-      'about.p2': 'Неважно, один у вас бизнес или несколько: в Quick Invoice можно переключаться между организациями в один клик, вести отдельно банковские счета, команду и фирменный стиль каждой и отправлять профессиональные счета с самого первого.',
+      'about.pageTitle': 'О нас · Factura Mea',
+      'about.title': 'О Factura Mea',
+      'about.lead': 'Factura Mea это простой инструмент для выставления счетов для фрилансеров и небольших команд, которые хотят получать оплату без сложной бухгалтерской программы.',
+      'about.p1': 'Мы создали Factura Mea, потому что выставление счетов не должно требовать обучения. Большинству малых предприятий нужно лишь вести товары, клиентов и несколько счетов, а не сложную ERP-систему. Именно это и делает Factura Mea, и делает хорошо.',
+      'about.p2': 'Неважно, один у вас бизнес или несколько: в Factura Mea можно переключаться между организациями в один клик, вести отдельно банковские счета, команду и фирменный стиль каждой и отправлять профессиональные счета с самого первого.',
       'about.founded': 'Основан', 'about.team.v': 'Удалённо', 'about.team': 'Небольшая распределённая команда',
       'about.fast.v': 'Без сервера', 'about.fast': 'быстро, работает везде',
       'about.contact': 'Напишите нам →',
 
-      'plans.pageTitle': 'Цены · Quick Invoice',
+      'plans.pageTitle': 'Цены · Factura Mea',
       'plans.title': 'Тарифы, которые растут вместе с вами',
       'plans.lead': 'Начните бесплатно. Перейдите на другой тариф, когда понадобится больше.',
       'plans.free': 'Бесплатный', 'plans.basic': 'Basic', 'plans.advanced': 'Расширенный', 'plans.enterprise': 'Enterprise',
@@ -159,18 +159,18 @@
       'plans.note.vat': 'Цены указаны в евро и включают НДС.',
       'plans.note.pay': 'Оплата банковским переводом по выставленному нами счёту, за 1, 6 или 12 месяцев. Банковская карта не нужна.',
 
-      'contact.pageTitle': 'Контакты · Quick Invoice',
+      'contact.pageTitle': 'Контакты · Factura Mea',
       'contact.title': 'Свяжитесь с нами',
-      'contact.lead': 'Вопросы о Quick Invoice, оплате или о чём-то ещё? Напишите нам, и мы скоро ответим.',
+      'contact.lead': 'Вопросы о Factura Mea, оплате или о чём-то ещё? Напишите нам, и мы скоро ответим.',
       'contact.name': 'Полное имя', 'contact.email': 'Email', 'contact.message': 'Сообщение',
       'contact.send': 'Отправить',
       'contact.success': 'Спасибо! Это прототип, поэтому сообщение не было отправлено.',
 
       'legal.updated': 'Последнее обновление: 14 декабря 2026',
       'legal.draft': 'Черновик текста. Перед публикацией его должен проверить юрист.',
-      'privacy.pageTitle': 'Политика конфиденциальности · Quick Invoice',
-      'cookies.pageTitle': 'Политика cookies · Quick Invoice',
-      'terms.pageTitle': 'Условия использования · Quick Invoice'
+      'privacy.pageTitle': 'Политика конфиденциальности · Factura Mea',
+      'cookies.pageTitle': 'Политика cookies · Factura Mea',
+      'terms.pageTitle': 'Условия использования · Factura Mea'
     },
 
     en: {
@@ -185,7 +185,7 @@
       'cookie.text': 'We only use cookies and local storage that the site needs to work (for example, your language). We use no marketing cookies.',
       'cookie.more': 'Details', 'cookie.accept': 'Accept all', 'cookie.reject': 'Necessary only',
 
-      'landing.title': 'Quick Invoice: simple invoicing for small businesses',
+      'landing.title': 'Factura Mea: simple invoicing for small businesses',
       'hero.title': 'Simple invoicing for small businesses',
       'hero.lead': 'Create professional invoices, track payments, and manage your clients and products, all in one place, no accounting degree required.',
       'hero.cta': 'Get started free', 'hero.plans': 'See plans',
@@ -193,30 +193,30 @@
       'feat.products.t': 'Products', 'feat.products.d': 'Keep a catalog of the products and services you bill for, ready to drop into any invoice.',
       'feat.clients.t': 'Clients', 'feat.clients.d': 'Keep the people and companies you invoice organized, with a full history of what they owe.',
 
-      'fiscal.title': 'What documents does Quick Invoice issue?',
+      'fiscal.title': 'What documents does Factura Mea issue?',
       'fiscal.lead': 'So you know exactly what you get and what you still handle separately.',
       'fiscal.ours.t': 'Invoice / payment request',
       'fiscal.ours.d': 'A commercial document asking your client to pay: your and your client’s details (fiscal code included), number and date, products or services, VAT, total and bank account (IBAN). Download it as a PDF and send it by email.',
       'fiscal.tax.t': 'Fiscal invoice (factura fiscală)',
-      'fiscal.tax.d': 'If you are a VAT payer or have other tax obligations, the fiscal invoice is issued separately, under the State Tax Service rules. Quick Invoice does not replace it.',
+      'fiscal.tax.d': 'If you are a VAT payer or have other tax obligations, the fiscal invoice is issued separately, under the State Tax Service rules. Factura Mea does not replace it.',
       'fiscal.efactura.t': 'Not e-Factura',
-      'fiscal.efactura.d': 'Quick Invoice is not connected to State Tax Service (SFS) systems and does not submit documents to the authorities. Check your obligations on sfs.md.',
+      'fiscal.efactura.d': 'Factura Mea is not connected to State Tax Service (SFS) systems and does not submit documents to the authorities. Check your obligations on sfs.md.',
       'fiscal.link': 'Information on sfs.md',
 
       'cta.title': 'Ready to get paid faster?',
       'cta.text': 'Free to start. No bank card required.',
       'cta.btn': 'Create your account',
 
-      'about.pageTitle': 'About · Quick Invoice',
-      'about.title': 'About Quick Invoice',
-      'about.lead': 'Quick Invoice is a lightweight invoicing tool built for freelancers and small teams who want to get paid without the overhead of a full accounting suite.',
-      'about.p1': 'We started Quick Invoice because invoicing shouldn’t require a learning curve. Most small businesses just need to track their products, their clients, and a handful of invoices, not a sprawling ERP system. So that’s all Quick Invoice does, and it does it well.',
-      'about.p2': 'Whether you run one business or several, Quick Invoice lets you switch between organizations in a click, keep each one’s bank accounts, team and branding separate, and send invoices that look professional from the very first one.',
+      'about.pageTitle': 'About · Factura Mea',
+      'about.title': 'About Factura Mea',
+      'about.lead': 'Factura Mea is a lightweight invoicing tool built for freelancers and small teams who want to get paid without the overhead of a full accounting suite.',
+      'about.p1': 'We started Factura Mea because invoicing shouldn’t require a learning curve. Most small businesses just need to track their products, their clients, and a handful of invoices, not a sprawling ERP system. So that’s all Factura Mea does, and it does it well.',
+      'about.p2': 'Whether you run one business or several, Factura Mea lets you switch between organizations in a click, keep each one’s bank accounts, team and branding separate, and send invoices that look professional from the very first one.',
       'about.founded': 'Founded', 'about.team.v': 'Remote', 'about.team': 'Small, distributed team',
       'about.fast.v': 'No backend', 'about.fast': 'lightning fast, runs anywhere',
       'about.contact': 'Get in touch →',
 
-      'plans.pageTitle': 'Plans · Quick Invoice',
+      'plans.pageTitle': 'Plans · Factura Mea',
       'plans.title': 'Plans that grow with you',
       'plans.lead': 'Start free. Upgrade whenever you need more.',
       'plans.free': 'Free', 'plans.basic': 'Basic', 'plans.advanced': 'Advanced', 'plans.enterprise': 'Enterprise',
@@ -232,18 +232,18 @@
       'plans.note.vat': 'Prices are in euros and include VAT.',
       'plans.note.pay': 'Pay by bank transfer against the invoice we send you, for 1, 6 or 12 months. No bank card needed.',
 
-      'contact.pageTitle': 'Contact · Quick Invoice',
+      'contact.pageTitle': 'Contact · Factura Mea',
       'contact.title': 'Contact us',
-      'contact.lead': 'Questions about Quick Invoice, billing, or anything else? Send us a message and we’ll get back to you.',
+      'contact.lead': 'Questions about Factura Mea, billing, or anything else? Send us a message and we’ll get back to you.',
       'contact.name': 'Full name', 'contact.email': 'Email address', 'contact.message': 'Message',
       'contact.send': 'Send message',
       'contact.success': 'Thanks! This is a prototype, so your message wasn’t actually sent.',
 
       'legal.updated': 'Last updated: 14 December 2026',
       'legal.draft': 'Draft text. Have a lawyer review it before publishing.',
-      'privacy.pageTitle': 'Privacy policy · Quick Invoice',
-      'cookies.pageTitle': 'Cookie policy · Quick Invoice',
-      'terms.pageTitle': 'Terms and conditions · Quick Invoice'
+      'privacy.pageTitle': 'Privacy policy · Factura Mea',
+      'cookies.pageTitle': 'Cookie policy · Factura Mea',
+      'terms.pageTitle': 'Terms and conditions · Factura Mea'
     }
   };
 
@@ -318,7 +318,7 @@
       '<div class="container py-4">' +
       '  <div class="row g-4 small">' +
       '    <div class="col-md-5">' +
-      '      <div class="fw-bold mb-1">Quick Invoice</div>' +
+      '      <div class="fw-bold mb-1">Factura Mea</div>' +
       '      <div class="text-muted" data-i18n="footer.tagline"></div>' +
       '    </div>' +
       '    <div class="col-6 col-md-3">' +
@@ -339,7 +339,7 @@
       '      </ul>' +
       '    </div>' +
       '  </div>' +
-      '  <div class="border-top mt-4 pt-3 text-center small text-muted">&copy; ' + new Date().getFullYear() + ' Quick Invoice</div>' +
+      '  <div class="border-top mt-4 pt-3 text-center small text-muted">&copy; ' + new Date().getFullYear() + ' Factura Mea</div>' +
       '</div>';
     document.getElementById('cookieSettingsLink').addEventListener('click', function (e) {
       e.preventDefault();
