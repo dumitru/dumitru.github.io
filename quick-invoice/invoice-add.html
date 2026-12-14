@@ -340,7 +340,8 @@
                     <div class="col-sm-6">
                       <div class="form-floating">
                         <select class="form-select" id="invoice-lang">
-                          <option value="roru">Română / Русский</option>
+                          <option value="ro">Română</option>
+                          <option value="ru">Русский</option>
                           <option value="en">English</option>
                         </select>
                         <label for="invoice-lang">Invoice language</label>
@@ -789,7 +790,7 @@
       var CLIENTS = [
         { id: '1', name: 'Acme Corp',       location: 'New York, US', fiscalCode: 'FC-US-445566', lang: 'en',   active: true },
         { id: '2', name: 'Blue Harbor Ltd', location: 'London, UK',   fiscalCode: '',              lang: 'en',   active: true },
-        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   fiscalCode: 'DE-FC-112233',  lang: 'roru', active: true },
+        { id: '3', name: 'Peter Cole',      location: 'Berlin, DE',   fiscalCode: 'DE-FC-112233',  lang: 'ro', active: true },
         { id: '4', name: 'Globex Retail',   location: 'Chicago, US',  fiscalCode: '',              lang: 'en',   active: false }
       ];
 
@@ -833,7 +834,7 @@
         }
       };
 
-      // printed invoice labels: English, or bilingual Romanian / Russian
+      // printed invoice labels: Romanian, Russian or English
       var PRINT_LABELS = {
         en: {
           title: 'INVOICE', billTo: 'Bill to', issueDate: 'Issue date:', dueDate: 'Due date:',
@@ -841,17 +842,24 @@
           subtotal: 'Subtotal', taxTotal: 'Tax', total: 'Total',
           payment: 'Payment details', notes: 'Notes', signature: 'Signature and stamp', fiscalCode: 'Fiscal code', noClient: 'No client selected'
         },
-        roru: {
-          title: 'FACTURĂ / СЧЁТ', billTo: 'Client / Клиент', issueDate: 'Data emiterii / Дата выписки:', dueDate: 'Termen de plată / Срок оплаты:',
-          desc: 'Denumire / Наименование', qty: 'Cant. / Кол-во', price: 'Preț / Цена', tax: 'TVA / НДС', lineTotal: 'Suma / Сумма',
-          subtotal: 'Fără TVA / Без НДС', taxTotal: 'TVA / НДС', total: 'Total de plată / Итого к оплате',
-          payment: 'Date de plată / Платёжные реквизиты', notes: 'Note / Примечания', signature: 'Semnătura și ștampila / Подпись и печать',
-          fiscalCode: 'Cod fiscal / Фискальный код', noClient: 'Client neselectat / Клиент не выбран'
+        ro: {
+          title: 'FACTURĂ', billTo: 'Client', issueDate: 'Data emiterii:', dueDate: 'Termen de plată:',
+          desc: 'Denumire', qty: 'Cant.', price: 'Preț', tax: 'TVA', lineTotal: 'Suma',
+          subtotal: 'Fără TVA', taxTotal: 'TVA', total: 'Total de plată',
+          payment: 'Date de plată', notes: 'Note', signature: 'Semnătura și ștampila',
+          fiscalCode: 'Cod fiscal', noClient: 'Client neselectat'
+        },
+        ru: {
+          title: 'СЧЁТ', billTo: 'Клиент', issueDate: 'Дата выписки:', dueDate: 'Срок оплаты:',
+          desc: 'Наименование', qty: 'Кол-во', price: 'Цена', tax: 'НДС', lineTotal: 'Сумма',
+          subtotal: 'Без НДС', taxTotal: 'НДС', total: 'Итого к оплате',
+          payment: 'Платёжные реквизиты', notes: 'Примечания', signature: 'Подпись и печать',
+          fiscalCode: 'Фискальный код', noClient: 'Клиент не выбран'
         }
       };
 
       function formatDate(iso, lang) {
-        if (!iso || lang !== 'roru') return iso;
+        if (!iso || lang === 'en') return iso;
         var p = iso.split('-');
         return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
       }
