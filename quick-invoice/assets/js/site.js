@@ -28,6 +28,17 @@
 
   var DICT = {
     ro: {
+      "inv.title": "Ce conține o factură",
+      "inv.lead": "Factura Mea completează automat aceste date din profilul firmei, al clientului și din catalogul de produse.",
+      "inv.1": "Datele firmei dvs.: denumire, cod fiscal, adresă, logo",
+      "inv.2": "Datele clientului, inclusiv codul fiscal",
+      "inv.3": "Numărul și data facturii",
+      "inv.4": "Termenul de plată",
+      "inv.5": "Produse sau servicii, cantitate, unitate și preț",
+      "inv.6": "TVA pe fiecare rând, subtotal și total",
+      "inv.7": "Conturile bancare (IBAN) pentru plată",
+      "inv.8": "Note și condiții comerciale",
+      "inv.note": "Lista este orientativă, nu juridică. Cerințele pentru factura fiscală sunt stabilite de SFS.",
       "aud.title": "Pentru cine este Factura Mea",
       "aud.free.t": "Freelanceri și liber-profesioniști",
       "aud.free.d": "Facturați clienții din Moldova și din străinătate și vedeți cine a plătit și cine întârzie.",
@@ -208,6 +219,17 @@
     },
 
     ru: {
+      "inv.title": "Что содержит счёт",
+      "inv.lead": "Factura Mea подставляет эти данные автоматически из профиля фирмы, клиента и каталога товаров.",
+      "inv.1": "Данные вашей фирмы: название, фискальный код, адрес, логотип",
+      "inv.2": "Данные клиента, включая фискальный код",
+      "inv.3": "Номер и дата счёта",
+      "inv.4": "Срок оплаты",
+      "inv.5": "Товары или услуги, количество, единица и цена",
+      "inv.6": "НДС по каждой строке, промежуточный итог и итог",
+      "inv.7": "Банковские счета (IBAN) для оплаты",
+      "inv.8": "Примечания и коммерческие условия",
+      "inv.note": "Список ориентировочный, а не юридический. Требования к налоговой накладной устанавливает ГНС.",
       "aud.title": "Для кого Factura Mea",
       "aud.free.t": "Фрилансеры и самозанятые специалисты",
       "aud.free.d": "Выставляйте счета клиентам в Молдове и за рубежом и видьте, кто оплатил, а кто задерживает.",
@@ -388,6 +410,17 @@
     },
 
     en: {
+      "inv.title": "What goes on an invoice",
+      "inv.lead": "Factura Mea fills these in for you from your company profile, the client and your product catalog.",
+      "inv.1": "Your company: name, fiscal code, address, logo",
+      "inv.2": "Your client, fiscal code included",
+      "inv.3": "Invoice number and date",
+      "inv.4": "Payment term",
+      "inv.5": "Products or services, quantity, unit and price",
+      "inv.6": "VAT per line, subtotal and total",
+      "inv.7": "Bank accounts (IBAN) for payment",
+      "inv.8": "Notes and commercial terms",
+      "inv.note": "This list is a guide, not a legal checklist. Fiscal invoice requirements are set by the SFS.",
       "aud.title": "Who Factura Mea is for",
       "aud.free.t": "Freelancers and independent professionals",
       "aud.free.d": "Invoice clients in Moldova and abroad, and see who has paid and who is late.",
