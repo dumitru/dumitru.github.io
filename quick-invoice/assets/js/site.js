@@ -756,26 +756,30 @@
     });
     var titleKey = document.body.getAttribute('data-title');
     if (titleKey) document.title = t(lang, titleKey);
-    document.querySelectorAll('#langSwitch button').forEach(function (b) {
+    var cur = document.getElementById('langCurrent');
+    if (cur) cur.textContent = lang.toUpperCase();
+    document.querySelectorAll('#langSwitch [data-set-lang]').forEach(function (b) {
       var on = b.getAttribute('data-set-lang') === lang;
-      b.classList.toggle('btn-primary', on);
-      b.classList.toggle('btn-light', !on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
     });
   }
 
   function renderSwitch() {
     var host = document.getElementById('langSwitch');
     if (!host) return;
-    host.className = 'btn-group btn-group-sm ms-1';
-    host.setAttribute('role', 'group');
-    host.setAttribute('aria-label', 'Language');
-    host.innerHTML = LANGS.map(function (l) {
-      var href = isBaked() && altHref(l);
-      return href
-        ? '<a class="btn btn-light" hreflang="' + l + '" lang="' + l + '" href="' + href + '" data-set-lang="' + l + '">' + l.toUpperCase() + '</a>'
-        : '<button type="button" class="btn btn-light" data-set-lang="' + l + '">' + l.toUpperCase() + '</button>';
-    }).join('');
+    var NAMES = { ro: 'Română', ru: 'Русский', en: 'English' };
+    host.className = 'dropdown ms-1';
+    host.innerHTML =
+      '<button type="button" class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language">' +
+      '<span id="langCurrent">' + (isBaked() ? document.documentElement.lang : 'ro').toUpperCase() + '</span></button>' +
+      '<div class="dropdown-menu dropdown-menu-end">' +
+      LANGS.map(function (l) {
+        var href = isBaked() && altHref(l);
+        return href
+          ? '<a class="dropdown-item" hreflang="' + l + '" lang="' + l + '" href="' + href + '" data-set-lang="' + l + '">' + NAMES[l] + '</a>'
+          : '<button type="button" class="dropdown-item" data-set-lang="' + l + '">' + NAMES[l] + '</button>';
+      }).join('') + '</div>';
     host.addEventListener('click', function (e) {
       var b = e.target.closest('[data-set-lang]');
       if (!b) return;
