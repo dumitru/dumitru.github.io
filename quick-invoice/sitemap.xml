@@ -19,6 +19,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dumitru.github.io/quick-invoice/en/landing.html"/>
   </url>
   <url>
+    <loc>https://dumitru.github.io/quick-invoice/freelancers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dumitru.github.io/quick-invoice/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dumitru.github.io/quick-invoice/ru/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumitru.github.io/quick-invoice/en/freelancers.html"/>
+  </url>
+  <url>
+    <loc>https://dumitru.github.io/quick-invoice/ru/freelancers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dumitru.github.io/quick-invoice/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dumitru.github.io/quick-invoice/ru/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumitru.github.io/quick-invoice/en/freelancers.html"/>
+  </url>
+  <url>
+    <loc>https://dumitru.github.io/quick-invoice/en/freelancers.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dumitru.github.io/quick-invoice/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dumitru.github.io/quick-invoice/ru/freelancers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dumitru.github.io/quick-invoice/en/freelancers.html"/>
+  </url>
+  <url>
     <loc>https://dumitru.github.io/quick-invoice/about.html</loc>
     <xhtml:link rel="alternate" hreflang="ro" href="https://dumitru.github.io/quick-invoice/about.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dumitru.github.io/quick-invoice/ru/about.html"/>
