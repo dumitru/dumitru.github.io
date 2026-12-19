@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Header image 4096×2304</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 4096px; height: 2304px; overflow: hidden; }
+  .hdr {
+    position: relative; width: 4096px; height: 2304px; overflow: hidden;
+    background:
+      radial-gradient(60% 70% at 50% 42%, rgba(37,99,235,.55), transparent 70%),
+      linear-gradient(135deg, #1e3a8a 0%, #172554 45%, #0f172a 100%);
+    font-family: Inter, sans-serif; color: #fff;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(191,219,254,.16) 3px, transparent 3.5px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(70% 80% at 50% 45%, #000 30%, transparent 80%);
+            mask-image: radial-gradient(70% 80% at 50% 45%, #000 30%, transparent 80%);
+  }
+  .deco { position: absolute; inset: 0; }
+
+  .copy {
+    position: absolute; left: 0; right: 0; top: 830px;
+    text-align: center;
+  }
+  .eyebrow {
+    margin: 0; font-weight: 600; font-size: 72px; letter-spacing: .01em;
+    color: #bfdbfe;
+  }
+  h1 {
+    margin: 0; font-weight: 800; font-size: 250px; line-height: 1;
+    letter-spacing: -.035em;
+  }
+  .lead {
+    margin: 64px 0 0; font-weight: 400; font-size: 84px; color: #dbeafe;
+  }
+  .chips { margin-top: 96px; display: flex; justify-content: center; gap: 36px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 26px;
+    padding: 30px 52px 30px 40px; border-radius: 999px;
+    background: rgba(15,23,42,.55); border: 3px solid rgba(147,197,253,.35);
+    font-weight: 600; font-size: 58px; color: #e5e7eb;
+  }
+  .chip svg { width: 60px; height: 60px; flex: none; }
+
+  .flag { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; display: flex; }
+  .flag i { flex: 1; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="grid"></div>
+
+  <svg class="deco" viewBox="0 0 4096 2304" fill="none" stroke-linecap="round">
+    <!-- left: broadcast arcs from a mast -->
+    <g stroke="#93c5fd">
+      <circle cx="470" cy="1150" r="34" fill="#93c5fd" stroke="none" opacity=".9"/>
+      <path d="M470 1184 L420 1520 M470 1184 L520 1520 M440 1380 H500" stroke-width="14" opacity=".55"/>
+      <path d="M590 1030a170 170 0 0 1 0 240" stroke-width="22" opacity=".75"/>
+      <path d="M690 930a310 310 0 0 1 0 440"  stroke-width="22" opacity=".5"/>
+      <path d="M790 830a450 450 0 0 1 0 640"  stroke-width="22" opacity=".3"/>
+      <path d="M350 1030a170 170 0 0 0 0 240" stroke-width="22" opacity=".75"/>
+      <path d="M250 930a310 310 0 0 0 0 440"  stroke-width="22" opacity=".5"/>
+      <path d="M150 830a450 450 0 0 0 0 640"  stroke-width="22" opacity=".3"/>
+    </g>
+
+    <!-- right: exchange-rate chart -->
+    <path d="M3260 1620 L3360 1540 L3450 1580 L3550 1430 L3640 1470 L3740 1290 L3830 1330 L3940 1150 L4096 1060" stroke="#93c5fd" stroke-width="16" stroke-linejoin="round" opacity=".85"/>
+    <g fill="#0f172a" stroke="#ffd200" stroke-width="12">
+      <circle cx="3550" cy="1430" r="20"/>
+      <circle cx="3740" cy="1290" r="20"/>
+      <circle cx="3940" cy="1150" r="24"/>
+    </g>
+    <g stroke="rgba(147,197,253,.18)" stroke-width="4">
+      <path d="M3220 1300 H4096 M3220 1450 H4096 M3220 1600 H4096"/>
+    </g>
+  </svg>
+
+  <div class="copy">
+    <h1>Dumitru Condrea</h1>
+    <p class="lead">Android &amp; web apps made in Moldova</p>
+    <div class="chips">
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#93c5fd"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        Live radio
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
+        Exchange rates
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9.5 11h6M9.5 15h6M9.5 7h3"/></svg>
+        Invoicing
+      </span>
+    </div>
+  </div>
+
+  <div class="flag"><i style="background:#0046ae"></i><i style="background:#ffd200"></i><i style="background:#cc092f"></i></div>
+</div>
+</body>
+</html>
