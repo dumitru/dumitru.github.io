@@ -1,9 +1,16 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#0f172a;color:#e5e7eb}
 .container{max-width:1050px;margin:auto;padding:2rem}
-.hero{padding:6rem 1rem;background:linear-gradient(135deg,#1e3a8a,#2563eb,#0f172a)}
+.hero{padding:3.5rem 1rem 1rem;background:linear-gradient(135deg,#1e3a8a,#2563eb,#0f172a)}
 h1{font-size:3rem;margin:.2rem 0}.tag{font-size:1.3rem;color:#bfdbfe}.lead{max-width:700px;line-height:1.7}
 .buttons a{display:inline-block;margin:.5rem .7rem .5rem 0;padding:.8rem 1.2rem;background:#fff;color:#111827;text-decoration:none;border-radius:10px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
 .card{background:#172554;border-radius:16px;padding:1.5rem;margin:1.5rem 0}
 .chips span{display:inline-block;background:#1d4ed8;padding:.45rem .8rem;border-radius:999px;margin:.3rem}
 a{color:#93c5fd}
+.hero .container{padding-bottom:0}.eyebrow{margin:0;font-weight:600;letter-spacing:.02em;color:#bfdbfe}
+.hero .lead{margin:.6rem 0 0;font-size:1.15rem;color:#dbeafe}
+.apps{margin-top:-.5rem}.apps .card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.apps .card img{display:block}.apps .card .content{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.apps .card .buttons{margin-top:auto}
+.about p{line-height:1.7;max-width:760px}
+.apps .card h2{margin:0 0 .5rem}.apps .card p{margin:0;line-height:1.6}
