@@ -3,45 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <title>Developer icon 512×512</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=block" rel="stylesheet">
+<!-- Matches the Any Radio Moldova logo: navy field and the waving tricolour
+     along the bottom, with slanted stripe edges. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=block" rel="stylesheet">
 <style>
-  html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; }
-  .icon {
-    position: relative;
-    width: 512px; height: 512px;
-    background:
-      radial-gradient(120% 90% at 18% 8%, rgba(96,165,250,.55), transparent 55%),
-      linear-gradient(145deg, #1e3a8a 0%, #1d4ed8 48%, #0f172a 100%);
-    font-family: Inter, sans-serif;
-    color: #fff;
-  }
-  /* radio arcs, a nod to the radio apps, quiet in the corner */
-  .waves { position: absolute; right: 52px; top: 52px; }
-  .mark {
-    position: absolute; left: 0; right: 0; top: 150px;
-    text-align: center;
-    font-weight: 800; font-size: 214px; line-height: 1;
-    letter-spacing: -.06em;
-    padding-right: .06em; /* optical centring after negative tracking */
-  }
-  .flag {
-    position: absolute; left: 136px; top: 390px;
-    width: 240px; height: 18px; border-radius: 9px; overflow: hidden;
-    display: flex;
-    box-shadow: 0 0 0 5px #fff;
-  }
-  .flag i { flex: 1; }
+  html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: #001b55; }
+  svg { display: block; font-family: Montserrat, sans-serif; }
 </style>
 </head>
 <body>
-<div class="icon">
-  <svg class="waves" width="92" height="92" viewBox="0 0 92 92" fill="none" stroke="#fff" stroke-linecap="round">
-    <circle cx="14" cy="78" r="9" fill="#fff" stroke="none" opacity=".95"/>
-    <path d="M14 46a32 32 0 0 1 32 32" stroke-width="9" opacity=".85"/>
-    <path d="M14 14a64 64 0 0 1 64 64" stroke-width="9" opacity=".55"/>
-  </svg>
-  <div class="mark">DC</div>
-  <div class="flag"><i style="background:#0046ae"></i><i style="background:#ffd200"></i><i style="background:#cc092f"></i></div>
-</div>
+<svg width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- darker centre, lighter edges, as in the logo -->
+    <radialGradient id="bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0" stop-color="#001a52"/>
+      <stop offset=".6" stop-color="#03215f"/>
+      <stop offset="1" stop-color="#0b3488"/>
+    </radialGradient>
+
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".65" stop-color="#f2f5fb"/>
+      <stop offset="1" stop-color="#cdd6e8"/>
+    </linearGradient>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000a2a" flood-opacity=".6"/>
+    </filter>
+
+    <!-- stripe colours, each a little lighter near the wave crest -->
+    <linearGradient id="blue" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#2b6cff"/>
+      <stop offset="1" stop-color="#0a3bc4"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd400"/>
+      <stop offset="1" stop-color="#f0b400"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#f0102c"/>
+      <stop offset="1" stop-color="#a5001a"/>
+    </linearGradient>
+    <!-- cloth shading: soft light on the crest, darker toward the bottom -->
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+
+    <clipPath id="wave">
+      <path d="M0 440 C30 428 62 420 96 420 C160 420 206 452 256 452 C312 452 362 420 420 410 C456 404 488 403 512 405 V512 H0 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <text x="256" y="300" text-anchor="middle" font-weight="800" font-size="196"
+        letter-spacing="-6" fill="url(#white)" filter="url(#lift)">DC</text>
+
+  <g clip-path="url(#wave)">
+    <!-- stripe edges lean left, like the logo -->
+    <polygon points="0,380 186,380 152,512 0,512" fill="url(#blue)"/>
+    <polygon points="186,380 342,380 314,512 152,512" fill="url(#yellow)"/>
+    <polygon points="342,380 512,380 512,512 314,512" fill="url(#red)"/>
+    <rect y="380" width="512" height="132" fill="url(#shade)"/>
+  </g>
+</svg>
 </body>
 </html>
