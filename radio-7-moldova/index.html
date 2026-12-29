@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radio 7 Moldova</title>
-    <meta name="description" content="Listen to Radio 7 Moldova (105.2 FM) live. Background playback, Google Cast, Android Auto, home-screen widget, now-playing info and sleep timer.">
+    <meta name="description" content="Listen to Radio 7 Moldova (105.2 FM) live. Background playback, Google Cast, Android Auto, home-screen widget, liked songs, now-playing info and sleep timer.">
     <link rel="icon" href="assets/icon.jpg" type="image/jpeg">
     <link rel="stylesheet" href="../stores.css">
     <style>
@@ -87,12 +87,13 @@
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
             gap: 20px;
         }
 
             .gallery img {
                 width: 100%;
+                height: auto;
                 border-radius: 20px;
                 box-shadow: 0 10px 25px rgba(0,0,0,.15);
             }
@@ -148,7 +149,11 @@
                 </div>
                 <div class="card">
                     <h3>Now Playing</h3>
-                    <p>See the current song and artist, plus a list of recently played tracks.</p>
+                    <p>See the current song and artist, look back through recently played songs and copy a title to find it later.</p>
+                </div>
+                <div class="card">
+                    <h3>Liked Songs</h3>
+                    <p>Tap the heart to keep a song in your own list, saved on your phone.</p>
                 </div>
                 <div class="card">
                     <h3>Background Playback</h3>
@@ -164,11 +169,15 @@
                 </div>
                 <div class="card">
                     <h3>Home-screen Widget</h3>
-                    <p>Play and pause the radio straight from your home screen.</p>
+                    <p>See the current song and play or pause without opening the app.</p>
                 </div>
                 <div class="card">
                     <h3>Sleep Timer</h3>
                     <p>Stop playback automatically after 15, 30, 45 or 60 minutes.</p>
+                </div>
+                <div class="card">
+                    <h3>Your Look</h3>
+                    <p>Light, Dark or System theme, with the station logo or its Instagram picture on the main screen.</p>
                 </div>
                 <div class="card">
                     <h3>Data Saver</h3>
@@ -181,18 +190,19 @@
             </div>
         </div>
     </section>
-    <!-- TODO: add screenshots to assets/ and uncomment
     <section>
         <div class="container">
             <h2>Screenshots</h2>
             <div class="gallery">
-                <img src="assets/screenshot1.jpg" alt="Screenshot 1">
-                <img src="assets/screenshot2.jpg" alt="Screenshot 2">
-                <img src="assets/screenshot3.jpg" alt="Screenshot 3">
+                <img src="assets/screenshot1.jpg" alt="Player in the light theme" width="720" height="1280" loading="lazy">
+                <img src="assets/screenshot2.jpg" alt="Player in the dark theme" width="720" height="1280" loading="lazy">
+                <img src="assets/screenshot3.jpg" alt="Liked songs list" width="720" height="1280" loading="lazy">
+                <img src="assets/screenshot4.jpg" alt="Settings: theme, main screen picture and streaming options" width="720" height="1280" loading="lazy">
+                <img src="assets/screenshot5.jpg" alt="Sleep timer options" width="720" height="1280" loading="lazy">
+                <img src="assets/screenshot6.jpg" alt="Home screen widget" width="720" height="1280" loading="lazy">
             </div>
         </div>
     </section>
-    -->
     <footer>
         <p><strong>Radio 7 Moldova</strong></p>
         <p>
