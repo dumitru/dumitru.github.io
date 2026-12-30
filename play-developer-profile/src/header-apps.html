@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <title>Header image with app screenshots</title>
-<!-- Same background as header.html, with one real screen per published app
-     standing behind the flag. Render at 4096x2304. -->
+<!-- Same style as header.html, with one screen per app standing behind the flag.
+     Render at 4096x2304. On desktop Google Play shows only a centred strip,
+     about y 668 to 1636, so phone tops and the flag's wave must stay inside it. -->
 <style>
   html, body { margin: 0; width: 4096px; height: 100%; overflow: hidden; background: #001b55; }
   body { background: radial-gradient(75% 95% at 50% 42%, #001a52 0%, #03215f 55%, #0b3488 100%); }
   svg { position: absolute; left: 0; bottom: 0; display: block; }
   .front { z-index: 2; }
-  .phone { position: absolute; z-index: 1; width: 700px; box-sizing: content-box;
-    border: 16px solid #0a0f1c; border-radius: 96px; overflow: hidden; background: #0a0f1c;
+  .phone { position: absolute; z-index: 1; width: 560px; box-sizing: content-box;
+    border: 14px solid #0a0f1c; border-radius: 78px; overflow: hidden; background: #0a0f1c;
     box-shadow: 0 0 0 5px #7f93bd, 0 50px 110px rgba(0,6,30,.6); }
-  .phone img { display: block; width: 700px; border-radius: 0; }
+  .phone img { display: block; width: 560px; border-radius: 0; }
 </style>
 </head>
 <body>
-<svg width="4096" height="1440" viewBox="0 0 4096 1440">
+<svg width="4096" height="2304" viewBox="0 0 4096 2304">
   <defs>
     <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3b7bff" stop-opacity=".30"/>
@@ -38,31 +39,27 @@
       <stop offset="1" stop-color="#000" stop-opacity=".22"/>
     </linearGradient>
     <clipPath id="wave">
-      <path d="M0 1190 C240 1110 500 1070 780 1070 C1290 1070 1640 1250 2050 1250 C2500 1250 2900 1080 3360 1020 C3650 982 3900 985 4096 1000 V1440 H0 Z"/>
+      <path d="M0 1530 C240 1480 500 1455 780 1455 C1290 1455 1640 1575 2050 1575 C2500 1575 2900 1500 3360 1475 C3650 1460 3900 1462 4096 1472 V2304 H0 Z"/>
     </clipPath>
   </defs>
 
-  <!-- navy folds behind the flag -->
-  <path fill="url(#fold)" d="M0 700 C420 520 860 500 1300 640 C1800 800 2200 900 2700 740 C3200 580 3660 420 4096 470 V1440 H0 Z"/>
-  <path fill="url(#fold)" d="M0 960 C360 800 760 760 1180 860 C1660 975 2060 1080 2560 950 C3060 820 3560 690 4096 740 V1440 H0 Z"/>
-
+  <!-- navy folds behind the phones -->
+  <path fill="url(#fold)" d="M0 1090 C420 960 860 940 1300 1040 C1800 1155 2200 1230 2700 1110 C3200 990 3660 870 4096 910 V2304 H0 Z"/>
+  <path fill="url(#fold)" d="M0 1310 C360 1200 760 1170 1180 1240 C1660 1320 2060 1400 2560 1310 C3060 1215 3560 1120 4096 1160 V2304 H0 Z"/>
 </svg>
 
+<div class="phone" style="left:212px;top:735px"><img src="screens/any-radio.png" alt=""></div>
+<div class="phone" style="left:988px;top:755px"><img src="screens/my-cleaning-routine.png" alt=""></div>
+<div class="phone" style="left:1764px;top:735px"><img src="screens/kanso-sudoku.png" alt=""></div>
+<div class="phone" style="left:2540px;top:755px"><img src="screens/bnm-rates.png" alt=""></div>
+<div class="phone" style="left:3316px;top:735px"><img src="screens/radio-7.png" alt=""></div>
 
-
-
-<div class="phone" style="left:73px;top:480px;"><img src="screens/any-radio.png" alt=""></div>
-<div class="phone" style="left:878px;top:540px;"><img src="screens/my-cleaning-routine.png" alt=""></div>
-<div class="phone" style="left:1683px;top:600px;height:1556px;background:#0c3d25;"><img src="screens/radio-7.png" alt=""></div>
-<div class="phone" style="left:2488px;top:540px;"><img src="screens/bnm-rates.png" alt=""></div>
-<div class="phone" style="left:3293px;top:475px;"><img src="screens/kanso-sudoku.png" alt=""></div>
-
-<svg class="front" width="4096" height="1440" viewBox="0 0 4096 1440">
+<svg class="front" width="4096" height="2304" viewBox="0 0 4096 2304">
   <g clip-path="url(#wave)">
-    <polygon points="0,960 1480,960 1330,1440 0,1440" fill="url(#blue)"/>
-    <polygon points="1479,960 2760,960 2610,1440 1329,1440" fill="url(#yellow)"/>
-    <polygon points="2759,960 4096,960 4096,1440 2609,1440" fill="url(#red)"/>
-    <rect y="960" width="4096" height="480" fill="url(#shade)"/>
+    <polygon points="0,1440 1460,1440 1190,2304 0,2304" fill="url(#blue)"/>
+    <polygon points="1459,1440 2800,1440 2530,2304 1189,2304" fill="url(#yellow)"/>
+    <polygon points="2799,1440 4096,1440 4096,2304 2529,2304" fill="url(#red)"/>
+    <rect y="1440" width="4096" height="864" fill="url(#shade)"/>
   </g>
 </svg>
 </body>
